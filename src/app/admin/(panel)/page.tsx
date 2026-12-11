@@ -1,0 +1,105 @@
+import Link from "next/link";
+import { LayoutDashboard, ShoppingBag, Banknote, Clock, ShoppingCart, TrendingUp, AlertTriangle } from "lucide-react";
+import { requireAdmin } from "@/lib/auth";
+import { q, one } from "@/lib/db";
+import { tk } from "@/lib/format";
+import { PageHead, Panel, Stat, StatusBadge } from "@/components/admin/ui";
+
+export const metadata = { title: "ড্যাশবোর্ড" };
+
+export default async function Dashboard() {
+  await requireAdmin("dashboard");
+  const month = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7);
+  const [today, mon, pending, incomplete, statuses, days, top, low, target, profit, expense] = await Promise.all([
+    one<{ n: number; v: number }>(`SELECT count(*)::int n, COALESCE(sum(total),0)::int v FROM orders WHERE status NOT IN ('cancelled') AND (created_at AT TIME ZONE 'Asia/Dhaka')::date = (now() AT TIME ZONE 'Asia/Dhaka')::date`),
+    one<{ n: number; v: number }>(`SELECT count(*)::int n, COALESCE(sum(total),0)::int v FROM orders WHERE status NOT IN ('cancelled','returned') AND to_char(created_at AT TIME ZONE 'Asia/Dhaka','YYYY-MM') = $1`, [month]),
+    one<{ n: number }>("SELECT count(*)::int n FROM orders WHERE status IN ('pending','hold')"),
+    one<{ n: number }>("SELECT count(*)::int n FROM incomplete_orders WHERE status = 'new'"),
+    q<{ status: string; n: number }>("SELECT status, count(*)::int n FROM orders WHERE created_at > now() - interval '30 days' GROUP BY status ORDER BY n DESC"),
+    q<{ d: string; v: number; n: number }>(`SELECT to_char(d, 'DD Mon') d, COALESCE(sum(o.total),0)::int v, count(o.id)::int n FROM generate_series((now() AT TIME ZONE 'Asia/Dhaka')::date - 13, (now() AT TIME ZONE 'Asia/Dhaka')::date, '1 day') d
+       LEFT JOIN orders o ON (o.created_at AT TIME ZONE 'Asia/Dhaka')::date = d AND o.status NOT IN ('cancelled') GROUP BY d ORDER BY d`),
+    q<{ name: string; qty: number; v: number }>(`SELECT i.name, sum(i.qty)::int qty, sum(i.total)::int v FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.created_at > now() - interval '30 days' AND o.status NOT IN ('cancelled','returned') GROUP BY i.name ORDER BY qty DESC LIMIT 6`),
+    q<{ id: number; name: string; stock: number }>("SELECT id, name, stock FROM products WHERE active AND NOT is_digital AND stock <= low_stock_alert ORDER BY stock LIMIT 8"),
+    one<{ sales_target: number; order_target: number }>("SELECT sales_target, order_target FROM targets WHERE month=$1", [month]),
+    one<{ p: number }>(`SELECT COALESCE(sum(i.total - COALESCE(i.cost,0)*i.qty),0)::int p FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.status='delivered' AND to_char(o.created_at AT TIME ZONE 'Asia/Dhaka','YYYY-MM')=$1`, [month]),
+    one<{ e: number }>(`SELECT COALESCE(sum(amount),0)::int e FROM transactions WHERE type='expense' AND to_char(date,'YYYY-MM')=$1`, [month]),
+  ]);
+  const [insight, byCat, topCust] = await Promise.all([
+    one<{ aov: number; ret: number }>(`SELECT COALESCE(avg(total),0)::int aov,
+      COALESCE(round(100.0 * count(DISTINCT phone) FILTER (WHERE phone IN (SELECT phone FROM orders GROUP BY phone HAVING count(*) > 1)) / NULLIF(count(DISTINCT phone),0)),0)::int ret
+      FROM orders WHERE status NOT IN ('cancelled') AND created_at > now() - interval '30 days'`),
+    q<{ name: string; v: number }>(`SELECT COALESCE(c.name,'অন্যান্য') name, sum(i.total)::int v FROM order_items i JOIN orders o ON o.id=i.order_id LEFT JOIN products p ON p.id=i.product_id LEFT JOIN categories c ON c.id=p.category_id
+      WHERE o.created_at > now() - interval '30 days' AND o.status NOT IN ('cancelled','returned') GROUP BY 1 ORDER BY v DESC LIMIT 6`),
+    q<{ name: string; phone: string; total_spent: number; total_orders: number }>("SELECT name, phone, total_spent, total_orders FROM customers ORDER BY total_spent DESC LIMIT 5"),
+  ]);
+  const recent = await q<{ id: number; order_no: string; name: string; total: number; status: string }>("SELECT id, order_no, name, total, status FROM orders ORDER BY id DESC LIMIT 8");
+  const max = Math.max(1, ...days.map((d) => d.v));
+  const pct = (a: number, b?: number) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
+
+  return (
+    <div className="space-y-5">
+      <PageHead title="ড্যাশবোর্ড" icon={LayoutDashboard}>
+        <Link href="/admin/orders/new" className="btn btn-brand">+ নতুন অর্ডার</Link>
+      </PageHead>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <Stat label="আজকের অর্ডার" value={today?.n ?? 0} sub={tk(today?.v)} icon={ShoppingBag} />
+        <Stat label="এই মাসের সেল" value={tk(mon?.v)} sub={`${mon?.n ?? 0} অর্ডার`} icon={Banknote} />
+        <Stat label="পেন্ডিং / হোল্ড" value={<Link href="/admin/orders?status=pending">{pending?.n ?? 0}</Link>} icon={Clock} />
+        <Stat label="নতুন ইনকমপ্লিট" value={<Link href="/admin/incomplete">{incomplete?.n ?? 0}</Link>} icon={ShoppingCart} />
+        <Stat label="গড় অর্ডার ভ্যালু (৩০ দিন)" value={tk(insight?.aov)} icon={Banknote} />
+        <Stat label="রিটার্নিং কাস্টমার রেট" value={`${insight?.ret ?? 0}%`} icon={TrendingUp} />
+        <Stat label="সেল: ক্যাটাগরি অনুযায়ী" value={<span className="text-sm font-normal block space-y-0.5">{byCat.slice(0, 3).map((c) => <span key={c.name} className="flex justify-between gap-2"><span className="line-clamp-1">{c.name}</span><b>{tk(c.v)}</b></span>)}</span>} />
+        <Stat label="টপ কাস্টমার" value={<span className="text-sm font-normal block space-y-0.5">{topCust.slice(0, 3).map((c) => <span key={c.phone} className="flex justify-between gap-2"><span className="line-clamp-1">{c.name || c.phone}</span><b>{tk(c.total_spent)}</b></span>)}</span>} />
+      </div>
+      <div className="grid lg:grid-cols-3 gap-4">
+        <Panel title="গত ১৪ দিনের সেল" className="lg:col-span-2">
+          <div className="flex items-end gap-1.5 h-44">
+            {days.map((d) => (
+              <div key={d.d} className="flex-1 flex flex-col items-center gap-1 group" title={`${d.d}: ${tk(d.v)} (${d.n})`}>
+                <div className="w-full bg-teal-600/80 rounded-t group-hover:bg-teal-700" style={{ height: `${(d.v / max) * 100}%`, minHeight: 2 }} />
+                <span className="text-[10px] text-slate-500 rotate-[-45deg] sm:rotate-0 whitespace-nowrap">{d.d.split(" ")[0]}</span>
+              </div>
+            ))}
+          </div>
+        </Panel>
+        <Panel title="এই মাসের টার্গেট ও লাভ">
+          {target ? (
+            <div className="space-y-3 text-sm">
+              <div><div className="flex justify-between"><span>সেল</span><span>{tk(mon?.v)} / {tk(target.sales_target)}</span></div><div className="h-2 bg-slate-100 rounded mt-1"><div className="h-2 bg-teal-600 rounded" style={{ width: `${pct(mon?.v ?? 0, target.sales_target)}%` }} /></div></div>
+              <div><div className="flex justify-between"><span>অর্ডার</span><span>{mon?.n} / {target.order_target}</span></div><div className="h-2 bg-slate-100 rounded mt-1"><div className="h-2 bg-amber-500 rounded" style={{ width: `${pct(mon?.n ?? 0, target.order_target)}%` }} /></div></div>
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">টার্গেট সেট করা নেই। <Link className="text-brand" href="/admin/targets">সেট করুন</Link></p>
+          )}
+          <div className="mt-4 pt-4 border-t text-sm space-y-1">
+            <p className="flex justify-between"><span className="flex items-center gap-1"><TrendingUp size={14} /> গ্রস প্রফিট (ডেলিভারড)</span><b>{tk(profit?.p)}</b></p>
+            <p className="flex justify-between"><span>খরচ</span><b className="text-rose-600">-{tk(expense?.e)}</b></p>
+            <p className="flex justify-between text-base"><span>নেট প্রফিট</span><b>{tk((profit?.p ?? 0) - (expense?.e ?? 0))}</b></p>
+          </div>
+        </Panel>
+      </div>
+      <div className="grid lg:grid-cols-3 gap-4">
+        <Panel title="সাম্প্রতিক অর্ডার" className="lg:col-span-2">
+          <table className="admin"><tbody>
+            {recent.map((o) => (
+              <tr key={o.id}><td><Link className="text-brand font-semibold" href={`/admin/orders/${o.id}`}>#{o.order_no}</Link></td><td>{o.name}</td><td>{tk(o.total)}</td><td><StatusBadge status={o.status} /></td></tr>
+            ))}
+          </tbody></table>
+        </Panel>
+        <div className="space-y-4">
+          <Panel title="স্ট্যাটাস (৩০ দিন)">
+            <div className="flex flex-wrap gap-2">{statuses.map((s) => <Link key={s.status} href={`/admin/orders?status=${s.status}`} className="flex items-center gap-1"><StatusBadge status={s.status} /><span className="text-sm">{s.n}</span></Link>)}</div>
+          </Panel>
+          <Panel title="টপ প্রোডাক্ট (৩০ দিন)">
+            <ul className="text-sm space-y-1">{top.map((t) => <li key={t.name} className="flex justify-between gap-2"><span className="line-clamp-1">{t.name}</span><span className="shrink-0">{t.qty} পিস</span></li>)}</ul>
+          </Panel>
+          {low.length > 0 && (
+            <Panel title="লো স্টক অ্যালার্ট">
+              <ul className="text-sm space-y-1">{low.map((p) => <li key={p.id} className="flex justify-between"><Link href={`/admin/products/${p.id}`} className="line-clamp-1 flex items-center gap-1"><AlertTriangle size={14} className="text-amber-500" /> {p.name}</Link><b className="text-rose-600">{p.stock}</b></li>)}</ul>
+            </Panel>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

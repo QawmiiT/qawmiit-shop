@@ -1,0 +1,208 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { q, one } from "./db";
+
+export type Product = {
+  id: number;
+  name: string;
+  slug: string;
+  sku: string | null;
+  category_id: number | null;
+  brand_id: number | null;
+  short_desc: string | null;
+  description: string | null;
+  price: number;
+  sale_price: number | null;
+  stock: number;
+  images: string[];
+  video_url: string | null;
+  featured: boolean;
+  free_shipping: boolean;
+  is_digital: boolean;
+  seo_title: string | null;
+  seo_desc: string | null;
+  sold: number;
+  category_name?: string | null;
+  category_slug?: string | null;
+  brand_name?: string | null;
+  rating?: number | null;
+  review_count?: number;
+};
+export type Variant = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
+export type Category = { id: number; name: string; slug: string; image: string | null; parent_id: number | null };
+
+const CARD_COLS = `p.id, p.name, p.slug, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
+  (SELECT round(avg(rating)::numeric,1)::float FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
+
+export async function getCategories(): Promise<Category[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("categories");
+  return q<Category>("SELECT id, name, slug, image, parent_id FROM categories WHERE active ORDER BY sort, name");
+}
+
+export async function getCategory(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("categories");
+  return one<Category & { description?: string }>("SELECT id, name, slug, image, parent_id FROM categories WHERE slug = $1 AND active", [slug]);
+}
+
+export async function getHomeData() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products", "banners", "offers", "categories");
+  const [banners, featured, latest, bestsellers, flash] = await Promise.all([
+    q<{ id: number; title: string | null; subtitle: string | null; image: string; link: string | null; position: string }>(
+      "SELECT id, title, subtitle, image, link, position FROM banners WHERE active ORDER BY sort, id",
+    ),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND featured ORDER BY updated_at DESC LIMIT 10`),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY created_at DESC LIMIT 10`),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY sold DESC LIMIT 10`),
+    one<{ id: number; title: string; ends_at: string; product_ids: number[]; discount_type: string; discount_value: number }>(
+      `SELECT id, title, ends_at, product_ids, discount_type, discount_value FROM offers
+       WHERE type = 'flash' AND active AND (starts_at IS NULL OR starts_at <= now()) AND ends_at > now()
+       ORDER BY ends_at LIMIT 1`,
+    ),
+  ]);
+  const flashProducts = flash?.product_ids.length
+    ? await q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND id = ANY($1)`, [flash.product_ids])
+    : [];
+  return { banners, featured, latest, bestsellers, flash: flash ? { ...flash, ends_at: String(flash.ends_at), products: flashProducts } : null };
+}
+
+export async function searchProducts(term: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  return q<Product>(
+    `SELECT ${CARD_COLS} FROM products p WHERE active AND (name ILIKE $1 OR sku ILIKE $1 OR $2 = ANY(tags)) ORDER BY sold DESC LIMIT 48`,
+    [`%${term}%`, term.toLowerCase()],
+  );
+}
+
+export async function getProduct(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products", `product-${slug}`);
+  const p = await one<Product>(
+    `SELECT p.*, c.name AS category_name, c.slug AS category_slug, b.name AS brand_name,
+       (SELECT round(avg(rating)::numeric,1)::float FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating,
+       (SELECT count(*)::int FROM reviews r WHERE r.product_id = p.id AND r.approved) AS review_count
+     FROM products p LEFT JOIN categories c ON c.id = p.category_id LEFT JOIN brands b ON b.id = p.brand_id
+     WHERE p.slug = $1 AND p.active`,
+    [slug],
+  );
+  if (!p) return null;
+  const [variants, reviews, related] = await Promise.all([
+    q<Variant>("SELECT id, name, price, sale_price, stock FROM product_variants WHERE product_id = $1 ORDER BY id", [p.id]),
+    q<{ id: number; name: string; rating: number; comment: string; created_at: string }>(
+      "SELECT id, name, rating, comment, created_at::text FROM reviews WHERE product_id = $1 AND approved ORDER BY id DESC LIMIT 20",
+      [p.id],
+    ),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND category_id = $1 AND id <> $2 ORDER BY sold DESC LIMIT 8`, [p.category_id, p.id]),
+  ]);
+  return { product: p, variants, reviews, related };
+}
+
+export async function getPopularSlugs() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  const rows = await q<{ slug: string }>("SELECT slug FROM products WHERE active ORDER BY sold DESC LIMIT 20");
+  return rows.length ? rows : [{ slug: "_" }];
+}
+
+export async function getFooterPages() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages");
+  return q<{ title: string; slug: string }>("SELECT title, slug FROM pages WHERE active AND show_in_footer ORDER BY id");
+}
+
+export async function getPage(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages");
+  return one<{ title: string; content: string }>("SELECT title, content FROM pages WHERE slug = $1 AND active", [slug]);
+}
+
+export async function getShippingZones() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("shipping");
+  return q<{ id: number; name: string; charge: number }>("SELECT id, name, charge FROM shipping_zones WHERE active ORDER BY sort, id");
+}
+
+export async function getLanding(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("landing", `landing-${slug}`);
+  const lp = await one<{ id: number; title: string; slug: string; product_id: number | null; blocks: LandingBlock[]; theme_color: string | null }>(
+    "SELECT id, title, slug, product_id, blocks, theme_color FROM landing_pages WHERE slug = $1 AND active",
+    [slug],
+  );
+  if (!lp) return null;
+  const product = lp.product_id ? await one<Product>("SELECT * FROM products WHERE id = $1", [lp.product_id]) : null;
+  const variants = product
+    ? await q<Variant>("SELECT id, name, price, sale_price, stock FROM product_variants WHERE product_id = $1 ORDER BY id", [product.id])
+    : [];
+  return { ...lp, product, variants };
+}
+
+export type LandingBlock =
+  | { type: "hero"; title: string; subtitle?: string; image?: string; button?: string }
+  | { type: "text"; title?: string; body: string }
+  | { type: "image"; src: string; alt?: string }
+  | { type: "video"; url: string }
+  | { type: "features"; title?: string; items: string[] }
+  | { type: "reviews"; title?: string; items: { name: string; text: string }[] }
+  | { type: "faq"; title?: string; items: { q: string; a: string }[] }
+  | { type: "countdown"; title?: string; ends_at: string }
+  | { type: "order"; title?: string };
+
+export async function getFeedProducts() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  return q<Product & { brand_name: string | null; category_name: string | null }>(
+    `SELECT p.*, b.name AS brand_name, c.name AS category_name FROM products p
+     LEFT JOIN brands b ON b.id = p.brand_id LEFT JOIN categories c ON c.id = p.category_id
+     WHERE p.active ORDER BY p.id`,
+  );
+}
+
+/** Up to 120 products for a category (incl. sub-categories), for static listing pages. */
+export async function getCategoryProducts(categoryId: number) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products");
+  return q<Product & { created_ts: number }>(
+    `SELECT ${CARD_COLS}, extract(epoch FROM p.created_at)::int AS created_ts FROM products p
+     WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1))
+     ORDER BY created_at DESC LIMIT 120`,
+    [categoryId],
+  );
+}
+
+export async function getListingProducts() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products");
+  return q<Product & { created_ts: number }>(`SELECT ${CARD_COLS}, extract(epoch FROM p.created_at)::int AS created_ts FROM products p WHERE active ORDER BY created_at DESC LIMIT 240`);
+}
+
+export type Post = { id: number; title: string; slug: string; cover: string | null; excerpt: string | null; content: string; seo_title: string | null; seo_desc: string | null; created_at: string; category: string | null };
+
+export async function getPosts() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("blog");
+  return q<Post>("SELECT b.*, b.created_at::text, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE published ORDER BY b.id DESC LIMIT 100");
+}
+
+export async function getPost(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("blog");
+  return one<Post>("SELECT b.*, b.created_at::text, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE b.slug=$1 AND published", [slug]);
+}
