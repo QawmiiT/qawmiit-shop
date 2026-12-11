@@ -1,0 +1,3 @@
+module.exports=[78567,a=>{"use strict";a.s(["L",0,(a,b=400)=>Response.json({error:a},{status:b}),"U",0,function(a){let b=a.headers.get("x-forwarded-for");return(b?b.split(",")[0].trim():a.headers.get("x-real-ip"))||null}])},22919,a=>{"use strict";var b=a.i(14747);a.s(["f",0,function(){return process.env.UPLOAD_DIR||b.default.join(process.cwd(),"uploads")}])},24868,(a,b,c)=>{b.exports=a.x("fs/promises",()=>require("fs/promises"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0a_2ex5cjatbr._.js.map

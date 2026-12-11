@@ -4,1457 +4,2233 @@
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_2"
+      "exportedName": "$$RSC_SERVER_CACHE_2",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80241cb4ca81ef1a693168cea5a5d420165e161719": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_10"
+      "exportedName": "$$RSC_SERVER_CACHE_10",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "8040f8ebc6a4e2d37bf68a9cfc695bc29a9d700bf7": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_5"
+      "exportedName": "$$RSC_SERVER_CACHE_5",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "808211162b25f8245e261066f54683e3bc14118be1": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_12"
+      "exportedName": "$$RSC_SERVER_CACHE_12",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80c0fc5ce683f3720acc364e5e70e84ed645375bfd": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_0"
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80e166d8a6e830b8d5a5b9c2ad450a8e51d4600d89": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_8"
+      "exportedName": "$$RSC_SERVER_CACHE_8",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80ec735867ca9138dbeb639ce2622f3f75decd869a": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_13"
+      "exportedName": "$$RSC_SERVER_CACHE_13",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80fb95b542d3210307e897b93e2e044b8972f1293c": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_6"
+      "exportedName": "$$RSC_SERVER_CACHE_6",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c01dfac45836802c10de228f429fb203af27d7cbb7": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_14"
+      "exportedName": "$$RSC_SERVER_CACHE_14",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c04caed5ea5d329cb299b84a321fc7e0b076dd7ae4": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_7"
+      "exportedName": "$$RSC_SERVER_CACHE_7",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c04fc45c81f497ddf4602d1f551d3cac4a9c983104": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_4"
+      "exportedName": "$$RSC_SERVER_CACHE_4",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c0597806f7e5330a0f4d4c503217c5ac932a4ae5a0": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_1"
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c05b23502ff1abdef9788185d41068f328bf453e0d": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_11"
+      "exportedName": "$$RSC_SERVER_CACHE_11",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c08fd0d17ea52c0a935369dd5802c1da66b14bb149": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_9"
+      "exportedName": "$$RSC_SERVER_CACHE_9",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "c0abefd083da81b021a0e72ae7645214039f681a2e": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
-          "async": true
+          "async": false,
+          "durability": "4822de6f371921dc324ac5c9967213c9"
         }
       },
       "filename": "src/lib/catalog.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_3"
+      "exportedName": "$$RSC_SERVER_CACHE_3",
+      "durability": {
+        "4822de6f371921dc324ac5c9967213c9": {
+          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/_not-found/page": {
           "moduleId": 2013,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 22673,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 78958,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/page": {
           "moduleId": 9239,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 95507,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/admin/login/page": {
           "moduleId": 94392,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/api/coupon/route": {
           "moduleId": 84724,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/api/orders/route": {
           "moduleId": 51018,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/api/payments/bkash/callback/route": {
           "moduleId": 35037,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/api/payments/sslcommerz/callback/route": {
           "moduleId": 73459,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         }
       },
       "filename": "src/lib/settings.ts",
-      "exportedName": "$$RSC_SERVER_CACHE_0"
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "durability": {
+        "d1741bdfe45e0e83705d67badfbdfe6a": {
+          "codeHash": "3844addfd2e6cfee97bb7c3797ffe361",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "80c86916b87c715c6d019f225619c1a9abe33cbe7c": {
       "workers": {
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
-          "async": true
+          "async": false,
+          "durability": "4bf2d5205a3d41694bc4b4734fa8ac6d"
         }
       },
       "filename": "src/app/(landing)/lp/[slug]/page.tsx",
-      "exportedName": "$$RSC_SERVER_CACHE_0"
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "durability": {
+        "4bf2d5205a3d41694bc4b4734fa8ac6d": {
+          "codeHash": "d4b1fa35cd8ffe40b023e63a79c787fc",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     },
     "00e42c262eef6bb2d8d19f4a5116866b32458ec61e": {
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 22673,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 78958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/page": {
           "moduleId": 9239,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 95507,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/auth.ts",
@@ -1464,159 +2240,159 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 22673,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 78958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/page": {
           "moduleId": 9239,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 95507,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         },
         "app/admin/login/page": {
           "moduleId": 94392,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/auth.ts",
@@ -1626,159 +2402,159 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 22673,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 78958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/page": {
           "moduleId": 9239,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 95507,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         },
         "app/admin/login/page": {
           "moduleId": 94392,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/auth.ts",
@@ -1788,75 +2564,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -1866,75 +2642,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -1944,75 +2720,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2022,75 +2798,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2100,75 +2876,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2178,75 +2954,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2256,75 +3032,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2334,75 +3110,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2412,75 +3188,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2490,75 +3266,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2568,75 +3344,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2646,75 +3422,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2724,75 +3500,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2802,75 +3578,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2880,75 +3656,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -2958,75 +3734,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3036,75 +3812,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3114,75 +3890,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3192,75 +3968,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3270,75 +4046,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3348,75 +4124,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3426,75 +4202,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3504,75 +4280,75 @@
       "workers": {
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/misc.ts",
@@ -3582,19 +4358,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3604,19 +4380,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3626,19 +4402,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3648,19 +4424,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3670,19 +4446,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3692,19 +4468,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3714,19 +4490,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3736,19 +4512,19 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3758,23 +4534,23 @@
       "workers": {
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/extra.ts",
@@ -3784,23 +4560,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3810,23 +4586,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3836,23 +4612,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3862,23 +4638,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3888,23 +4664,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3914,23 +4690,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3940,23 +4716,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3966,23 +4742,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -3992,23 +4768,23 @@
       "workers": {
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/catalog.ts",
@@ -4018,15 +4794,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4036,15 +4812,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4054,15 +4830,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4072,15 +4848,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4090,15 +4866,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4108,15 +4884,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4126,15 +4902,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4144,15 +4920,15 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",
@@ -4162,23 +4938,23 @@
       "workers": {
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
-          "async": true
+          "async": false
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
-          "async": true
+          "async": false
         }
       },
       "filename": "src/app/admin/actions/orders.ts",

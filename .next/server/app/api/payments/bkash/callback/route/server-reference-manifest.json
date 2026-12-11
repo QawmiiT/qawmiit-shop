@@ -4,11 +4,40 @@
       "workers": {
         "app/api/payments/bkash/callback/route": {
           "moduleId": 35037,
-          "async": true
+          "async": false,
+          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
-      "filename": "src/lib/settings.ts"
+      "filename": "src/lib/settings.ts",
+      "durability": {
+        "d1741bdfe45e0e83705d67badfbdfe6a": {
+          "codeHash": "3844addfd2e6cfee97bb7c3797ffe361",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     }
   },
   "edge": {}

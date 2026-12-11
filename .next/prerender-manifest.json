@@ -6,7 +6,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 149233,
+      "htmlSize": 150581,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1377,7 +1377,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142396,
+      "htmlSize": 143701,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1414,7 +1414,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 141355,
+      "htmlSize": 142703,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1451,7 +1451,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142086,
+      "htmlSize": 143434,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1488,7 +1488,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 144666,
+      "htmlSize": 146014,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1525,7 +1525,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 146251,
+      "htmlSize": 148511,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1693,12 +1693,12 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/page/_": {
+    "/page/about": {
       "renderingMode": "PARTIALLY_STATIC",
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142056,
+      "htmlSize": 144490,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1719,8 +1719,119 @@
       "initialRevalidateSeconds": 2592000,
       "initialExpireSeconds": 31536000,
       "srcRoute": "/page/[slug]",
-      "dataRoute": "/page/_.rsc",
-      "prefetchDataRoute": "/page/_.rsc",
+      "dataRoute": "/page/about.rsc",
+      "prefetchDataRoute": "/page/about.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/page/privacy-policy": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 144542,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/page/[slug]",
+      "dataRoute": "/page/privacy-policy.rsc",
+      "prefetchDataRoute": "/page/privacy-policy.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/page/return-policy": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 144804,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/page/[slug]",
+      "dataRoute": "/page/return-policy.rsc",
+      "prefetchDataRoute": "/page/return-policy.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/page/terms": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 144300,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/page/[slug]",
+      "dataRoute": "/page/terms.rsc",
+      "prefetchDataRoute": "/page/terms.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -1735,7 +1846,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 143666,
+      "htmlSize": 145014,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1772,7 +1883,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142643,
+      "htmlSize": 143991,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1842,7 +1953,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 48588,
+      "htmlSize": 49090,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1912,7 +2023,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 47361,
+      "htmlSize": 47863,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2150,7 +2261,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 46489,
+      "htmlSize": 46991,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2204,7 +2315,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 47210,
+      "htmlSize": 47712,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2306,7 +2417,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 47269,
+      "htmlSize": 47771,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2360,7 +2471,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 46457,
+      "htmlSize": 46959,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2414,7 +2525,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 46800,
+      "htmlSize": 47302,
       "experimentalBypassFor": [
         {
           "type": "header",

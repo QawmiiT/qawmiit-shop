@@ -7,16 +7,16 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/3BSRdwA-RbUCgF2dgGBK0/_buildManifest.js",
-    "static/3BSRdwA-RbUCgF2dgGBK0/_ssgManifest.js",
-    "static/3BSRdwA-RbUCgF2dgGBK0/_clientMiddlewareManifest.js"
+    "static/0LIuspvTJ_ya7eTM8qhWR/_buildManifest.js",
+    "static/0LIuspvTJ_ya7eTM8qhWR/_ssgManifest.js",
+    "static/0LIuspvTJ_ya7eTM8qhWR/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/1khool47qy662.js",
     "static/chunks/2od1x_ho1np80.js",
     "static/chunks/3b3oldynzcdga.js",
-    "static/chunks/2i8_83gfp-wm_.js",
-    "static/chunks/turbopack-27u243h3tbor7.js"
+    "static/chunks/1cd8prl_6f9kz.js",
+    "static/chunks/turbopack-2lihmh2pdnr2x.js"
   ],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
@@ -25,10 +25,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/_global-error/page": {
@@ -36,10 +36,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(landing)/lp/[slug]/page": {
@@ -47,10 +47,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/page": {
@@ -58,10 +58,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/blog/page": {
@@ -69,10 +69,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/blog/[slug]/page": {
@@ -80,10 +80,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/cart/page": {
@@ -91,10 +91,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/category/[slug]/page": {
@@ -102,10 +102,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/checkout/page": {
@@ -113,10 +113,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/order/[no]/page": {
@@ -124,10 +124,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/page/[slug]/page": {
@@ -135,10 +135,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/product/[slug]/page": {
@@ -146,10 +146,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/products/page": {
@@ -157,10 +157,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/search/page": {
@@ -168,10 +168,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/(shop)/track/page": {
@@ -179,10 +179,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/page": {
@@ -190,10 +190,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/accounts/page": {
@@ -201,10 +201,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/banners/page": {
@@ -212,10 +212,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/blog/page": {
@@ -223,10 +223,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/blog/[id]/page": {
@@ -234,10 +234,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/blog-categories/page": {
@@ -245,10 +245,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/brands/page": {
@@ -256,10 +256,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/categories/page": {
@@ -267,10 +267,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/coupons/page": {
@@ -278,10 +278,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/couriers/page": {
@@ -289,10 +289,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/customers/page": {
@@ -300,10 +300,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/employees/page": {
@@ -311,10 +311,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/fraud/page": {
@@ -322,10 +322,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/incomplete/page": {
@@ -333,10 +333,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/inventory/page": {
@@ -344,10 +344,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/invoices/page": {
@@ -355,10 +355,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/landing/page": {
@@ -366,10 +366,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/landing/[id]/page": {
@@ -377,10 +377,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/marketing/page": {
@@ -388,10 +388,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/offers/page": {
@@ -399,10 +399,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/orders/page": {
@@ -410,10 +410,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/orders/[id]/page": {
@@ -421,10 +421,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/orders/new/page": {
@@ -432,10 +432,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/pages/page": {
@@ -443,10 +443,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/payments/page": {
@@ -454,10 +454,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/pos/page": {
@@ -465,10 +465,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/products/page": {
@@ -476,10 +476,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/products/[id]/page": {
@@ -487,10 +487,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/profile/page": {
@@ -498,10 +498,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/purchases/page": {
@@ -509,10 +509,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/reports/page": {
@@ -520,10 +520,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/reviews/page": {
@@ -531,10 +531,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/settings/page": {
@@ -542,10 +542,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/shipping/page": {
@@ -553,10 +553,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/sms/page": {
@@ -564,10 +564,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/suppliers/page": {
@@ -575,10 +575,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/targets/page": {
@@ -586,10 +586,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/(panel)/theme/page": {
@@ -597,10 +597,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     },
     "/admin/login/page": {
@@ -608,10 +608,10 @@
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
         "static/chunks/3b3oldynzcdga.js",
-        "static/chunks/2i8_83gfp-wm_.js"
+        "static/chunks/1cd8prl_6f9kz.js"
       ],
       "runtimeModuleIds": [
-        46168
+        13086
       ]
     }
   },
