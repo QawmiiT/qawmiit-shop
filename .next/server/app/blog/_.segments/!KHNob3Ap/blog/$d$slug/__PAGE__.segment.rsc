@@ -1,0 +1,37 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+d:"$Sreact.suspense"
+f:I[97367,["$4"],"OutletBoundary"]
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+8:X
+8:C
+9:X
+9:300
+9:300
+12:X
+c:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","$d",null,{"fallback":["$","div",null,{"className":"min-h-[60vh]"}],"children":"$Le"}],null,["$","$Lf",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":null,"s":[]},"h":114786,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"blog","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(shop)","h":114690,"c":"$Q2"}]]
+19:X
+1c:X
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],null]}],"p":"$@18","v":"$19","s":"$9"}},"u":"$@1a","a":"$@1b","b":"3BSRdwA-RbUCgF2dgGBK0","r":"$1c"}
+1d:I[27201,["$4"],"IconMark"]
+12:T4,slug19:T4,slug9:C
+19:C
+1c:C
+12:C
+10:null
+17:[["$","meta","0",{"name":"generator","content":"Qawmi iT"}],["$","meta","1",{"property":"og:type","content":"article"}],["$","meta","2",{"name":"twitter:card","content":"summary"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1d","4",{}]]
+1a:false
+e:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
+1b:[1648]
+b:"$undefined"
+7:"$undefined"
+18:"$undefined"
+11:"$undefined"

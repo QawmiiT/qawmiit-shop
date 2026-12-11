@@ -1,0 +1,3 @@
+{
+  "/api/payments/bkash/callback/route": "app/api/payments/bkash/callback/route.js"
+}

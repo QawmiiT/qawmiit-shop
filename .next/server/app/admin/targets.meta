@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/(panel)/layout,_N_T_/admin/(panel)/targets/layout,_N_T_/admin/(panel)/targets/page,_N_T_/admin/targets,settings"
+  },
+  "postponed": "3211:[1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/0snohin4acc5u.css\":null},\"scriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null,\"/_next/static/chunks/2od1x_ho1np80.js\":null,\"/_next/static/chunks/3b3oldynzcdga.js\":null,\"/_next/static/chunks/2i8_83gfp-wm_.js\":null,\"/_next/static/chunks/turbopack-27u243h3tbor7.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/0p0no3t_lmymd.js\":null,\"/_next/static/chunks/0ibipd8_--x4z.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",0,[[null,0,[[\"Activity\",\"admin\",[[\"Context\",\"admin\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"(panel)\",[[\"Context\",\"(panel)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[null,0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"div\",1,[[\"aside\",1,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null],[\"div\",3,[[\"main\",1,[[\"Suspense\",0,[[null,0,[[\"Activity\",\"targets\",[[\"Context\",\"targets\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Suspense\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[],{\"0\":2}]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null,[\"Suspense Fallback\",0,[],null],1]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]eJxtVl1zoswS/i/crucsn0lM1XsRiSIY8Q1RBmY3F/NBGHQGR0AUt/LfT41o1t06F9bgTM/T3U8/3fBLq5ttlWmPv7SPrCFMe/z1OdAIIuy89+On9qA71CTYdoaUkgeCqW58fJj3uuXcPxBsIMMybWKTO0P/qQ1+vA9+/NSs0VtED0//ifDKzScmzb3RTP+pvb8ryKxsqk49tIjvM+1Rmz9vi2D8dPTz7XFR1gWxopaIVaGesZg08M2/8zeG40/CLbaeihc30FNAawQc7q+3hT1Dtj3LpvYMHewZ+uYvXLHbu2L7zS3XmSuq7pD/Pxu5d0W7d0W1d0vW+bUvji00H4pF4SsfIk2gTM3hXvnwi0NBPNZiFVfhH+YxS8Hk8nP92i/pNk2iU5qMDld7CAyGwOGKx6AXdTAJT+o88hhD5rj2xwHDgtYpiDgx894vCHkqhi3q/Du/UHHxPbEiBq2A4bfLXslbmkRG2sdz5gSBRsdmff2/x1YkU1Odv+SyWueyus9l9ZzLylZ81IoHe4Zce4a6y7O4cGSqVXHEswuH33qumuI5l9skl7tcYbCLvbr/3Z6h5oKjOP6uOEituCMi3qfWplgUgRtNXouPt0NBPcYx+KvGfMKoaUjf46sz39NAYjDpsnPO8wNcEzMUqzOXqRlyXL6qXNdwvXLgctTXSEw2KIkVx8d5j9HCabym45ARES3plNdnXyKs0yQ8ITBXeCfkDa2VOazhOGwpcHR/LXVSxlzFmpqMp2bT0uT1HC8R8ZEC3sFV3KSA1/5aihQcT/DtUBCTtVR3Wuqp3KKOglXtC0PizbCDXtz56+1B1ZiImK9MJsl0JLGg/1LxdcbgFDIsQh6JYbe0Yp2YfANX0TYFDbvYtEREnPDQUDwQKwyVrlJAr/3g2TO0s2doe62HqiXLXFEv+npus76e9cIVpapt99xrZNfmsnrJ5c7q9bI75dImqtaJPcvCS20de4bWF32cMVqli6rM5e57Lit15yOXsu1X9JpfYtr/pbPDpVfPMSkcqbC+uWJ3WeVXbDiX9nMu5TqXttXreHuOK1b6u42lWrgl6zG4VL0pQkamkUFEHGARtjgZ1TCJ+LXGL26wocmoRiBk1IsTBJwNtqiPlXY7/26+joYvbnDA1sggrn+XdQHHYlJgL97c1p56XMfe736ECdOvswABg0Hz60zNruprTnhxnSZ8CUHYYhEp7RofZy3Frb+W934ZSeod+Y39KbUCSaaRxKZ9xaxgwi1sBRvyNTeG5duNX4UJPX5KzaGBS+VH3vuqN0FQQ/BaLARkeBryfpb0uftr/zB/fso/3Kdjv44EShiHk+M+XD4d5u7owX9eqf0DTII1VL1T6rVfTvRsdZQYcNVLewqO9YsbNGmi4owkFuTcS1AErwoPj/nmKz8rat7A6zWvMl1GAXSvcy+SyIpaZIxk5sX1rR02hyX2YgCTQELB12nyBz8i3UQtBhOJOeREcNHXm7e4+MJm1Gx++xKMpyBaXrg+z+0+txHLgMF/cxi26g6dBobSQSoapmb5DZ/7FFCmbKCY1MRc1X4ZnrAXthgYnJTbW9smBY6RqveG4gc4LBVH/sddEVRpEm6XZdyk/dw484bFpExBtKDAKGDiX/PusBkqzv/el7gMlf7XZw7KuZrPSwicjT82Wixi56anStaNVqRkQeQ+53KHc1l9V++A4iMxhm7+zz/aQGtQXmuPP7Q6a5qizGvtfaDVDeKZ9mjp+kBrCpHVDRJSezTuh3fDoTM0hoZz/1/LMa2Blh1lob5DLMOx7nR1ocpaxAuKmkx7NJ2hqev650BjqB4fJS9I0UQ3Bk21z/44HF/w+oMqQzTabpt/UYVEiESmQn3//BxoWUmqTjYZHW33JX2qVBK/Pj8//weZBSZ+",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/!KHBhbmVsKQ/targets/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b60e438996cf74368db3017565afb25ab2ca69a5655f05fbc20fb7b2c59d014f/$/admin/targets",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/(panel)/targets/page"
+    },
+    "isFallback": false
+  }
+}

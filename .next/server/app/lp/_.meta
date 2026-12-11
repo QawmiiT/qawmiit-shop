@@ -1,0 +1,46 @@
+{
+  "status": 404,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(landing)/layout,_N_T_/(landing)/lp/layout,_N_T_/(landing)/lp/[slug]/layout,_N_T_/(landing)/lp/[slug]/page,_N_T_/lp/_,settings,landing,landing-_,shipping"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KGxhbmRpbmcp/lp/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114784,
+                "slots": {
+                  "children": {
+                    "hints": 114848,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/54bc82830a83a5d8afdd4c1e96a775f1d59457322d3b4f2033f18527f02f485a/$/lp/_",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(landing)/lp/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

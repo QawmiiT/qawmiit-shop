@@ -1,0 +1,31 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:"/_next/static/chunks/1jjsk-f4bpzp5.js"
+6:"/_next/static/chunks/0llh1j_vjrol1.js"
+7:I[22016,["$4","$5","$6"],""]
+8:I[5014,["$4","$5","$6"],"default"]
+9:I[97367,["$4"],"OutletBoundary"]
+a:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+d:X
+d:C
+e:X
+e:300
+e:300
+e:C
+2:[["children",{"s":"__PAGE__","h":114818,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"mx-auto max-w-7xl px-3 sm:px-4 py-4 space-y-10","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"OnlineStore\",\"name\":\"My Shop\",\"telephone\":\"01XXXXXXXXX\",\"address\":\"Dhaka, Bangladesh\",\"url\":\"https://ikroy.com\"}"}}],["$","section",null,{"className":"rounded-[var(--radius)] bg-brand text-white p-8 sm:p-14","children":[["$","h1",null,{"className":"text-3xl sm:text-5xl font-extrabold","children":"My Shop"}],["$","p",null,{"className":"mt-3 text-lg opacity-90","children":"সেরা পণ্য, সেরা দামে"}],["$","$L7",null,{"href":"/products","className":"btn btn-accent mt-6","children":"কেনাকাটা শুরু করুন"}]]}],["$","section",null,{"className":"grid grid-cols-2 lg:grid-cols-4 gap-3","children":[["$","div","দ্রুত ডেলিভারি",{"className":"card p-3 sm:p-4 flex items-center gap-3","children":[["$","$L8",null,{"icon":{"name":"truck","size":24,"node":[["path",{"d":"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2","key":"wrbu53"}],["path",{"d":"M15 18H9","key":"1lyqi6"}],["path",{"d":"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14","key":"lysw3i"}],["circle",{"cx":"17","cy":"18","r":"2","key":"332jqn"}],["circle",{"cx":"7","cy":"18","r":"2","key":"19iecd"}]]},"className":"text-brand shrink-0","size":26}],["$","div",null,{"children":[["$","p",null,{"className":"font-semibold text-sm","children":"দ্রুত ডেলিভারি"}],["$","p",null,{"className":"text-xs text-slate-500","children":"সারা দেশে"}]]}]]}],["$","div","ক্যাশ অন ডেলিভারি",{"className":"card p-3 sm:p-4 flex items-center gap-3","children":[["$","$L8",null,{"icon":{"name":"shield-check","size":24,"node":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","key":"oel41y"}],["path",{"d":"m9 12 2 2 4-4","key":"dzmm74"}]]},"className":"text-brand shrink-0","size":26}],["$","div",null,{"children":[["$","p",null,{"className":"font-semibold text-sm","children":"ক্যাশ অন ডেলিভারি"}],["$","p",null,{"className":"text-xs text-slate-500","children":"পণ্য হাতে পেয়ে টাকা"}]]}]]}],["$","div","সহজ রিটার্ন",{"className":"card p-3 sm:p-4 flex items-center gap-3","children":[["$","$L8",null,{"icon":{"name":"rotate-ccw","size":24,"node":[["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8","key":"1357e3"}],["path",{"d":"M3 3v5h5","key":"1xhq8a"}]]},"className":"text-brand shrink-0","size":26}],["$","div",null,{"children":[["$","p",null,{"className":"font-semibold text-sm","children":"সহজ রিটার্ন"}],["$","p",null,{"className":"text-xs text-slate-500","children":"৭ দিনের মধ্যে"}]]}]]}],["$","div","কাস্টমার সাপোর্ট",{"className":"card p-3 sm:p-4 flex items-center gap-3","children":[["$","$L8",null,{"icon":{"name":"headphones","size":24,"node":[["path",{"d":"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3","key":"1xhozi"}]]},"className":"text-brand shrink-0","size":26}],["$","div",null,{"children":[["$","p",null,{"className":"font-semibold text-sm","children":"কাস্টমার সাপোর্ট"}],["$","p",null,{"className":"text-xs text-slate-500","children":"01XXXXXXXXX"}]]}]]}]]}],false,null,false,false,false,false]}],[["$","script","script-0",{"src":"/_next/static/chunks/0llh1j_vjrol1.js","async":true}]],["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":"$@c","v":"$d","s":"$e"}}]]
+1:[["children",{"s":"(shop)","h":114690,"c":"$Q2"}]]
+15:X
+15:C
+18:X
+18:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"My Shop - সেরা পণ্য, সেরা দামে"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"property":"og:title","content":"My Shop - সেরা পণ্য, সেরা দামে"}],["$","meta","4",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","5",{"property":"og:site_name","content":"My Shop"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"My Shop - সেরা পণ্য, সেরা দামে"}],["$","meta","9",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","10",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L13","11",{}]]}]}],null]}],null]}],"p":"$@14","v":"$15","s":"$e"}},"u":"$@16","a":"$@17","b":"3BSRdwA-RbUCgF2dgGBK0","r":"$18"}
+b:null
+16:false
+17:[]
+14:"$undefined"
+c:"$undefined"

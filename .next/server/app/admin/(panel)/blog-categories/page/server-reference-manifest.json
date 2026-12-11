@@ -1,0 +1,135 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "00e42c262eef6bb2d8d19f4a5116866b32458ec61e": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "607905cd6eeadeaae18ef55866237b0b71c66f9e11": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "setupOwner",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "60cf9da35bf14dc026fd73e6102865063d4e377c35": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "400e81eb8bb37d217b5259cc6016071752ac8b155c": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "deletePost",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "4047aa2948e713ea79856404a034ad3dc3b2a1381e": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "saveSupplier",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40766e4431cfbdd29a75c205f0fe20a7379bc0d6b1": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "payPurchase",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40c16ee88ca386995172435963b8fffa0a00c373a1": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "savePost",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40c6cd1cb8313e9446e8d1d8f15cf7122a8be89df8": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "deleteBlogCategory",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40c86145cfc1b3876d0b883d09f014c5fd93f2365c": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "saveBlogCategory",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40da522827c817dd4d737e82ba1ea0ca71c8967ab7": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "deleteSupplier",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "40e6cffec45747738b7642044f6350a752cd933ecd": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "savePurchase",
+      "filename": "src/app/admin/actions/extra.ts"
+    },
+    "606f39f47c2b94f03a63fc0de1ea37f251975d72fa": {
+      "workers": {
+        "app/admin/(panel)/blog-categories/page": {
+          "moduleId": 7977,
+          "async": true
+        }
+      },
+      "exportedName": "updateProfile",
+      "filename": "src/app/admin/actions/extra.ts"
+    }
+  },
+  "edge": {}
+}

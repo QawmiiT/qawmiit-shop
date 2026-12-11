@@ -1,0 +1,3 @@
+{
+  "/api/payments/sslcommerz/callback/route": "app/api/payments/sslcommerz/callback/route.js"
+}

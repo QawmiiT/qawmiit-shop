@@ -1,0 +1,15 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/api/orders/route": {
+          "moduleId": 51018,
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    }
+  },
+  "edge": {}
+}

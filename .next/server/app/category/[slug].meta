@@ -1,0 +1,49 @@
+{
+  "status": 200,
+  "headers": {
+    "x-next-prelude-metadata": "0",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/category/layout,_N_T_/(shop)/category/[slug]/layout,_N_T_/(shop)/category/[slug]/page,settings,categories,pages"
+  },
+  "postponed": "3388:8[\"slug\"][1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/0snohin4acc5u.css\":null},\"scriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null,\"/_next/static/chunks/2od1x_ho1np80.js\":null,\"/_next/static/chunks/3b3oldynzcdga.js\":null,\"/_next/static/chunks/2i8_83gfp-wm_.js\":null,\"/_next/static/chunks/turbopack-27u243h3tbor7.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/1jjsk-f4bpzp5.js\":null,\"/_next/static/chunks/18tb4cukjas9k.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"iu\",\"/!KHNob3Ap/category/$d$slug/__PAGE__/_head\",[[\"Fragment\",\"h\",[[\"__next_metadata_boundary__\",2,[[\"div\",0,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null]],null]],null]],null],[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",0,[[null,0,[[\"Activity\",\"(shop)\",[[\"Context\",\"(shop)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Context\",0,[[\"main\",1,[[null,0,[[\"Activity\",\"category\",[[\"Context\",\"category\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"slug|d\",[[\"Context\",\"slug|d\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"Suspense\",0,[],1,[\"Suspense Fallback\",0,[],null],1],[\"__next_outlet_boundary__\",2,[[\"Suspense\",0,[],2,[\"Suspense Fallback\",0,[],null],2]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]eJzFVl1zo7gS/S+8jncGJLBNqvYhJjEGJ2RDYr4mqVv6wAhbwgpgbGcq/31Lxs5kprZuTd3drfvgkiy1jrrP6W70TWvaTZ1rF9+0Zd4Spl18extoBBF2XPv6pI11iwKCTcumlIwJprqxXIKRDq3RmGADGRCYxCRDQ3/SBl+fB1+fNDh5COnu8rcQL5xiCmjhTub6k/b8rCDzqq0PatIhvs21C+32alP615d7r9js76qmJDDsiFiUao7FtM0evKG3NixvGmwwvCxvHF9PY9qg2OLealOac2Sa83xmztHOnKNP3p0jXraO2HxyqlXuiPqwK/7KRm4d0W0dUW+dih28xhP7LgPj8q701B0iTTKZAnur7vDKXUlc1mHlV+ntbiOWxtPTz/Ear6KbNAlf02SyO9tnscFQvDvjscwND1kSvKr90GUMgevGu/YZFrRJ45ATUPT3xgFPhd2hgzf0SuUX3xIYsgz6DD+c1ire0SQ00t6fIycobnUMmvP/LYahTIHavylkvSpkPSpkfVXI2lR8NIoHc44cc44Op7k4cQTUqDji+YnDTz1XbXlVyE1SyJdCYbCTvTr/xZyj9oSjOP6iOEhhdCAi2qZwXd6VvhNO78vlw66kLuM4/kljPmUUGNJz+eLI98yXOJ4e8mPMt7tsRUAgFkcuUxBwXN2rWFfZamFlj5NeIzFdoyRSHO9ve4wum0Ureh0wIsJHOuPN8S4RNGkSvKL4VuG9IteGC2A32XXQ0djSvZXUSRVx5WsKGE9B29Hk/ugvEdGexvyQLaI2jXnjraRI4/1r9rArCWAd1a2Ouiq28EDjReMJQ+K1fcjc6OCtNjulMRERXwAmyWwisaB/UPG+x7JZxrAIeCjswyOMdAL4OluEmzRu2cmmIyLkhAeG4oHAIFB5lcb0XA+uOUcv5hxtznooLVnuiOau13OT93o2d46olLaHqz5HXrpC1jeFfIF9vry8FtIkSuvEnOfBSVvLnKPVKT+OGJ3Ki7oq5MuXQtbqzLKQsutHdF+cfNr+lGe7U60efVI4UmF9csTLaZTvvuFCmleFlKtCmrDP483Rr0jl30df6junYj0Gl6o2RcDILDSIiHwsgg4nkyZLQn7W+Mbx1zSZNCgOGHWjBMXWGkPqYZW7B294uwrtG8ffYTgxiOMN84PPsZiW2I3WH7WnLtex+70es4Tp516AYoNl4H1P9a76vU+4UZMm/DGLgw6LUOWusTzmUtR5KznyqlBSd88/2L+m0JdkFkoMzDNmnSUcYuivyXvfsKuHD/cqzMzlrymwDVype+TIU7UZ+00W35d3ImN4FvC+l/Sxeytvd3t1WSydy30/TgRKGM+m+23weLm7dSZj72qh1ndZ4q8yVTuV3njVVM8Xe4ljrmppS+N9c+P4bZooP0OJBTnWUib8e4WHr/n6PT4Ytg/x/TmuKn0M/cw5971QIhh2yJjI3I2aj3YY2BV2ozhLfJkJvkqTH/gR6TrscDyVmGecCC56vXmHy3dsRkH7/S7BeBqHjyeuj327j23C8tjg3zkMOnWGznxD5UEqWqZ6+Qc+t2lMmbLJxLQhYNF4VfCK3aDDscFJtflo26axZaTqu6H4iS2Wij3/4azw6zQJNo9V1KZ93zjyhsW0SuPwjsZGmSXeOe4DBoHi/Od1iatA5f/qyEF1q/rzYxZba+/a6LCIrA81VbHDZEEq5ofOVSFfcCHrL+obUC4Tw3aK33/XBlqLika7+Ko1eduWVdFozwOtaRHPtQuo6wOtLUXetEhI7cIY2UPbtmzDNqD1WbcBHGj5XpbqHQINCw51daDOO8RLitpcuwCWDXRdfxtoDDXXe8lLUrbhB4O23uY/bF6f8PqNOkc03GzaP1CNRIBErlx9fhv0DxyiL4lF8uEYLuEI6IgQODRzKx/p+djM6dC04MjCS/pPPHB4S38ijKA2LzZ1mf8SZWPbBJ9H418n7L+HvsS2hS0TUAgMHeqjfGyPsA1zkOumicf2CCwNYEPy74QuUfGrUQ+Nz7oJrX8mbqJb9misD5ej3IJQR/rSpCaxdAiMEbEQsSFAJsotdHzTPmn/edL+bvDCMrC7m//PutuGOfwMbfB/qpS3gZZXpD7INqeTzbail7WK4tvb29uf0A8cVg==",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KHNob3Ap",
+    "/!KHNob3Ap/category/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114688,
+        "slots": {
+          "children": {
+            "hints": 114752,
+            "slots": {
+              "children": {
+                "hints": 114784,
+                "slots": {
+                  "children": {
+                    "hints": 114848,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/1bcd307f06afdccc38de30dc135e77945b651bc69511f1236b2fd3ae394a0ba1/$/category/[slug]",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/category/[slug]/page"
+    },
+    "isFallback": true
+  }
+}

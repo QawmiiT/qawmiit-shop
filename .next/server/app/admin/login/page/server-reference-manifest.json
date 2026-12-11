@@ -1,0 +1,35 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/admin/login/page": {
+          "moduleId": 94392,
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "60cf9da35bf14dc026fd73e6102865063d4e377c35": {
+      "workers": {
+        "app/admin/login/page": {
+          "moduleId": 94392,
+          "async": true
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "607905cd6eeadeaae18ef55866237b0b71c66f9e11": {
+      "workers": {
+        "app/admin/login/page": {
+          "moduleId": 94392,
+          "async": true
+        }
+      },
+      "exportedName": "setupOwner",
+      "filename": "src/app/admin/actions/auth.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+{
+  "/(landing)/lp/[slug]/page": "app/(landing)/lp/[slug]/page.js"
+}

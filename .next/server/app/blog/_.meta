@@ -1,0 +1,47 @@
+{
+  "status": 404,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/blog/layout,_N_T_/(shop)/blog/[slug]/layout,_N_T_/(shop)/blog/[slug]/page,_N_T_/blog/_,settings,categories,pages,blog"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KHNob3Ap",
+    "/!KHNob3Ap/blog/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114688,
+        "slots": {
+          "children": {
+            "hints": 114752,
+            "slots": {
+              "children": {
+                "hints": 114784,
+                "slots": {
+                  "children": {
+                    "hints": 114848,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/5a5db8d520d2b83b6b38ef8966725287bf33996ce5f80960bae729af59445c68/$/blog/_",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/blog/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

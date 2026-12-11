@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "headers": {
+    "x-next-prelude-metadata": "0",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(landing)/layout,_N_T_/(landing)/lp/layout,_N_T_/(landing)/lp/[slug]/layout,_N_T_/(landing)/lp/[slug]/page,settings"
+  },
+  "postponed": "3425:8[\"slug\"][1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/0snohin4acc5u.css\":null},\"scriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null,\"/_next/static/chunks/2od1x_ho1np80.js\":null,\"/_next/static/chunks/3b3oldynzcdga.js\":null,\"/_next/static/chunks/2i8_83gfp-wm_.js\":null,\"/_next/static/chunks/turbopack-27u243h3tbor7.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/0lmb6_xekv1ch.js\":null,\"/_next/static/chunks/0llh1j_vjrol1.js\":null,\"/_next/static/chunks/40m9m4d2ybvc8.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"iu\",\"/!KGxhbmRpbmcp/lp/$d$slug/__PAGE__/_head\",[[\"Fragment\",\"h\",[[\"__next_metadata_boundary__\",2,[[\"div\",0,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null]],null]],null]],null],[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",0,[[null,0,[[\"Activity\",\"(landing)\",[[\"Context\",\"(landing)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Context\",0,[[\"main\",0,[[null,0,[[\"Activity\",\"lp\",[[\"Context\",\"lp\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"slug|d\",[[\"Context\",\"slug|d\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"Suspense\",0,[],1,[\"Suspense Fallback\",0,[],null],1],[\"__next_outlet_boundary__\",2,[[\"Suspense\",0,[],2,[\"Suspense Fallback\",0,[],null],2]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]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",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KGxhbmRpbmcp/lp/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114784,
+                "slots": {
+                  "children": {
+                    "hints": 114848,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/54bc82830a83a5d8afdd4c1e96a775f1d59457322d3b4f2033f18527f02f485a/$/lp/[slug]",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(landing)/lp/[slug]/page"
+    },
+    "isFallback": true
+  }
+}

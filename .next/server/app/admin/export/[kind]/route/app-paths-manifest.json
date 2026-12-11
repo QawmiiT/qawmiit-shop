@@ -1,0 +1,3 @@
+{
+  "/admin/export/[kind]/route": "app/admin/export/[kind]/route.js"
+}

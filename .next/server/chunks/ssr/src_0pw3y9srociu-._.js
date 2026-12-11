@@ -1,0 +1,11 @@
+(()=>{"use strict";module.exports=[66051,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call Submit() from the server but Submit is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/components/admin/submit.tsx","Submit");a.s(["Submit",0,b])},85813,a=>{var b=a.i(66051);a.n(b)},42134,a=>{return a.a(async(b,c)=>{try{var d=a.i(61469),e=b([d]);async function f(a,b){let c=await (0,d.one)("SELECT count(*)::int c FROM blocklist WHERE (type = 'phone' AND value = $1) OR (type = 'ip' AND value = $2)",[a??"",b??""]);return(c?.c??0)>0}[d]=e.then?(await e)():e,a.s(["D",0,async function(){return(0,d.q)("SELECT * FROM blocklist ORDER BY id DESC")},"H",0,async function(a,b){return await (0,d.one)(`SELECT count(*) FILTER (WHERE phone = $1)::int by_phone, count(*) FILTER (WHERE ip = $2)::int by_ip
+     FROM orders WHERE created_at > now() - interval '24 hours'`,[a,b??""])??{by_phone:0,by_ip:0}},"V",0,f,"d",0,async function(a,b=50){let[c,e,g]=await Promise.all([(0,d.one)(`SELECT count(*)::int total,
+        count(*) FILTER (WHERE status = 'delivered')::int delivered,
+        count(*) FILTER (WHERE status = 'cancelled')::int cancelled,
+        count(*) FILTER (WHERE status = 'returned')::int returned
+       FROM orders WHERE phone = $1`,[a]),f(a,null),(0,d.one)("SELECT blocked FROM customers WHERE phone = $1",[a])]),h=c??{total:0,delivered:0,cancelled:0,returned:0},i=h.delivered+h.cancelled+h.returned,j=i?Math.round(h.delivered/i*100):null,k=[],l="new";null!==j&&(l=j>=80?"low":j>=b?"medium":"high",j<b&&k.push(`সফল ডেলিভারি মাত্র ${j}%`)),h.returned>=2&&(k.push(`${h.returned} বার রিটার্ন`),"low"===l&&(l="medium"));let m=e||!!g?.blocked;return m&&(k.push("ব্লকলিস্টে আছে"),l="high"),{...h,successRate:j,risk:l,blocked:m,reasons:k}},"y",0,async function(a,b,c){let e=await (0,d.one)(`SELECT o.id FROM orders o WHERE o.phone = $1 AND o.created_at > now() - ($2 || ' hours')::interval
+       AND o.status IN ('pending','confirmed','hold')
+       AND EXISTS (SELECT 1 FROM order_items i WHERE i.order_id = o.id AND i.product_id = ANY($3))
+     ORDER BY o.id DESC LIMIT 1`,[a,String(c),b]);return e?.id??null}]),c()}catch(a){c(a)}},!1)}];})()
+
+//# sourceMappingURL=src_0pw3y9srociu-._.js.map

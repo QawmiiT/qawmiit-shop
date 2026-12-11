@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order/
+
+Sitemap: https://ikroy.com/sitemap.xml

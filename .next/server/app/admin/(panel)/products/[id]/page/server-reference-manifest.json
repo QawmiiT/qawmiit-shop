@@ -1,0 +1,135 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "00e42c262eef6bb2d8d19f4a5116866b32458ec61e": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "607905cd6eeadeaae18ef55866237b0b71c66f9e11": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "setupOwner",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "60cf9da35bf14dc026fd73e6102865063d4e377c35": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "40073177abbe3fbe5124998d68391d0b27c510bbbc": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "deleteProduct",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "402d4b08753554e1d16b80141ac3531ef9b69aded8": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "saveBrand",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "40646f2e80163e21791f99f69d99ed63fd6fa8c79e": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "saveProduct",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "4073749001a1cda13b5046cbd1ef7f6230142edc7f": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "quickStock",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "4075de8c6280ec445e5c20316ad878265f8bfcc3b0": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "duplicateProduct",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "409b19fb862302994e43d974ed25998c838a90b4ee": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "deleteBrand",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "40c11908fa4fe2b4e0ae06c15728f6318b1b4949c0": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "deleteCategory",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "40c6a758751740cf2b3004a9e8df90ee78c2c5008e": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "moderateReview",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "40d2d2a6537d975faeb3017326f43a54973cae1fa1": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": true
+        }
+      },
+      "exportedName": "saveCategory",
+      "filename": "src/app/admin/actions/catalog.ts"
+    }
+  },
+  "edge": {}
+}

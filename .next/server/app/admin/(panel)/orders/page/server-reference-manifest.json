@@ -1,0 +1,135 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "00e42c262eef6bb2d8d19f4a5116866b32458ec61e": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "607905cd6eeadeaae18ef55866237b0b71c66f9e11": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "setupOwner",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "60cf9da35bf14dc026fd73e6102865063d4e377c35": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "00d5b1af5f64525ad44c3cf0302df627c48ca0880b": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "syncCourierStatus",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40216d13deb08960ed51371b905b6f7c73e8b4118d": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "changeStatus",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "409ebce6bdded42b665185d76c70d16df2866d6d25": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "saveOrderInfo",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40bf8c94442c46d6317075170c0b7d55364d62f269": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "checkFraud",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40cd0803a3a8daa3b2eaeea57d2f0a786f5a605b0f": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "sendToCourier",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40dc1f45aa2e274679f59fe1c187d4b111329e2e50": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "bulkAction",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40e5651515987123f8cd1ce0579e483c25b04dde94": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "convertIncomplete",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "40ec85dab14d65a75dbd22dd9b9ff8cb29c7155dcd": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "incompleteAction",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "60e68730fb6b1904efafe508832ff96d8462b53a92": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": true
+        }
+      },
+      "exportedName": "adminCreateOrder",
+      "filename": "src/app/admin/actions/orders.ts"
+    }
+  },
+  "edge": {}
+}
