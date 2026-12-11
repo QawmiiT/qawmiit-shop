@@ -5,7 +5,11 @@ import { redirect } from "next/navigation";
 import { one } from "./db";
 
 export const SESSION_COOKIE = "qit_admin";
-const secret = () => new TextEncoder().encode(process.env.AUTH_SECRET || "dev-only-change-me-please-32chars!!");
+const secret = () => {
+  const s = process.env.AUTH_SECRET;
+  if (!s && process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET is not set");
+  return new TextEncoder().encode(s || "dev-only-change-me-please-32chars!!");
+};
 
 export type Admin = { id: number; name: string; phone: string; role: "owner" | "manager" | "staff"; permissions: string[] };
 

@@ -1,9 +1,12 @@
 // Usage: DATABASE_URL=... ADMIN_PHONE=01XXXXXXXXX ADMIN_PASSWORD=... node db/seed.mjs [--demo]
 import pg from "pg";
+import { Client as NeonClient } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
 import { readFileSync } from "fs";
 
-const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const db = process.env.DB_DRIVER === "neon"
+  ? new NeonClient({ connectionString: process.env.DATABASE_URL })
+  : new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined });
 await db.connect();
 await db.query(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
 

@@ -27,3 +27,21 @@ export async function logout() {
   await destroySession();
   redirect("/admin/login");
 }
+
+/** First-run only: creates the owner account when no admin exists yet. */
+export async function setupOwner(_: unknown, form: FormData) {
+  const name = String(form.get("name") || "").trim() || "Owner";
+  const phone = normalizePhone(String(form.get("phone") || ""));
+  const password = String(form.get("password") || "");
+  if (!phone) return { error: "সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)" };
+  if (password.length < 8) return { error: "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে" };
+  if (password !== String(form.get("password2") || "")) return { error: "দুইটা পাসওয়ার্ড মিলেনি" };
+  const row = await one<{ id: number }>(
+    `INSERT INTO admins(name, phone, password_hash, role)
+     SELECT $1, $2, $3, 'owner' WHERE NOT EXISTS (SELECT 1 FROM admins) RETURNING id`,
+    [name, phone, await bcrypt.hash(password, 10)],
+  );
+  if (!row) return { error: "অ্যাডমিন আগেই তৈরি করা আছে, লগইন করুন" };
+  await createSession(row.id);
+  redirect("/admin");
+}
