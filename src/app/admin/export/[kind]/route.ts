@@ -16,7 +16,7 @@ export async function GET(_: Request, { params }: RouteContext<"/admin/export/[k
   if (kind === "customers" && can(admin, "customers")) rows = await q("SELECT name, phone, email, address, total_orders, total_spent, blocked, created_at FROM customers ORDER BY id");
   else if (kind === "orders" && can(admin, "orders"))
     rows = await q(`SELECT o.order_no, o.created_at, o.name, o.phone, o.address, o.status, o.payment_method, o.subtotal, o.shipping, o.discount, o.total, o.paid, o.courier, o.courier_tracking,
-      (SELECT string_agg(i.name || ' x' || i.qty, '; ') FROM order_items i WHERE i.order_id=o.id) items FROM orders o ORDER BY o.id DESC LIMIT 20000`);
+      (SELECT GROUP_CONCAT(i.name || ' x' || i.qty SEPARATOR '; ') FROM order_items i WHERE i.order_id=o.id) items FROM orders o ORDER BY o.id DESC LIMIT 20000`);
   else return new Response("Forbidden", { status: 403 });
   return new Response(csv(rows), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${kind}.csv"` } });
 }

@@ -57,7 +57,7 @@ export async function bulkAction(form: FormData) {
   if (action.startsWith("courier:")) {
     await bookMany(ids, action.slice(8), admin.id);
   } else if (action.startsWith("assign:")) {
-    await q("UPDATE orders SET assigned_to=$1 WHERE id = ANY($2)", [Number(action.slice(7)) || null, ids]);
+    await q("UPDATE orders SET assigned_to=$1 WHERE id IN ($2)", [Number(action.slice(7)) || null, ids]);
   } else {
     await setStatus(ids, action, admin.id);
   }
@@ -69,7 +69,7 @@ async function bookMany(ids: number[], courier: string, adminId: number) {
   const errors: string[] = [];
   for (const id of ids) {
     const o = await one<{ order_no: string; name: string; phone: string; address: string; total: number; paid: number; note: string | null; courier_consignment: string | null; n: number }>(
-      "SELECT order_no, name, phone, address, total, paid, note, courier_consignment, (SELECT sum(qty)::int FROM order_items WHERE order_id=o.id) n FROM orders o WHERE id=$1",
+      "SELECT order_no, name, phone, address, total, paid, note, courier_consignment, (SELECT sum(qty) FROM order_items WHERE order_id=o.id) n FROM orders o WHERE id=$1",
       [id],
     );
     if (!o || o.courier_consignment) continue;

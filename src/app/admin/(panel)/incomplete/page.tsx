@@ -17,11 +17,11 @@ export default async function Page({ searchParams }: PageProps<"/admin/incomplet
   const page = Math.max(1, Number(sp.page) || 1);
   const [rows, zones, counts] = await Promise.all([
     q<{ id: number; name: string | null; phone: string; address: string | null; cart: { name: string; variantName?: string; qty: number }[]; total: number; status: string; note: string | null; updated_at: string; n: number }>(
-      "SELECT *, count(*) OVER()::int n FROM incomplete_orders WHERE status = $1 ORDER BY updated_at DESC LIMIT 50 OFFSET $2",
+      "SELECT *, count(*) OVER() n FROM incomplete_orders WHERE status = $1 ORDER BY updated_at DESC LIMIT 50 OFFSET $2",
       [st, (page - 1) * 50],
     ),
     q<{ id: number; name: string }>("SELECT id, name FROM shipping_zones WHERE active ORDER BY sort"),
-    q<{ status: string; n: number }>("SELECT status, count(*)::int n FROM incomplete_orders GROUP BY status"),
+    q<{ status: string; n: number }>("SELECT status, count(*) n FROM incomplete_orders GROUP BY status"),
   ]);
   return (
     <div>

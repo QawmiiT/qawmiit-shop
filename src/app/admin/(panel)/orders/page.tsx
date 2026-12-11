@@ -28,20 +28,20 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
   const add = (sql: string, v: unknown) => { args.push(v); where.push(sql.replace("?", `$${args.length}`)); };
   if (status === "duplicate") where.push("o.duplicate_of IS NOT NULL");
   else if (status) add("o.status = ?", status);
-  if (term) add("(o.phone ILIKE ? OR o.order_no ILIKE $X OR o.name ILIKE $X)".replace(/\$X/g, `$${args.length + 1}`), `%${term}%`);
-  if (from) add("(o.created_at AT TIME ZONE 'Asia/Dhaka')::date >= ?::date", from);
-  if (to) add("(o.created_at AT TIME ZONE 'Asia/Dhaka')::date <= ?::date", to);
+  if (term) add("(o.phone LIKE ? OR o.order_no LIKE $X OR o.name LIKE $X)".replace(/\$X/g, `$${args.length + 1}`), `%${term}%`);
+  if (from) add("DATE(CONVERT_TZ(o.created_at,'+00:00','+06:00')) >= ?", from);
+  if (to) add("DATE(CONVERT_TZ(o.created_at,'+00:00','+06:00')) <= ?", to);
   if (source) add("o.source = ?", source);
   const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const limit = 50;
   const [rows, counts, staff, s] = await Promise.all([
     q<{ id: number; order_no: string; name: string; phone: string; address: string; total: number; status: string; payment_method: string; payment_status: string; source: string; courier: string | null; courier_tracking: string | null; fraud: FraudReport | null; duplicate_of: number | null; created_at: string; items: string; assignee: string | null; total_rows: number }>(
-      `SELECT o.*, a.name AS assignee, count(*) OVER()::int total_rows,
-        (SELECT string_agg(i.name || COALESCE(' ('||i.variant_name||')','') || ' x' || i.qty, ', ') FROM order_items i WHERE i.order_id = o.id) items
+      `SELECT o.*, a.name AS assignee, count(*) OVER() total_rows,
+        (SELECT GROUP_CONCAT(i.name || COALESCE(' ('||i.variant_name||')','') || ' x' || i.qty SEPARATOR ', ') FROM order_items i WHERE i.order_id = o.id) items
        FROM orders o LEFT JOIN admins a ON a.id = o.assigned_to ${w} ORDER BY o.id DESC LIMIT ${limit} OFFSET ${(page - 1) * limit}`,
       args,
     ),
-    q<{ status: string; n: number }>("SELECT status, count(*)::int n FROM orders GROUP BY status"),
+    q<{ status: string; n: number }>("SELECT status, count(*) n FROM orders GROUP BY status"),
     q<{ id: number; name: string }>("SELECT id, name FROM admins WHERE active ORDER BY name"),
     loadSettings(),
   ]);

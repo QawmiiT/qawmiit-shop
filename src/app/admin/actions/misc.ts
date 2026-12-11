@@ -24,7 +24,7 @@ export async function addBlock(form: FormData) {
   const type = str(form, "type") === "ip" ? "ip" : "phone";
   const value = type === "phone" ? normalizePhone(str(form, "value")) : str(form, "value");
   if (!value) return;
-  await q("INSERT INTO blocklist(type, value, reason) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING", [type, value, strOrNull(form, "reason")]);
+  await q("INSERT INTO blocklist(type, value, reason) VALUES ($1,$2,$3) ON DUPLICATE KEY UPDATE reason = reason", [type, value, strOrNull(form, "reason")]);
   if (type === "phone") await q("UPDATE customers SET blocked=true WHERE phone=$1", [value]);
   done();
 }
@@ -85,8 +85,8 @@ export async function saveLanding(form: FormData) {
   } catch {}
   const args = [title, slug, int(form, "product_id"), JSON.stringify(blocks), strOrNull(form, "theme_color"), bool(form, "active")];
   let lid = id;
-  if (id) await q("UPDATE landing_pages SET title=$1, slug=$2, product_id=$3, blocks=$4::jsonb, theme_color=$5, active=$6 WHERE id=$7", [...args, id]);
-  else lid = (await q<{ id: number }>("INSERT INTO landing_pages(title, slug, product_id, blocks, theme_color, active) VALUES ($1,$2,$3,$4::jsonb,$5,$6) RETURNING id", args))[0].id;
+  if (id) await q("UPDATE landing_pages SET title=$1, slug=$2, product_id=$3, blocks=$4, theme_color=$5, active=$6 WHERE id=$7", [...args, id]);
+  else lid = (await q<{ id: number }>("INSERT INTO landing_pages(title, slug, product_id, blocks, theme_color, active) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", args))[0].id;
   done("landing", `landing-${slug}`);
   redirect(`/admin/landing/${lid}?saved=1`);
 }
@@ -165,7 +165,7 @@ export async function sendCampaign(form: FormData) {
 /* ---------- accounts & targets ---------- */
 export async function addTransaction(form: FormData) {
   const admin = await requireAdmin("accounts");
-  await q("INSERT INTO transactions(type, category, amount, note, date, created_by) VALUES ($1,$2,$3,$4,COALESCE($5::date, current_date),$6)", [
+  await q("INSERT INTO transactions(type, category, amount, note, date, created_by) VALUES ($1,$2,$3,$4,COALESCE($5, current_date),$6)", [
     str(form, "type") === "income" ? "income" : "expense", str(form, "category") || "Other", int(form, "amount") ?? 0, strOrNull(form, "note"), strOrNull(form, "date"), admin.id,
   ]);
   done();
@@ -177,7 +177,7 @@ export async function deleteTransaction(form: FormData) {
 }
 export async function saveTarget(form: FormData) {
   await requireAdmin("reports");
-  await q("INSERT INTO targets(month, sales_target, order_target) VALUES ($1,$2,$3) ON CONFLICT (month) DO UPDATE SET sales_target=EXCLUDED.sales_target, order_target=EXCLUDED.order_target", [
+  await q("INSERT INTO targets(month, sales_target, order_target) VALUES ($1,$2,$3) ON DUPLICATE KEY UPDATE sales_target=VALUES(sales_target), order_target=VALUES(order_target)", [
     str(form, "month"), int(form, "sales_target") ?? 0, int(form, "order_target") ?? 0,
   ]);
   done();

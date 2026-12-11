@@ -11,7 +11,7 @@ type C = { id: number; name: string; slug: string; parent_id: number | null; ima
 
 export default async function Page() {
   await requireAdmin("products");
-  const cats = await q<C>("SELECT c.*, (SELECT count(*)::int FROM products p WHERE p.category_id = c.id) n FROM categories c ORDER BY sort, name");
+  const cats = await q<C>("SELECT c.*, (SELECT count(*) FROM products p WHERE p.category_id = c.id) n FROM categories c ORDER BY sort, name");
   const Form = ({ c }: { c?: C }) => (
     <form action={saveCategory} className="grid sm:grid-cols-6 gap-2 items-end">
       {c && <input type="hidden" name="id" value={c.id} />}

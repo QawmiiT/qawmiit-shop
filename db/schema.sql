@@ -1,109 +1,109 @@
--- Shop schema (PostgreSQL 14+). Money is stored as integer Taka.
+-- Shop schema (MariaDB 10.6+ / MySQL 8). Money is stored as integer Taka. Times are UTC.
 CREATE TABLE IF NOT EXISTS settings (
-  key text PRIMARY KEY,
-  value jsonb NOT NULL DEFAULT '{}'::jsonb
-);
+  `key` VARCHAR(191) PRIMARY KEY,
+  value JSON NOT NULL DEFAULT ('{}')
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS admins (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
-  phone text UNIQUE NOT NULL,
+  phone VARCHAR(191) UNIQUE NOT NULL,
   email text,
   password_hash text NOT NULL,
-  role text NOT NULL DEFAULT 'staff',           -- owner | manager | staff
-  permissions text[] NOT NULL DEFAULT '{}',     -- module keys for staff
-  active boolean NOT NULL DEFAULT true,
-  last_login_at timestamptz,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  role VARCHAR(191) NOT NULL DEFAULT 'staff',           -- owner | manager | staff
+  permissions JSON NOT NULL DEFAULT ('[]'),     -- module keys for staff
+  active BOOLEAN NOT NULL DEFAULT true,
+  last_login_at DATETIME(3),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS categories (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
-  slug text UNIQUE NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
   parent_id int REFERENCES categories(id) ON DELETE SET NULL,
   image text,
   sort int NOT NULL DEFAULT 0,
-  active boolean NOT NULL DEFAULT true
-);
+  active BOOLEAN NOT NULL DEFAULT true
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS brands (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
-  slug text UNIQUE NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
   logo text
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS products (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
-  slug text UNIQUE NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
   sku text,
   category_id int REFERENCES categories(id) ON DELETE SET NULL,
   brand_id int REFERENCES brands(id) ON DELETE SET NULL,
   short_desc text,
-  description text,
+  description MEDIUMTEXT,
   price int NOT NULL DEFAULT 0,
   sale_price int,
   cost_price int,
   stock int NOT NULL DEFAULT 0,
   low_stock_alert int NOT NULL DEFAULT 5,
-  images text[] NOT NULL DEFAULT '{}',
+  images JSON NOT NULL DEFAULT ('[]'),
   video_url text,
-  tags text[] NOT NULL DEFAULT '{}',
-  is_digital boolean NOT NULL DEFAULT false,
-  featured boolean NOT NULL DEFAULT false,
-  active boolean NOT NULL DEFAULT true,
-  free_shipping boolean NOT NULL DEFAULT false,
+  tags JSON NOT NULL DEFAULT ('[]'),
+  is_digital BOOLEAN NOT NULL DEFAULT false,
+  featured BOOLEAN NOT NULL DEFAULT false,
+  active BOOLEAN NOT NULL DEFAULT true,
+  free_shipping BOOLEAN NOT NULL DEFAULT false,
   seo_title text,
   seo_desc text,
   sold int NOT NULL DEFAULT 0,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX IF NOT EXISTS products_cat_idx ON products(category_id);
 
 CREATE TABLE IF NOT EXISTS product_variants (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   product_id int NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   name text NOT NULL,            -- e.g. "Red / XL"
   sku text,
   price int,
   sale_price int,
   stock int NOT NULL DEFAULT 0
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS reviews (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   product_id int NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   name text NOT NULL,
   phone text,
-  rating int NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  rating int NOT NULL ,
   comment text,
-  approved boolean NOT NULL DEFAULT false,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  approved BOOLEAN NOT NULL DEFAULT false,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS customers (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text,
-  phone text UNIQUE NOT NULL,
+  phone VARCHAR(191) UNIQUE NOT NULL,
   email text,
   address text,
   district text,
   total_orders int NOT NULL DEFAULT 0,
   total_spent int NOT NULL DEFAULT 0,
-  blocked boolean NOT NULL DEFAULT false,
+  blocked BOOLEAN NOT NULL DEFAULT false,
   note text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS orders (
-  id serial PRIMARY KEY,
-  order_no text UNIQUE NOT NULL,
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_no VARCHAR(191) UNIQUE NOT NULL,
   customer_id int REFERENCES customers(id) ON DELETE SET NULL,
   name text NOT NULL,
-  phone text NOT NULL,
+  phone VARCHAR(32) NOT NULL,
   address text NOT NULL,
   district text,
   zone_id int,
@@ -114,31 +114,31 @@ CREATE TABLE IF NOT EXISTS orders (
   discount int NOT NULL DEFAULT 0,
   total int NOT NULL DEFAULT 0,
   paid int NOT NULL DEFAULT 0,
-  payment_method text NOT NULL DEFAULT 'cod',   -- cod | bkash | nagad | sslcommerz | bkash_manual | nagad_manual
-  payment_status text NOT NULL DEFAULT 'unpaid', -- unpaid | partial | paid | refunded
+  payment_method VARCHAR(191) NOT NULL DEFAULT 'cod',   -- cod | bkash | nagad | sslcommerz | bkash_manual | nagad_manual
+  payment_status VARCHAR(191) NOT NULL DEFAULT 'unpaid', -- unpaid | partial | paid | refunded
   payment_trx text,
-  status text NOT NULL DEFAULT 'pending',       -- pending | confirmed | processing | shipped | delivered | cancelled | returned | hold
+  status VARCHAR(32) NOT NULL DEFAULT 'pending',       -- pending | confirmed | processing | shipped | delivered | cancelled | returned | hold
   coupon_code text,
   courier text,
   courier_tracking text,
   courier_consignment text,
   courier_status text,
   assigned_to int REFERENCES admins(id) ON DELETE SET NULL,
-  source text NOT NULL DEFAULT 'web',           -- web | landing | pos | manual
+  source VARCHAR(191) NOT NULL DEFAULT 'web',           -- web | landing | pos | manual
   landing_id int,
   ip text,
   user_agent text,
-  fraud jsonb,
+  fraud JSON,
   duplicate_of int,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX IF NOT EXISTS orders_phone_idx ON orders(phone);
 CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status);
 CREATE INDEX IF NOT EXISTS orders_created_idx ON orders(created_at);
 
 CREATE TABLE IF NOT EXISTS order_items (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   order_id int NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
   product_id int REFERENCES products(id) ON DELETE SET NULL,
   variant_id int REFERENCES product_variants(id) ON DELETE SET NULL,
@@ -148,194 +148,203 @@ CREATE TABLE IF NOT EXISTS order_items (
   cost int,
   qty int NOT NULL,
   total int NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS order_logs (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   order_id int NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
   admin_id int REFERENCES admins(id) ON DELETE SET NULL,
   action text NOT NULL,
   note text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS incomplete_orders (
-  id serial PRIMARY KEY,
-  session_key text UNIQUE NOT NULL,
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  session_key VARCHAR(191) UNIQUE NOT NULL,
   name text,
   phone text,
   address text,
-  cart jsonb NOT NULL DEFAULT '[]'::jsonb,
+  cart JSON NOT NULL DEFAULT ('[]'),
   total int NOT NULL DEFAULT 0,
-  status text NOT NULL DEFAULT 'new',            -- new | called | converted | cancelled
+  status VARCHAR(191) NOT NULL DEFAULT 'new',            -- new | called | converted | cancelled
   note text,
   ip text,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS coupons (
-  id serial PRIMARY KEY,
-  code text UNIQUE NOT NULL,
-  type text NOT NULL DEFAULT 'fixed',            -- fixed | percent
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(191) UNIQUE NOT NULL,
+  type VARCHAR(191) NOT NULL DEFAULT 'fixed',            -- fixed | percent
   value int NOT NULL,
   min_order int NOT NULL DEFAULT 0,
   max_discount int,
   usage_limit int,
   per_phone_limit int,
   used int NOT NULL DEFAULT 0,
-  free_shipping boolean NOT NULL DEFAULT false,
-  starts_at timestamptz,
-  ends_at timestamptz,
-  active boolean NOT NULL DEFAULT true,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  free_shipping BOOLEAN NOT NULL DEFAULT false,
+  starts_at DATETIME(3),
+  ends_at DATETIME(3),
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- flash | combo | popup | bulk (buy X get discount)
 CREATE TABLE IF NOT EXISTS offers (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   type text NOT NULL,
   title text NOT NULL,
-  slug text UNIQUE,
-  product_ids int[] NOT NULL DEFAULT '{}',
-  discount_type text NOT NULL DEFAULT 'percent',
+  slug VARCHAR(191) UNIQUE,
+  product_ids JSON NOT NULL DEFAULT ('[]'),
+  discount_type VARCHAR(191) NOT NULL DEFAULT 'percent',
   discount_value int NOT NULL DEFAULT 0,
   combo_price int,
-  config jsonb NOT NULL DEFAULT '{}'::jsonb,
-  starts_at timestamptz,
-  ends_at timestamptz,
-  active boolean NOT NULL DEFAULT true,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  config JSON NOT NULL DEFAULT ('{}'),
+  starts_at DATETIME(3),
+  ends_at DATETIME(3),
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS banners (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   title text,
   subtitle text,
   image text NOT NULL,
   link text,
-  position text NOT NULL DEFAULT 'hero',          -- hero | promo
+  position VARCHAR(191) NOT NULL DEFAULT 'hero',          -- hero | promo
   sort int NOT NULL DEFAULT 0,
-  active boolean NOT NULL DEFAULT true
-);
+  active BOOLEAN NOT NULL DEFAULT true
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS pages (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   title text NOT NULL,
-  slug text UNIQUE NOT NULL,
-  content text NOT NULL DEFAULT '',
-  show_in_footer boolean NOT NULL DEFAULT true,
-  active boolean NOT NULL DEFAULT true
-);
+  slug VARCHAR(191) UNIQUE NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  show_in_footer BOOLEAN NOT NULL DEFAULT true,
+  active BOOLEAN NOT NULL DEFAULT true
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS landing_pages (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   title text NOT NULL,
-  slug text UNIQUE NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
   product_id int REFERENCES products(id) ON DELETE SET NULL,
-  blocks jsonb NOT NULL DEFAULT '[]'::jsonb,
+  blocks JSON NOT NULL DEFAULT ('[]'),
   theme_color text,
-  active boolean NOT NULL DEFAULT true,
+  active BOOLEAN NOT NULL DEFAULT true,
   views int NOT NULL DEFAULT 0,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS shipping_zones (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
   charge int NOT NULL,
   sort int NOT NULL DEFAULT 0,
-  active boolean NOT NULL DEFAULT true
-);
+  active BOOLEAN NOT NULL DEFAULT true
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS blocklist (
-  id serial PRIMARY KEY,
-  type text NOT NULL,                              -- phone | ip
-  value text NOT NULL,
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  type VARCHAR(16) NOT NULL,                       -- phone | ip
+  value VARCHAR(191) NOT NULL,
   reason text,
-  created_at timestamptz NOT NULL DEFAULT now(),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   UNIQUE (type, value)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS transactions (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   type text NOT NULL,                              -- income | expense
   category text NOT NULL,
   amount int NOT NULL,
   note text,
-  date date NOT NULL DEFAULT current_date,
+  date DATE NOT NULL DEFAULT (CURRENT_DATE),
   created_by int REFERENCES admins(id) ON DELETE SET NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS targets (
-  month text PRIMARY KEY,                          -- YYYY-MM
+  month VARCHAR(191) PRIMARY KEY,                          -- YYYY-MM
   sales_target int NOT NULL DEFAULT 0,
   order_target int NOT NULL DEFAULT 0
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS message_logs (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   channel text NOT NULL,                           -- sms | email | whatsapp
   recipient text NOT NULL,
   message text NOT NULL,
   status text NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS subscribers (
-  id serial PRIMARY KEY,
-  contact text UNIQUE NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  contact VARCHAR(191) UNIQUE NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS suppliers (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
   phone text,
   address text,
   note text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS purchases (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   supplier_id int REFERENCES suppliers(id) ON DELETE SET NULL,
   ref text,
   total int NOT NULL DEFAULT 0,
   paid int NOT NULL DEFAULT 0,
   note text,
-  date date NOT NULL DEFAULT current_date,
+  date DATE NOT NULL DEFAULT (CURRENT_DATE),
   created_by int REFERENCES admins(id) ON DELETE SET NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS purchase_items (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   purchase_id int NOT NULL REFERENCES purchases(id) ON DELETE CASCADE,
   product_id int REFERENCES products(id) ON DELETE SET NULL,
   variant_id int REFERENCES product_variants(id) ON DELETE SET NULL,
   qty int NOT NULL,
   cost int NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS blog_categories (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   name text NOT NULL,
-  slug text UNIQUE NOT NULL
-);
+  slug VARCHAR(191) UNIQUE NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS blog_posts (
-  id serial PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   title text NOT NULL,
-  slug text UNIQUE NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
   category_id int REFERENCES blog_categories(id) ON DELETE SET NULL,
   cover text,
   excerpt text,
-  content text NOT NULL DEFAULT '',
+  content MEDIUMTEXT NOT NULL,
   seo_title text,
   seo_desc text,
-  published boolean NOT NULL DEFAULT true,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
+  published BOOLEAN NOT NULL DEFAULT true,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Internal secrets generated by the app (e.g. session signing key when AUTH_SECRET is not set)
+CREATE TABLE IF NOT EXISTS app_secrets (
+  `key` VARCHAR(191) PRIMARY KEY,
+  value text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Order ids come from a sequence so the order number is known before insert
+CREATE SEQUENCE IF NOT EXISTS order_seq START WITH 1 INCREMENT BY 1;

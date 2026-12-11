@@ -10,7 +10,7 @@ export const metadata = { title: "ল্যান্ডিং পেজ" };
 export default async function Page() {
   await requireAdmin("marketing");
   const rows = await q<{ id: number; title: string; slug: string; active: boolean; product: string | null; orders: number; sales: number }>(
-    `SELECT l.id, l.title, l.slug, l.active, p.name product, count(o.id)::int orders, COALESCE(sum(o.total),0)::int sales
+    `SELECT l.id, l.title, l.slug, l.active, p.name product, count(o.id) orders, COALESCE(sum(o.total),0) sales
      FROM landing_pages l LEFT JOIN products p ON p.id=l.product_id LEFT JOIN orders o ON o.landing_id=l.id AND o.status NOT IN ('cancelled')
      GROUP BY l.id, p.name ORDER BY l.id DESC`,
   );

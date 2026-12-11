@@ -19,10 +19,10 @@ export async function POST(req: Request) {
   if (!phone) return jsonError("invalid phone");
   await q(
     `INSERT INTO incomplete_orders(session_key, name, phone, address, cart, total, ip)
-     VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7)
-     ON CONFLICT (session_key) DO UPDATE SET name = EXCLUDED.name, phone = EXCLUDED.phone, address = EXCLUDED.address,
-       cart = EXCLUDED.cart, total = EXCLUDED.total, updated_at = now(),
-       status = CASE WHEN incomplete_orders.status = 'converted' THEN 'new' ELSE incomplete_orders.status END`,
+     VALUES ($1,$2,$3,$4,$5,$6,$7)
+     ON DUPLICATE KEY UPDATE status = CASE WHEN status = 'converted' THEN 'new' ELSE status END,
+       name = VALUES(name), phone = VALUES(phone), address = VALUES(address),
+       cart = VALUES(cart), total = VALUES(total), updated_at = CURRENT_TIMESTAMP(3)`,
     [p.data.key, p.data.name, phone, p.data.address, JSON.stringify(p.data.cart.slice(0, 50)), p.data.total, clientIp(req)],
   );
   return Response.json({ ok: true });

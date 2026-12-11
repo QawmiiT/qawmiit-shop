@@ -1,13 +1,15 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: mariadb:11.4
     restart: unless-stopped
     environment:
-      POSTGRES_DB: shop
-      POSTGRES_USER: shop
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      MARIADB_DATABASE: shop
+      MARIADB_USER: shop
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - dbdata:/var/lib/mysql
   app:
     build:
       context: .
@@ -16,8 +18,8 @@ services:
     restart: unless-stopped
     depends_on: [db]
     environment:
-      DATABASE_URL: postgres://shop:${POSTGRES_PASSWORD}@db:5432/shop
-      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env}
+      DATABASE_URL: mysql://shop:${DB_PASSWORD}@db:3306/shop
+      AUTH_SECRET: ${AUTH_SECRET:-}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ikroy.com}
       ADMIN_PHONE: ${ADMIN_PHONE:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
@@ -26,5 +28,5 @@ services:
     volumes:
       - uploads:/app/uploads
 volumes:
-  pgdata:
+  dbdata:
   uploads:

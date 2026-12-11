@@ -174,9 +174,9 @@ function deepMerge<T>(base: T, over: unknown): T {
 
 /** Uncached, full settings including secrets. Server-only use. */
 export async function loadSettings(): Promise<Settings> {
-  const rows = await q<{ key: string; value: unknown }>("SELECT key, value FROM settings");
+  const rows = await q<{ key: string; value: unknown }>("SELECT `key`, value FROM settings");
   const obj: Record<string, unknown> = {};
-  for (const r of rows) obj[r.key] = r.value;
+  for (const r of rows) obj[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
   return deepMerge(DEFAULT_SETTINGS, obj);
 }
 
@@ -222,7 +222,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
 
 export async function saveSettingsSection(key: keyof Settings, value: unknown) {
   await q(
-    "INSERT INTO settings(key, value) VALUES ($1, $2::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+    "INSERT INTO settings(`key`, value) VALUES ($1, $2) ON DUPLICATE KEY UPDATE value = VALUES(value)",
     [key, JSON.stringify(value)],
   );
 }

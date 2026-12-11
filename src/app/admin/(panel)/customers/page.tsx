@@ -16,8 +16,8 @@ export default async function Page({ searchParams }: PageProps<"/admin/customers
   const sort = sp.sort === "spent" ? "total_spent DESC" : sp.sort === "orders" ? "total_orders DESC" : "id DESC";
   const page = Math.max(1, Number(sp.page) || 1);
   const rows = await q<{ id: number; name: string | null; phone: string; address: string | null; total_orders: number; total_spent: number; blocked: boolean; created_at: string; delivered: number; n: number }>(
-    `SELECT c.*, (SELECT count(*)::int FROM orders o WHERE o.phone=c.phone AND o.status='delivered') delivered, count(*) OVER()::int n
-     FROM customers c WHERE ($1 = '' OR c.phone ILIKE '%'||$1||'%' OR c.name ILIKE '%'||$1||'%') ORDER BY ${sort} LIMIT 50 OFFSET $2`,
+    `SELECT c.*, (SELECT count(*) FROM orders o WHERE o.phone=c.phone AND o.status='delivered') delivered, count(*) OVER() n
+     FROM customers c WHERE ($1 = '' OR c.phone LIKE '%'||$1||'%' OR c.name LIKE '%'||$1||'%') ORDER BY ${sort} LIMIT 50 OFFSET $2`,
     [term, (page - 1) * 50],
   );
   return (

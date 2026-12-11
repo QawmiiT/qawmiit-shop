@@ -43,7 +43,7 @@ export async function validateCoupon(code: string, subtotal: number, phone: stri
   if (c.usage_limit && c.used >= c.usage_limit) throw new OrderError("কুপনের ব্যবহার সীমা শেষ");
   if (subtotal < c.min_order) throw new OrderError(`কুপনের জন্য সর্বনিম্ন ${c.min_order} টাকার অর্ডার লাগবে`);
   if (c.per_phone_limit && phone) {
-    const u = await one<{ n: number }>("SELECT count(*)::int n FROM orders WHERE phone = $1 AND upper(coupon_code) = upper($2) AND status <> 'cancelled'", [phone, c.code]);
+    const u = await one<{ n: number }>("SELECT count(*) n FROM orders WHERE phone = $1 AND upper(coupon_code) = upper($2) AND status <> 'cancelled'", [phone, c.code]);
     if ((u?.n ?? 0) >= c.per_phone_limit) throw new OrderError("আপনি এই কুপনটি ইতিমধ্যে ব্যবহার করেছেন");
   }
   let discount = c.type === "percent" ? Math.round((subtotal * c.value) / 100) : c.value;
@@ -54,7 +54,7 @@ export async function validateCoupon(code: string, subtotal: number, phone: stri
 async function flashPrices(productIds: number[]) {
   const offers = await q<{ product_ids: number[]; discount_type: string; discount_value: number }>(
     `SELECT product_ids, discount_type, discount_value FROM offers WHERE type = 'flash' AND active
-       AND (starts_at IS NULL OR starts_at <= now()) AND ends_at > now() AND product_ids && $1`,
+       AND (starts_at IS NULL OR starts_at <= now()) AND ends_at > now() AND JSON_OVERLAPS(product_ids, $1)`,
     [productIds],
   );
   return (pid: number, price: number) => {
@@ -82,13 +82,13 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   // Load products & variants; prices are always computed on the server.
   const pids = [...new Set(input.items.map((i) => i.productId))];
   const products = await q<{ id: number; name: string; price: number; sale_price: number | null; cost_price: number | null; stock: number; free_shipping: boolean; is_digital: boolean }>(
-    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital FROM products WHERE id = ANY($1) AND active",
+    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital FROM products WHERE id IN ($1) AND active",
     [pids],
   );
   const vids = input.items.map((i) => i.variantId).filter(Boolean) as number[];
   const variants = vids.length
     ? await q<{ id: number; product_id: number; name: string; price: number | null; sale_price: number | null; stock: number }>(
-        "SELECT id, product_id, name, price, sale_price, stock FROM product_variants WHERE id = ANY($1)",
+        "SELECT id, product_id, name, price, sale_price, stock FROM product_variants WHERE id IN ($1)",
         [vids],
       )
     : [];
@@ -108,7 +108,7 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
 
   // Fraud Guard: max quantity per product for new and/or returning customers.
   if (s.fraud.qtyLimitEnabled && !ctx.skipFraud) {
-    const prev = await one<{ n: number }>("SELECT count(*)::int n FROM orders WHERE phone = $1", [phone]);
+    const prev = await one<{ n: number }>("SELECT count(*) n FROM orders WHERE phone = $1", [phone]);
     const isOld = (prev?.n ?? 0) > 0;
     if ((isOld && s.fraud.qtyLimitOldUsers) || (!isOld && s.fraud.qtyLimitNewUsers)) {
       const over = lines.find((l) => l.qty > s.fraud.maxQtyPerProduct);
@@ -139,14 +139,14 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
 
   const isManualPay = input.paymentMethod.endsWith("_manual");
   const order = await tx(async (c) => {
-    const { rows: [{ id }] } = await c.query<{ id: number }>("SELECT nextval('orders_id_seq')::int AS id");
+    const { rows: [{ id }] } = await c.query<{ id: number }>("SELECT NEXTVAL(order_seq) AS id");
     const orderNo = `${1000 + id}${Math.floor(10 + Math.random() * 90)}`;
-    const cust = await c.query<{ id: number }>(
+    await c.query(
       `INSERT INTO customers(name, phone, email, address) VALUES ($1, $2, NULLIF($3,''), $4)
-       ON CONFLICT (phone) DO UPDATE SET name = EXCLUDED.name, address = EXCLUDED.address, email = COALESCE(EXCLUDED.email, customers.email)
-       RETURNING id`,
+       ON DUPLICATE KEY UPDATE name = VALUES(name), address = VALUES(address), email = COALESCE(VALUES(email), email)`,
       [input.name, phone, input.email ?? "", input.address],
     );
+    const cust = await c.query<{ id: number }>("SELECT id FROM customers WHERE phone = $1", [phone]);
     await c.query(
       `INSERT INTO orders(id, order_no, customer_id, name, phone, address, zone_id, note, subtotal, shipping, discount, total, paid,
          payment_method, payment_status, payment_trx, status, coupon_code, source, landing_id, ip, user_agent, fraud, duplicate_of, assigned_to)

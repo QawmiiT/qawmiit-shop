@@ -31,7 +31,7 @@ export type Variant = { id: number; name: string; price: number | null; sale_pri
 export type Category = { id: number; name: string; slug: string; image: string | null; parent_id: number | null };
 
 const CARD_COLS = `p.id, p.name, p.slug, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
-  (SELECT round(avg(rating)::numeric,1)::float FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
+  (SELECT round(avg(rating),1) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
 
 export async function getCategories(): Promise<Category[]> {
   "use cache";
@@ -65,7 +65,7 @@ export async function getHomeData() {
     ),
   ]);
   const flashProducts = flash?.product_ids.length
-    ? await q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND id = ANY($1)`, [flash.product_ids])
+    ? await q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND id IN ($1)`, [flash.product_ids])
     : [];
   return { banners, featured, latest, bestsellers, flash: flash ? { ...flash, ends_at: String(flash.ends_at), products: flashProducts } : null };
 }
@@ -75,7 +75,7 @@ export async function searchProducts(term: string) {
   cacheLife("hours");
   cacheTag("products");
   return q<Product>(
-    `SELECT ${CARD_COLS} FROM products p WHERE active AND (name ILIKE $1 OR sku ILIKE $1 OR $2 = ANY(tags)) ORDER BY sold DESC LIMIT 48`,
+    `SELECT ${CARD_COLS} FROM products p WHERE active AND (name LIKE $1 OR sku LIKE $1 OR JSON_CONTAINS(tags, JSON_QUOTE($2))) ORDER BY sold DESC LIMIT 48`,
     [`%${term}%`, term.toLowerCase()],
   );
 }
@@ -86,8 +86,8 @@ export async function getProduct(slug: string) {
   cacheTag("products", `product-${slug}`);
   const p = await one<Product>(
     `SELECT p.*, c.name AS category_name, c.slug AS category_slug, b.name AS brand_name,
-       (SELECT round(avg(rating)::numeric,1)::float FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating,
-       (SELECT count(*)::int FROM reviews r WHERE r.product_id = p.id AND r.approved) AS review_count
+       (SELECT round(avg(rating),1) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating,
+       (SELECT count(*) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS review_count
      FROM products p LEFT JOIN categories c ON c.id = p.category_id LEFT JOIN brands b ON b.id = p.brand_id
      WHERE p.slug = $1 AND p.active`,
     [slug],
@@ -96,7 +96,7 @@ export async function getProduct(slug: string) {
   const [variants, reviews, related] = await Promise.all([
     q<Variant>("SELECT id, name, price, sale_price, stock FROM product_variants WHERE product_id = $1 ORDER BY id", [p.id]),
     q<{ id: number; name: string; rating: number; comment: string; created_at: string }>(
-      "SELECT id, name, rating, comment, created_at::text FROM reviews WHERE product_id = $1 AND approved ORDER BY id DESC LIMIT 20",
+      "SELECT id, name, rating, comment, DATE_FORMAT(created_at,'%Y-%m-%dT%H:%i:%sZ') created_at FROM reviews WHERE product_id = $1 AND approved ORDER BY id DESC LIMIT 20",
       [p.id],
     ),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND category_id = $1 AND id <> $2 ORDER BY sold DESC LIMIT 8`, [p.category_id, p.id]),
@@ -177,7 +177,7 @@ export async function getCategoryProducts(categoryId: number) {
   cacheLife("max");
   cacheTag("products");
   return q<Product & { created_ts: number }>(
-    `SELECT ${CARD_COLS}, extract(epoch FROM p.created_at)::int AS created_ts FROM products p
+    `SELECT ${CARD_COLS}, UNIX_TIMESTAMP(p.created_at) AS created_ts FROM products p
      WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1))
      ORDER BY created_at DESC LIMIT 120`,
     [categoryId],
@@ -188,7 +188,7 @@ export async function getListingProducts() {
   "use cache";
   cacheLife("max");
   cacheTag("products");
-  return q<Product & { created_ts: number }>(`SELECT ${CARD_COLS}, extract(epoch FROM p.created_at)::int AS created_ts FROM products p WHERE active ORDER BY created_at DESC LIMIT 240`);
+  return q<Product & { created_ts: number }>(`SELECT ${CARD_COLS}, UNIX_TIMESTAMP(p.created_at) AS created_ts FROM products p WHERE active ORDER BY created_at DESC LIMIT 240`);
 }
 
 export type Post = { id: number; title: string; slug: string; cover: string | null; excerpt: string | null; content: string; seo_title: string | null; seo_desc: string | null; created_at: string; category: string | null };
@@ -197,12 +197,12 @@ export async function getPosts() {
   "use cache";
   cacheLife("max");
   cacheTag("blog");
-  return q<Post>("SELECT b.*, b.created_at::text, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE published ORDER BY b.id DESC LIMIT 100");
+  return q<Post>("SELECT b.*, DATE_FORMAT(b.created_at,'%Y-%m-%dT%H:%i:%sZ') created_at, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE published ORDER BY b.id DESC LIMIT 100");
 }
 
 export async function getPost(slug: string) {
   "use cache";
   cacheLife("max");
   cacheTag("blog");
-  return one<Post>("SELECT b.*, b.created_at::text, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE b.slug=$1 AND published", [slug]);
+  return one<Post>("SELECT b.*, DATE_FORMAT(b.created_at,'%Y-%m-%dT%H:%i:%sZ') created_at, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE b.slug=$1 AND published", [slug]);
 }

@@ -31,7 +31,7 @@ export async function savePurchase(form: FormData) {
   const paid = Math.min(total, int(form, "paid") ?? 0);
   await tx(async (c) => {
     const { rows } = await c.query<{ id: number }>(
-      "INSERT INTO purchases(supplier_id, ref, total, paid, note, date, created_by) VALUES ($1,$2,$3,$4,$5,COALESCE($6::date,current_date),$7) RETURNING id",
+      "INSERT INTO purchases(supplier_id, ref, total, paid, note, date, created_by) VALUES ($1,$2,$3,$4,$5,COALESCE($6,current_date),$7) RETURNING id",
       [int(form, "supplier_id"), strOrNull(form, "ref"), total, paid, strOrNull(form, "note"), strOrNull(form, "date"), admin.id],
     );
     for (const i of items) {

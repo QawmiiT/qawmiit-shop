@@ -15,9 +15,9 @@ export default async function Products({ searchParams }: PageProps<"/admin/produ
   const page = Math.max(1, Number(sp.page) || 1);
   const [rows, cats] = await Promise.all([
     q<{ id: number; name: string; sku: string | null; price: number; sale_price: number | null; stock: number; active: boolean; featured: boolean; images: string[]; sold: number; cat: string | null; n: number }>(
-      `SELECT p.id, p.name, p.sku, p.price, p.sale_price, p.stock, p.active, p.featured, p.images, p.sold, c.name cat, count(*) OVER()::int n
+      `SELECT p.id, p.name, p.sku, p.price, p.sale_price, p.stock, p.active, p.featured, p.images, p.sold, c.name cat, count(*) OVER() n
        FROM products p LEFT JOIN categories c ON c.id = p.category_id
-       WHERE ($1 = '' OR p.name ILIKE '%' || $1 || '%' OR p.sku ILIKE '%' || $1 || '%') AND ($2 = 0 OR p.category_id = $2)
+       WHERE ($1 = '' OR p.name LIKE '%' || $1 || '%' OR p.sku LIKE '%' || $1 || '%') AND ($2 = 0 OR p.category_id = $2)
        ORDER BY p.id DESC LIMIT 50 OFFSET $3`,
       [term, cat, (page - 1) * 50],
     ),

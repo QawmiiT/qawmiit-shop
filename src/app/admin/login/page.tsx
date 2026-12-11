@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { one } from "@/lib/db";
 import { LoginForm } from "./form";
 import { SetupForm } from "./setup-form";
@@ -6,7 +7,8 @@ import { SetupForm } from "./setup-form";
 export const metadata = { title: "Admin Login", robots: { index: false } };
 
 async function AuthForm() {
-  const row = await one<{ n: number }>("SELECT count(*)::int AS n FROM admins");
+  await connection();
+  const row = await one<{ n: number }>("SELECT count(*) AS n FROM admins");
   return row && row.n === 0 ? <SetupForm /> : <LoginForm />;
 }
 

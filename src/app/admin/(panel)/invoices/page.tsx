@@ -16,10 +16,10 @@ export default async function Invoices({ searchParams }: PageProps<"/admin/invoi
   const status = String(sp.status || "");
   const s = await loadSettings();
   const orders = await q<{ id: number; order_no: string; name: string; phone: string; address: string; subtotal: number; shipping: number; discount: number; total: number; paid: number; payment_method: string; courier: string | null; courier_tracking: string | null; note: string | null; created_at: string }>(
-    ids.length ? "SELECT * FROM orders WHERE id = ANY($1) ORDER BY id" : no ? "SELECT * FROM orders WHERE order_no = $1" : status ? "SELECT * FROM orders WHERE status = $1 ORDER BY id LIMIT 200" : "SELECT * FROM orders WHERE false",
+    ids.length ? "SELECT * FROM orders WHERE id IN ($1) ORDER BY id" : no ? "SELECT * FROM orders WHERE order_no = $1" : status ? "SELECT * FROM orders WHERE status = $1 ORDER BY id LIMIT 200" : "SELECT * FROM orders WHERE false",
     ids.length ? [ids] : no ? [no] : status ? [status] : [],
   );
-  const items = orders.length ? await q<{ order_id: number; name: string; variant_name: string | null; price: number; qty: number; total: number }>("SELECT * FROM order_items WHERE order_id = ANY($1)", [orders.map((o) => o.id)]) : [];
+  const items = orders.length ? await q<{ order_id: number; name: string; variant_name: string | null; price: number; qty: number; total: number }>("SELECT * FROM order_items WHERE order_id IN ($1)", [orders.map((o) => o.id)]) : [];
 
   return (
     <div>

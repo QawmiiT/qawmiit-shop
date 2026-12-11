@@ -52,7 +52,7 @@ export async function saveProduct(form: FormData) {
         keep.push(r.rows[0].id);
       }
     }
-    await c.query("DELETE FROM product_variants WHERE product_id=$1 AND NOT (id = ANY($2))", [pid, keep]);
+    await c.query("DELETE FROM product_variants WHERE product_id=$1 AND NOT (id IN ($2))", [pid, keep]);
     if (variants.length) await c.query("UPDATE products SET stock = (SELECT COALESCE(sum(stock),0) FROM product_variants WHERE product_id=$1) WHERE id=$1", [pid]);
     return pid;
   });
@@ -72,7 +72,7 @@ export async function duplicateProduct(form: FormData) {
   const id = int(form, "id");
   const r = await one<{ id: number }>(
     `INSERT INTO products(name, slug, sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, images, tags, active)
-     SELECT name || ' (copy)', slug || '-' || floor(random()*100000)::int, sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, images, tags, false
+     SELECT name || ' (copy)', slug || '-' || floor(random()*100000), sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, images, tags, false
      FROM products WHERE id=$1 RETURNING id`,
     [id],
   );

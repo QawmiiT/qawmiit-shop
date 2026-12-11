@@ -18,8 +18,8 @@ export default async function Page({ searchParams }: PageProps<"/admin/purchases
     productsForPicker(),
     q<{ id: number; cost_price: number | null }>("SELECT id, cost_price FROM products"),
     q<{ id: number; ref: string | null; total: number; paid: number; date: string; supplier: string | null; items: string }>(
-      `SELECT p.id, p.ref, p.total, p.paid, to_char(p.date,'DD Mon YYYY') date, s.name supplier,
-        (SELECT string_agg(pr.name || ' x' || i.qty, ', ') FROM purchase_items i LEFT JOIN products pr ON pr.id=i.product_id WHERE i.purchase_id=p.id) items
+      `SELECT p.id, p.ref, p.total, p.paid, DATE_FORMAT(p.date,'%d %b %Y') date, s.name supplier,
+        (SELECT GROUP_CONCAT(pr.name || ' x' || i.qty SEPARATOR ', ') FROM purchase_items i LEFT JOIN products pr ON pr.id=i.product_id WHERE i.purchase_id=p.id) items
        FROM purchases p LEFT JOIN suppliers s ON s.id=p.supplier_id ORDER BY p.id DESC LIMIT 100`,
     ),
   ]);

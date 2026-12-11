@@ -11,7 +11,7 @@ type S = { id: number; name: string; phone: string | null; address: string | nul
 
 export default async function Page() {
   await requireAdmin("products");
-  const rows = await q<S>("SELECT s.*, COALESCE(sum(p.total),0)::int total, COALESCE(sum(p.paid),0)::int paid FROM suppliers s LEFT JOIN purchases p ON p.supplier_id=s.id GROUP BY s.id ORDER BY s.name");
+  const rows = await q<S>("SELECT s.*, COALESCE(sum(p.total),0) total, COALESCE(sum(p.paid),0) paid FROM suppliers s LEFT JOIN purchases p ON p.supplier_id=s.id GROUP BY s.id ORDER BY s.name");
   return (
     <div className="space-y-4">
       <PageHead title="সাপ্লায়ার" icon={Factory} />

@@ -13,16 +13,16 @@ export default async function Page({ searchParams }: PageProps<"/admin/accounts"
   const month = String((await searchParams).month || new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7));
   const [tx, sales, cats] = await Promise.all([
     q<{ id: number; type: string; category: string; amount: number; note: string | null; date: string; by: string | null }>(
-      "SELECT t.*, to_char(t.date,'DD Mon') date, a.name by FROM transactions t LEFT JOIN admins a ON a.id=t.created_by WHERE to_char(t.date,'YYYY-MM')=$1 ORDER BY t.date DESC, t.id DESC",
+      "SELECT t.*, DATE_FORMAT(t.date,'%d %b') date, a.name `by` FROM transactions t LEFT JOIN admins a ON a.id=t.created_by WHERE DATE_FORMAT(t.date,'%Y-%m')=$1 ORDER BY t.date DESC, t.id DESC",
       [month],
     ),
     one<{ revenue: number; cogs: number; shipping: number; n: number }>(
-      `SELECT COALESCE(sum(o.total),0)::int revenue, COALESCE(sum(o.shipping),0)::int shipping, count(*)::int n,
-        COALESCE((SELECT sum(COALESCE(i.cost,0)*i.qty) FROM order_items i JOIN orders o2 ON o2.id=i.order_id WHERE o2.status='delivered' AND to_char(o2.created_at AT TIME ZONE 'Asia/Dhaka','YYYY-MM')=$1),0)::int cogs
-       FROM orders o WHERE o.status='delivered' AND to_char(o.created_at AT TIME ZONE 'Asia/Dhaka','YYYY-MM')=$1`,
+      `SELECT COALESCE(sum(o.total),0) revenue, COALESCE(sum(o.shipping),0) shipping, count(*) n,
+        COALESCE((SELECT sum(COALESCE(i.cost,0)*i.qty) FROM order_items i JOIN orders o2 ON o2.id=i.order_id WHERE o2.status='delivered' AND DATE_FORMAT(CONVERT_TZ(o2.created_at,'+00:00','+06:00'),'%Y-%m')=$1),0) cogs
+       FROM orders o WHERE o.status='delivered' AND DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=$1`,
       [month],
     ),
-    q<{ category: string; type: string; v: number }>("SELECT category, type, sum(amount)::int v FROM transactions WHERE to_char(date,'YYYY-MM')=$1 GROUP BY 1,2 ORDER BY v DESC", [month]),
+    q<{ category: string; type: string; v: number }>("SELECT category, type, sum(amount) v FROM transactions WHERE DATE_FORMAT(date,'%Y-%m')=$1 GROUP BY 1,2 ORDER BY v DESC", [month]),
   ]);
   const inc = tx.filter((t) => t.type === "income").reduce((a, b) => a + b.amount, 0);
   const exp = tx.filter((t) => t.type === "expense").reduce((a, b) => a + b.amount, 0);

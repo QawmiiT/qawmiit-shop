@@ -5,11 +5,24 @@ import { redirect } from "next/navigation";
 import { one } from "./db";
 
 export const SESSION_COOKIE = "qit_admin";
-const secret = () => {
-  const s = process.env.AUTH_SECRET;
-  if (!s && process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET is not set");
-  return new TextEncoder().encode(s || "dev-only-change-me-please-32chars!!");
-};
+let secretKey: Promise<Uint8Array> | null = null;
+
+/** AUTH_SECRET if set; otherwise a random key generated once and kept in the database. */
+function secret(): Promise<Uint8Array> {
+  secretKey ??= (async () => {
+    let s = process.env.AUTH_SECRET;
+    if (!s) {
+      const random = Buffer.from(crypto.getRandomValues(new Uint8Array(48))).toString("base64url");
+      await one("INSERT IGNORE INTO app_secrets(`key`, value) VALUES ('auth', $1)", [random]);
+      s = (await one<{ value: string }>("SELECT value FROM app_secrets WHERE `key` = 'auth'"))!.value;
+    }
+    return new TextEncoder().encode(s);
+  })().catch((e) => {
+    secretKey = null;
+    throw e;
+  });
+  return secretKey;
+}
 
 export type Admin = { id: number; name: string; phone: string; role: "owner" | "manager" | "staff"; permissions: string[] };
 
@@ -18,7 +31,7 @@ export async function createSession(adminId: number) {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret());
+    .sign(await secret());
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -35,7 +48,7 @@ export async function destroySession() {
 export async function verifyToken(token: string | undefined) {
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret());
+    const { payload } = await jwtVerify(token, await secret());
     return Number(payload.sub) || null;
   } catch {
     return null;

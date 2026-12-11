@@ -15,10 +15,10 @@ export default async function Page({ searchParams }: PageProps<"/admin/inventory
   const [rows, sum] = await Promise.all([
     q<{ id: number; name: string; price: number; sale_price: number | null; stock: number; low_stock_alert: number; variants: { id: number; name: string; stock: number }[] }>(
       `SELECT p.id, p.name, p.price, p.sale_price, p.stock, p.low_stock_alert,
-        COALESCE((SELECT json_agg(json_build_object('id', v.id, 'name', v.name, 'stock', v.stock) ORDER BY v.id) FROM product_variants v WHERE v.product_id = p.id), '[]') variants
+        COALESCE((SELECT JSON_ARRAYAGG(JSON_OBJECT('id', v.id, 'name', v.name, 'stock', v.stock) ORDER BY v.id) FROM product_variants v WHERE v.product_id = p.id), '[]') variants
        FROM products p WHERE NOT p.is_digital ${low ? "AND p.stock <= p.low_stock_alert" : ""} ORDER BY p.stock, p.name LIMIT 500`,
     ),
-    q<{ units: number; value: number; cost: number; low: number }>("SELECT COALESCE(sum(stock),0)::int units, COALESCE(sum(stock*price),0)::bigint::int value, COALESCE(sum(stock*COALESCE(cost_price,0)),0)::bigint::int cost, count(*) FILTER (WHERE stock <= low_stock_alert)::int low FROM products WHERE NOT is_digital AND active"),
+    q<{ units: number; value: number; cost: number; low: number }>("SELECT COALESCE(sum(stock),0) units, COALESCE(sum(stock*price),0) value, COALESCE(sum(stock*COALESCE(cost_price,0)),0) cost, COUNT(CASE WHEN stock <= low_stock_alert THEN 1 END) low FROM products WHERE NOT is_digital AND active"),
   ]);
   const s = sum[0];
   return (

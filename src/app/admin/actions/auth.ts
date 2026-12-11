@@ -18,7 +18,7 @@ export async function login(_: unknown, form: FormData) {
     return { error: "মোবাইল নম্বর বা পাসওয়ার্ড ভুল" };
   }
   attempts.delete(phone);
-  await q("UPDATE admins SET last_login_at = now() WHERE id = $1", [admin.id]);
+  await q("UPDATE admins SET last_login_at = CURRENT_TIMESTAMP(3) WHERE id = $1", [admin.id]);
   await createSession(admin.id);
   redirect("/admin");
 }
@@ -38,7 +38,7 @@ export async function setupOwner(_: unknown, form: FormData) {
   if (password !== String(form.get("password2") || "")) return { error: "দুইটা পাসওয়ার্ড মিলেনি" };
   const row = await one<{ id: number }>(
     `INSERT INTO admins(name, phone, password_hash, role)
-     SELECT $1, $2, $3, 'owner' WHERE NOT EXISTS (SELECT 1 FROM admins) RETURNING id`,
+     SELECT $1, $2, $3, 'owner' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM admins) RETURNING id`,
     [name, phone, await bcrypt.hash(password, 10)],
   );
   if (!row) return { error: "অ্যাডমিন আগেই তৈরি করা আছে, লগইন করুন" };
