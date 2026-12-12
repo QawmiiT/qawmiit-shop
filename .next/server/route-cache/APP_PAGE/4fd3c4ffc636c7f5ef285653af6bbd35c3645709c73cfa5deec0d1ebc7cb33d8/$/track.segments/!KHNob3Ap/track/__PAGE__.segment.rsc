@@ -1,0 +1,32 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"$Sreact.suspense"
+d:I[97367,["$4"],"OutletBoundary"]
+11:"ViewportBoundary"
+12:I[97367,["$4"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$4"],"$13"]
+15:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:300
+10:X
+a:[["children",{"s":"__PAGE__","h":16546,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-10","children":[["$","h1",null,{"className":"text-2xl font-bold mb-4","children":"অর্ডার ট্র্যাক করুন"}],["$","$b",null,{"fallback":null,"children":"$Lc"}]]}],null,["$","$Ld",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":"$10","s":"$9"}}]]
+2:[["children",{"s":"track","h":16450,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(shop)","h":16386,"c":"$Q2"}]]
+17:X
+1a:X
+0:{"t":{"t":{"s":"","h":16402,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"অর্ডার ট্র্যাক করুন | My Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"property":"og:title","content":"অর্ডার ট্র্যাক করুন | My Shop"}],["$","meta","4",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","5",{"property":"og:site_name","content":"My Shop"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"অর্ডার ট্র্যাক করুন | My Shop"}],["$","meta","9",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","10",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L15","11",{}]]}]}],null]}],null]}],"p":"$@16","v":"$17","s":"$9"}},"u":"$@18","a":"$@19","b":"HcgYbH_o98--DVDm8_ne6","r":"$1a"}
+e:null
+9:C
+17:C
+1a:C
+10:C
+18:true
+19:[2643]
+7:"$undefined"
+16:"$undefined"

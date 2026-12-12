@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,67983,a=>{"use strict";var b=a.i(43476),c=a.i(77043);a.s(["PrintButton",0,function(){return(0,b.jsxs)("button",{onClick:()=>window.print(),className:"btn btn-brand no-print",children:[(0,b.jsx)(c.f,{size:16})," প্রিন্ট করুন"]})}])}]);

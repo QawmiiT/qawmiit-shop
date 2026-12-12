@@ -1,0 +1,114 @@
+{
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts",
+      "durability": {
+        "e10d6d7960217508a3551391bce42a15": {
+          "codeHash": "96070a78d81dc8b4147f872128cbb224",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "00e42c262eef6bb2d8d19f4a5116866b32458ec61e": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "607905cd6eeadeaae18ef55866237b0b71c66f9e11": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "setupOwner",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "60cf9da35bf14dc026fd73e6102865063d4e377c35": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions/auth.ts"
+    },
+    "40551d8af32fa4e1c8c9a83952e47afaf7f1810967": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "saveBundle",
+      "filename": "src/app/admin/actions/more.ts"
+    },
+    "4057bd0ef75dcc66456a457b3ddac50290fa210128": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "revokeApiKey",
+      "filename": "src/app/admin/actions/more.ts"
+    },
+    "40cb8933cbea00a319af52351d39d525b2db62231d": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "deleteBundle",
+      "filename": "src/app/admin/actions/more.ts"
+    },
+    "600c9f2524b3468cbbb668d7fa7f1481935248984d": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        }
+      },
+      "exportedName": "createApiKey",
+      "filename": "src/app/admin/actions/more.ts"
+    }
+  },
+  "edge": {}
+}

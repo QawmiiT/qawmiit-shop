@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/(panel)/layout,_N_T_/admin/(panel)/discounts/layout,_N_T_/admin/(panel)/discounts/page,_N_T_/admin/discounts,settings"
+  },
+  "postponed": "3260:[1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/3lwf2pv4sjm5a.css\":null},\"scriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null,\"/_next/static/chunks/2od1x_ho1np80.js\":null,\"/_next/static/chunks/3b3oldynzcdga.js\":null,\"/_next/static/chunks/1cd8prl_6f9kz.js\":null,\"/_next/static/chunks/turbopack-2lihmh2pdnr2x.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/2qrky_51740rl.js\":null,\"/_next/static/chunks/0nof8idbk6j-b.js\":null,\"/_next/static/chunks/0ibipd8_--x4z.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",0,[[null,0,[[\"Activity\",\"admin\",[[\"Context\",\"admin\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"(panel)\",[[\"Context\",\"(panel)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[null,0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"div\",1,[[\"aside\",1,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null],[\"div\",3,[[\"main\",1,[[\"Suspense\",0,[[null,0,[[\"Activity\",\"discounts\",[[\"Context\",\"discounts\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Suspense\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[],{\"0\":2}]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null,[\"Suspense Fallback\",0,[],null],1]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]eJx9Vttyo7oS/RdeJzUDAl/IW0xsDE7IDokRaDIPuhCELWEFMDaeyr/vkm87M3XqPLiE1c3q7tWrJX4bTbupc+P2t/Get5Qbt78/bwyKKT/u/XwzxuaAAUqcgcsYHVPCTOv9HYxMezAaU2JhywYOdejQMt+Mm5+/bn6+Ge7QHJl4NGZji9ExcSxn9D4eAQuMKSEAOG/GzZthDb8Pvltvxq9fOlBetXWvHzostrlxazzeb8pwercPis3+qWpKascdlctSPxM5a9FLMAzW1iCYRRti35UPXmhmkDUYDkSw2pTOAjvOIp87C7xzFvhb8OTJj60nN9+8apV7su53xf/yUVtPdltP1luv4n3QBHLfITAun8pAx5BZilQG3K2OEZS7kvq8IzqvMtg9JjyDs/PPC5qgYpssjQ9ZOtld/BG0OIa7Cx5HftyjNDpoe+xzjsG0CaYhJ5I1GYwFBcUpLoxEJt0O98EwKHVeYkvtmCM75OTlvFeJjqWxlZ3yOXKCYWsS0Fz+b4kdqwxo+0Oh6lWh6lGh6vtC1Y7mo9E8OAvsOQvcn5/lmSOgV82RyM8cfjtx1Zb3hdqkhfooNAY/++v3fzgL3J5xNMc/NAeZnfRUJtvMXpdPZejFs+fy/WVXMp8LAv/qsZhxBiwV+GJ55HseKgJnfX6s+XGHVhREcnnkMgORINWzrnWFVssBep2ceiRna5wmmuP94wmjQ/NkxaYRpzJ+ZXPRHGPJqMnS6IDho8Y7YN+1l8Bt0DTqGByYwUqZtEqEzjUDXGSg7Vj6fMyXymTPoOjRMmkzKJpgpWQG9wf0sisp4B0zBx3zdW1xz+CyCaSlyNrtkZ/0wWqz0z2mMhFLwBWdTxSR7B8mrzaO5ogTGYlYuv2rnZgUiDVaxpsMtvzs01EZCyoiS/NA7SjSusogu8yD7yzwh7PAm0s/dC957snm6dTPTX7qZ/PkyUr3tr8/aeSjK1T9UKgP+6SXj0OhHKp7nTqLPDr3duAs8OqsjyNGp3VRV4X6+FGoWr/zXijVnVb8XJxz2v6ls915Vo85aRylsb558uO8qmtupFDOfaHUqlCOfdLx5phXovX3NZf6yav4CUMoPZsy4nQeW1QmIZFRR9JJg9JYXHr84IVrlk4aDCPO/CTFcLAmNguI1m4fDB9XsfvghTtiTyzqBcO8DwWRs5L4yfpr75kvTOL/N48o5eblLMDQ4ghcbfrsqq/nhJ80WSpeEYw6ImOtXev9qKWkC1ZqFFSxYv5efPE/ZHao6DxWBDgXzBqlwiZ2uKbXc8OtXr7E1ZjIF4cMuBapdBw1CvRswrBB8Ll8koiTeSROZ8mp9mAV7B7v74p3725/WicSp1yg2X4bvd7tHr3JOLhf6v0dSsMV0rNTmU1QhYKmiaIymeI0MqkUK+YFQyRnDQXLJqhmZr7cKwKFnrUtg/vmwQvbLNV1xIpIepw1JMNnHY9Mxfpavx23L/D5UneVvcYh8i7nYqywHXfYmqjcT5qvfgS4FfETiNJQISlWWfoHfzJbxx2BM0UEElQKedKD6Eh5xeYMtP/FklxkMH499+JwyY/4AqBlpO+Ds+35yj/1ZwMCky2bPx7ry4C7/qLDEoPZAX/lSQ44ArM/dEbtqMmA2xKY9Hn51dfipEo4+T8azWTLKeBPDFolSoPrXZFBxtF0YBEYCnqtN+wy0Ar29/7pPuoZjEwM3e1RJyISRD4Xr9DdonR9mcvd8R6ZxX0+FdPrnatn0wvd99RcGDdGi4vGuP1pNHnbllXRGL9ujKbFIjdubdO8MdpS5k2LpTJurZE7Mscjy7TN4fi7NXTBjZHvVam/amxrYA9N/UKdd1iUDLe5cQsGLjBN8/PG4LiZ7pUoadnGXxzaepv/YZye8U6GOscs3mzaf3CNZYRlrlP99fl5Y+QVrXvV5myy2VbsrtZF/P78/PwX82U8pA==",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/!KHBhbmVsKQ/discounts/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/0282311a6e649057b449e3a910006f1cd846d9c3880c5b4bdfd4e83dbfe816ec/$/admin/discounts",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/(panel)/discounts/page"
+    },
+    "isFallback": false
+  }
+}
