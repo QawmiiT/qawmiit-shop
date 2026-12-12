@@ -147,7 +147,7 @@ async function Landing({ params }: PageProps<"/lp/[slug]">) {
       {p && (
         <section id="order" className="scroll-mt-4">
           <h2 className="text-2xl font-bold text-center mb-4">অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
-          <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} qtyLimit={s.qtyLimit} fixedItems={fixed} landingId={lp.id} />
+          <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} qtyLimit={s.qtyLimit} requireDistrict={s.requireDistrict} fixedItems={fixed} landingId={lp.id} />
         </section>
       )}
       <a href={`tel:${s.store.phone}`} className="btn btn-ghost w-full"><Phone size={18} /> কল করুন: {s.store.phone}</a>

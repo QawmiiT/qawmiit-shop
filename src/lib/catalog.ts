@@ -206,3 +206,29 @@ export async function getPost(slug: string) {
   cacheTag("blog");
   return one<Post>("SELECT b.*, DATE_FORMAT(b.created_at,'%Y-%m-%dT%H:%i:%sZ') created_at, c.name category FROM blog_posts b LEFT JOIN blog_categories c ON c.id=b.category_id WHERE b.slug=$1 AND published", [slug]);
 }
+
+export type BundleProduct = { id: number; name: string; slug: string; image: string | null; price: number; stock: number };
+export async function getBundle(slug: string) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("bundles", "products");
+  const b = await one<{ id: number; name: string; slug: string; description: string | null; image: string | null; price: number; item_count: number; product_ids: number[] }>(
+    "SELECT id, name, slug, description, image, price, item_count, product_ids FROM bundles WHERE slug = $1 AND active",
+    [slug],
+  );
+  if (!b) return null;
+  const products = b.product_ids.length
+    ? await q<BundleProduct>(
+        "SELECT id, name, slug, JSON_VALUE(images,'$[0]') image, COALESCE(NULLIF(sale_price,0), price) price, stock FROM products WHERE id IN ($1) AND active ORDER BY name",
+        [b.product_ids],
+      )
+    : [];
+  return { ...b, products };
+}
+export async function bundleSlugs() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("bundles");
+  const r = await q<{ slug: string }>("SELECT slug FROM bundles WHERE active ORDER BY id DESC LIMIT 20");
+  return r.length ? r : [{ slug: "_" }];
+}

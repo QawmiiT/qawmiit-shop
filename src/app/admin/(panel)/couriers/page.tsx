@@ -1,19 +1,22 @@
-import { PackageCheck } from "lucide-react";
+import Link from "next/link";
+import { Truck } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { loadSettings } from "@/lib/settings";
 import { PageHead, Panel } from "@/components/admin/ui";
 import { SettingsForm } from "@/components/admin/settings-form";
 import { SBool, SText, SSelect } from "@/components/admin/settings-fields";
 
-export const metadata = { title: "কুরিয়ার" };
+export const metadata = { title: "Courier & Delivery" };
 
 export default async function Page() {
   await requireAdmin("settings");
-  const c = (await loadSettings()).couriers;
+  const all = await loadSettings();
+  const c = all.couriers;
+  const k = all.courierCheck;
   return (
     <div>
-      <PageHead title="কুরিয়ার ইন্টিগ্রেশন" icon={PackageCheck} />
-      <SettingsForm sections={["couriers"]}>
+      <PageHead title="Courier & Delivery" icon={Truck}><Link href="/admin/shipping" className="btn btn-ghost">ডেলিভারি চার্জ (জোন)</Link></PageHead>
+      <SettingsForm sections={["couriers", "courierCheck"]}>
         <Panel><SSelect name="couriers.default" label="ডিফল্ট কুরিয়ার" value={c.default} options={[["", "—"], ["steadfast", "Steadfast"], ["pathao", "Pathao"], ["redx", "RedX"]]} /></Panel>
         <Panel title="Steadfast">
           <div className="grid sm:grid-cols-2 gap-3">
@@ -42,6 +45,26 @@ export default async function Page() {
             <SText name="couriers.redx.pickupStoreId" label="Pickup Store ID" value={c.redx.pickupStoreId} />
           </div>
         </Panel>
+        <div id="courier-check" className="scroll-mt-20">
+          <Panel title="কুরিয়ার রিপোর্ট / Fraud Checker (সব কুরিয়ারের ডেলিভারি হিস্টোরি)">
+            <p className="text-xs text-slate-500 mb-3">
+              কাস্টমারের ফোন নম্বর দিয়ে Steadfast, Pathao ও RedX এ আগে কয়টা পার্সেল ডেলিভারি/ক্যান্সেল হয়েছে তা দেখায় (সব মার্চেন্ট মিলিয়ে)।
+              এর জন্য আপনার মার্চেন্ট প্যানেলের লগইন লাগে (API key না)। যেকোনো একটা দিলেও চলবে। পাসওয়ার্ড শুধু আপনার ডাটাবেসে থাকে।
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              <SBool name="courierCheck.enabled" label="কুরিয়ার রিপোর্ট চালু" value={k.enabled} />
+              <SBool name="courierCheck.autoOnOrder" label="নতুন অর্ডার আসলেই অটো চেক" value={k.autoOnOrder} />
+              <SText name="courierCheck.cacheHours" label="একই নম্বর আবার চেক (ঘণ্টা পর)" value={k.cacheHours} type="number" />
+              <span />
+              <SText name="courierCheck.steadfastEmail" label="Steadfast লগইন ইমেইল" value={k.steadfastEmail} />
+              <SText name="courierCheck.steadfastPassword" label="Steadfast পাসওয়ার্ড" value={k.steadfastPassword} type="password" />
+              <SText name="courierCheck.pathaoUser" label="Pathao মার্চেন্ট ইমেইল/ফোন" value={k.pathaoUser} />
+              <SText name="courierCheck.pathaoPassword" label="Pathao পাসওয়ার্ড" value={k.pathaoPassword} type="password" />
+              <SText name="courierCheck.redxPhone" label="RedX মার্চেন্ট ফোন" value={k.redxPhone} placeholder="01XXXXXXXXX" />
+              <SText name="courierCheck.redxPassword" label="RedX পাসওয়ার্ড" value={k.redxPassword} type="password" />
+            </div>
+          </Panel>
+        </div>
       </SettingsForm>
     </div>
   );

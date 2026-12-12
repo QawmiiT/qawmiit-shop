@@ -25,7 +25,7 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
         </a>
       )}
       {s.popup.enabled && <OfferPopup title={s.popup.title} text={s.popup.text} image={s.popup.image} link={s.popup.link} delay={s.popup.delaySeconds} />}
-      <Tracking pixel={s.marketing.fbPixelId} gtm={s.marketing.gtmId} ga4={s.marketing.ga4Id} tiktok={s.marketing.tiktokPixelId} tawk={s.marketing.tawkId} custom={s.marketing.headScripts} />
+      <Tracking pixel={s.marketing.fbPixelId} gtm={s.marketing.gtmId} ga4={s.marketing.ga4Id} tiktok={s.marketing.tiktokPixelId} tawk={s.marketing.tawkId} custom={[s.marketing.headScripts, s.marketing.liveChatScript].filter(Boolean).join("\n")} />
     </CartProvider>
   );
 }

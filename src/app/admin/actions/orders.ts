@@ -8,44 +8,22 @@ import { loadSettings } from "@/lib/settings";
 import { bookCourier, courierStatus } from "@/lib/integrations/couriers";
 import { createOrder, notifyStatus, OrderError, type OrderInputT } from "@/lib/orders";
 import { fraudReport } from "@/lib/fraud";
-import { ORDER_STATUSES } from "@/lib/format";
+import { setOrderStatus } from "@/lib/order-status";
+import { courierReport } from "@/lib/integrations/courier-report";
 
-const RESTOCK = ["cancelled", "returned"];
-
-async function setStatus(ids: number[], status: string, adminId: number | null) {
-  if (!(ORDER_STATUSES as readonly string[]).includes(status)) throw new Error("Invalid status");
-  await tx(async (c) => {
-    for (const id of ids) {
-      const { rows } = await c.query<{ status: string }>("SELECT status FROM orders WHERE id=$1 FOR UPDATE", [id]);
-      const prev = rows[0]?.status;
-      if (!prev || prev === status) continue;
-      const items = (await c.query<{ product_id: number; variant_id: number | null; qty: number }>("SELECT product_id, variant_id, qty FROM order_items WHERE order_id=$1", [id])).rows;
-      const sign = RESTOCK.includes(status) && !RESTOCK.includes(prev) ? 1 : !RESTOCK.includes(status) && RESTOCK.includes(prev) ? -1 : 0;
-      if (sign)
-        for (const it of items) {
-          await c.query("UPDATE products SET stock = stock + $1, sold = sold - $1 WHERE id=$2", [sign * it.qty, it.product_id]);
-          if (it.variant_id) await c.query("UPDATE product_variants SET stock = stock + $1 WHERE id=$2", [sign * it.qty, it.variant_id]);
-        }
-      await c.query(
-        `UPDATE orders SET status=$1, updated_at=now(),
-           paid = CASE WHEN $1='delivered' AND payment_method='cod' THEN total ELSE paid END,
-           payment_status = CASE WHEN $1='delivered' THEN 'paid' ELSE payment_status END
-         WHERE id=$2`,
-        [status, id],
-      );
-      await c.query("INSERT INTO order_logs(order_id, admin_id, action, note) VALUES ($1,$2,'status',$3)", [id, adminId, `${prev} → ${status}`]);
-    }
-  });
-  const s = await loadSettings();
-  after(async () => {
-    for (const id of ids) await notifyStatus(s, id, status);
-  });
-}
+const setStatus = (ids: number[], status: string, adminId: number | null) => setOrderStatus(ids, status, adminId);
 
 export async function changeStatus(form: FormData) {
   const admin = await requireAdmin("orders");
   await setStatus([int(form, "id")!], str(form, "status"), admin.id);
   done("products");
+}
+
+export async function checkCourier(form: FormData) {
+  await requireAdmin("orders");
+  const phone = str(form, "phone");
+  if (phone) await courierReport(await loadSettings(), phone, true);
+  done();
 }
 
 export async function bulkAction(form: FormData) {
@@ -75,9 +53,9 @@ async function bookMany(ids: number[], courier: string, adminId: number) {
     if (!o || o.courier_consignment) continue;
     const r = await bookCourier(s, courier, { invoice: o.order_no, name: o.name, phone: o.phone, address: o.address, cod: Math.max(0, o.total - o.paid), note: o.note, itemCount: o.n || 1 });
     if (r.ok) {
-      await q("UPDATE orders SET courier=$1, courier_consignment=$2, courier_tracking=$3, courier_status=$4, status='shipped', updated_at=now() WHERE id=$5", [courier, r.consignment, r.tracking, r.status, id]);
+      await q("UPDATE orders SET courier=$1, courier_consignment=$2, courier_tracking=$3, courier_status=$4, status=IF($6, 'shipped', status), updated_at=now() WHERE id=$5", [courier, r.consignment, r.tracking, r.status, id, s.backend.autoInCourier]);
       await q("INSERT INTO order_logs(order_id, admin_id, action, note) VALUES ($1,$2,'courier',$3)", [id, adminId, `${courier}: ${r.tracking}`]);
-      after(() => notifyStatus(s, id, "shipped"));
+      if (s.backend.autoInCourier) after(() => notifyStatus(s, id, "shipped"));
     } else {
       errors.push(`#${o.order_no}: ${r.error}`);
       await q("INSERT INTO order_logs(order_id, admin_id, action, note) VALUES ($1,$2,'courier_error',$3)", [id, adminId, r.error]);

@@ -26,7 +26,7 @@ export async function fraudReport(phone: string, minSuccessRate = 50): Promise<F
     one<{ total: number; delivered: number; cancelled: number; returned: number }>(
       `SELECT count(*) total,
         COUNT(CASE WHEN status = 'delivered' THEN 1 END) delivered,
-        COUNT(CASE WHEN status = 'cancelled' THEN 1 END) cancelled,
+        COUNT(CASE WHEN status IN ('cancelled','fake') THEN 1 END) cancelled,
         COUNT(CASE WHEN status = 'returned' THEN 1 END) returned
        FROM orders WHERE phone = $1`,
       [phone],

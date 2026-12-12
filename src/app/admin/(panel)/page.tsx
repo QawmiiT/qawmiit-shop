@@ -11,14 +11,14 @@ export default async function Dashboard() {
   await requireAdmin("dashboard");
   const month = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7);
   const [today, mon, pending, incomplete, statuses, days, top, low, target, profit, expense] = await Promise.all([
-    one<{ n: number; v: number }>(`SELECT count(*) n, COALESCE(sum(total),0) v FROM orders WHERE status NOT IN ('cancelled') AND DATE(CONVERT_TZ(created_at,'+00:00','+06:00')) = DATE(CONVERT_TZ(now(),'+00:00','+06:00'))`),
-    one<{ n: number; v: number }>(`SELECT count(*) n, COALESCE(sum(total),0) v FROM orders WHERE status NOT IN ('cancelled','returned') AND DATE_FORMAT(CONVERT_TZ(created_at,'+00:00','+06:00'),'%Y-%m') = $1`, [month]),
+    one<{ n: number; v: number }>(`SELECT count(*) n, COALESCE(sum(total),0) v FROM orders WHERE status NOT IN ('cancelled','fake','trash') AND DATE(CONVERT_TZ(created_at,'+00:00','+06:00')) = DATE(CONVERT_TZ(now(),'+00:00','+06:00'))`),
+    one<{ n: number; v: number }>(`SELECT count(*) n, COALESCE(sum(total),0) v FROM orders WHERE status NOT IN ('cancelled','returned','fake','trash','lost') AND DATE_FORMAT(CONVERT_TZ(created_at,'+00:00','+06:00'),'%Y-%m') = $1`, [month]),
     one<{ n: number }>("SELECT count(*) n FROM orders WHERE status IN ('pending','hold')"),
     one<{ n: number }>("SELECT count(*) n FROM incomplete_orders WHERE status = 'new'"),
     q<{ status: string; n: number }>("SELECT status, count(*) n FROM orders WHERE created_at > now() - INTERVAL 30 DAY GROUP BY status ORDER BY n DESC"),
     q<{ d: string; v: number; n: number }>(`SELECT DATE_FORMAT(d,'%d %b') d, COALESCE(sum(o.total),0) v, count(o.id) n FROM (SELECT DATE(CONVERT_TZ(now(),'+00:00','+06:00')) - INTERVAL seq DAY d FROM seq_0_to_13) days
-       LEFT JOIN orders o ON DATE(CONVERT_TZ(o.created_at,'+00:00','+06:00')) = d AND o.status NOT IN ('cancelled') GROUP BY d ORDER BY d`),
-    q<{ name: string; qty: number; v: number }>(`SELECT i.name, sum(i.qty) qty, sum(i.total) v FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status NOT IN ('cancelled','returned') GROUP BY i.name ORDER BY qty DESC LIMIT 6`),
+       LEFT JOIN orders o ON DATE(CONVERT_TZ(o.created_at,'+00:00','+06:00')) = d AND o.status NOT IN ('cancelled','fake','trash') GROUP BY d ORDER BY d`),
+    q<{ name: string; qty: number; v: number }>(`SELECT i.name, sum(i.qty) qty, sum(i.total) v FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status NOT IN ('cancelled','returned','fake','trash','lost') GROUP BY i.name ORDER BY qty DESC LIMIT 6`),
     q<{ id: number; name: string; stock: number }>("SELECT id, name, stock FROM products WHERE active AND NOT is_digital AND stock <= low_stock_alert ORDER BY stock LIMIT 8"),
     one<{ sales_target: number; order_target: number }>("SELECT sales_target, order_target FROM targets WHERE month=$1", [month]),
     one<{ p: number }>(`SELECT COALESCE(sum(i.total - COALESCE(i.cost,0)*i.qty),0) p FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.status='delivered' AND DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=$1`, [month]),
@@ -27,9 +27,9 @@ export default async function Dashboard() {
   const [insight, byCat, topCust] = await Promise.all([
     one<{ aov: number; ret: number }>(`SELECT COALESCE(avg(total),0) aov,
       COALESCE(round(100.0 * count(DISTINCT CASE WHEN phone IN (SELECT phone FROM orders GROUP BY phone HAVING count(*) > 1) THEN phone END) / NULLIF(count(DISTINCT phone),0)),0) ret
-      FROM orders WHERE status NOT IN ('cancelled') AND created_at > now() - INTERVAL 30 DAY`),
+      FROM orders WHERE status NOT IN ('cancelled','fake','trash') AND created_at > now() - INTERVAL 30 DAY`),
     q<{ name: string; v: number }>(`SELECT COALESCE(c.name,'অন্যান্য') name, sum(i.total) v FROM order_items i JOIN orders o ON o.id=i.order_id LEFT JOIN products p ON p.id=i.product_id LEFT JOIN categories c ON c.id=p.category_id
-      WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status NOT IN ('cancelled','returned') GROUP BY 1 ORDER BY v DESC LIMIT 6`),
+      WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status NOT IN ('cancelled','returned','fake','trash','lost') GROUP BY 1 ORDER BY v DESC LIMIT 6`),
     q<{ name: string; phone: string; total_spent: number; total_orders: number }>("SELECT name, phone, total_spent, total_orders FROM customers ORDER BY total_spent DESC LIMIT 5"),
   ]);
   const recent = await q<{ id: number; order_no: string; name: string; total: number; status: string }>("SELECT id, order_no, name, total, status FROM orders ORDER BY id DESC LIMIT 8");

@@ -11,8 +11,8 @@ export const metadata = { title: "টার্গেট" };
 export default async function Page() {
   await requireAdmin("reports");
   const rows = await q<{ month: string; sales_target: number; order_target: number; sales: number; orders: number }>(
-    `SELECT t.*, COALESCE((SELECT sum(total) FROM orders o WHERE DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=t.month AND status NOT IN ('cancelled','returned')),0) sales,
-      (SELECT count(*) FROM orders o WHERE DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=t.month AND status NOT IN ('cancelled','returned')) orders
+    `SELECT t.*, COALESCE((SELECT sum(total) FROM orders o WHERE DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=t.month AND status NOT IN ('cancelled','returned','fake','trash','lost')),0) sales,
+      (SELECT count(*) FROM orders o WHERE DATE_FORMAT(CONVERT_TZ(o.created_at,'+00:00','+06:00'),'%Y-%m')=t.month AND status NOT IN ('cancelled','returned','fake','trash','lost')) orders
      FROM targets t ORDER BY month DESC LIMIT 24`,
   );
   const thisMonth = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7);

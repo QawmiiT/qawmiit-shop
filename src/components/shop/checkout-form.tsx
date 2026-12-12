@@ -27,6 +27,8 @@ export function CheckoutForm({
   qtyLimit,
   fixedItems,
   landingId,
+  requireDistrict,
+  bundle,
 }: {
   zones: Zone[];
   payments: PublicSettings["payments"];
@@ -36,14 +38,17 @@ export function CheckoutForm({
   /** Landing page mode: order these items instead of the cart. */
   fixedItems?: CartItem[];
   landingId?: number;
+  requireDistrict?: boolean;
+  /** Bundle mode: the items cost one fixed price. */
+  bundle?: { id: number; price: number };
 }) {
   const cart = useCart();
   const router = useRouter();
   const [landingItems, setLandingItems] = useState<CartItem[]>(fixedItems ?? []);
-  const items = fixedItems ? landingItems : cart.items;
-  const subtotal = items.reduce((a, b) => a + b.price * b.qty, 0);
+  const items = bundle ? fixedItems ?? [] : fixedItems ? landingItems : cart.items;
+  const subtotal = bundle ? bundle.price : items.reduce((a, b) => a + b.price * b.qty, 0);
 
-  const [form, setForm] = useState({ name: "", phone: "", address: "", note: "", email: "", trx: "" });
+  const [form, setForm] = useState({ name: "", phone: "", address: "", district: "", note: "", email: "", trx: "" });
   const [zoneId, setZoneId] = useState<number | null>(zones[0]?.id ?? null);
   const methods = useMemo(
     () =>
@@ -131,6 +136,7 @@ export function CheckoutForm({
           items: items.map((i) => ({ productId: i.productId, variantId: i.variantId ?? null, qty: i.qty })),
           sessionKey: sessionKey(),
           landingId,
+          bundleId: bundle?.id,
           fbp: document.cookie.match(/_fbp=([^;]+)/)?.[1],
           fbc: document.cookie.match(/_fbc=([^;]+)/)?.[1],
         }),
@@ -168,6 +174,12 @@ export function CheckoutForm({
           <label className="label" htmlFor="c-address">সম্পূর্ণ ঠিকানা *</label>
           <textarea id="c-address" className="input" required rows={2} placeholder="বাসা, রোড, থানা, জেলা" value={form.address} onChange={set("address")} autoComplete="street-address" />
         </div>
+        {requireDistrict && (
+          <div>
+            <label className="label" htmlFor="c-district">থানা ও জেলা *</label>
+            <input id="c-district" className="input" required placeholder="যেমন: মিরপুর, ঢাকা" value={form.district} onChange={set("district")} />
+          </div>
+        )}
         {checkout.requireEmail && (
           <div>
             <label className="label" htmlFor="c-email">ইমেইল</label>
@@ -222,7 +234,7 @@ export function CheckoutForm({
               <div className="flex-1 min-w-0 text-sm">
                 <p className="line-clamp-1">{i.name}</p>
                 {i.variantName && <p className="text-xs text-slate-500">{i.variantName}</p>}
-                {fixedItems ? (
+                {fixedItems && !bundle ? (
                   <div className="flex items-center gap-1 mt-1">
                     <button type="button" className="border rounded p-0.5" aria-label="কমান" onClick={() => setLandingItems((l) => l.map((x) => (x === i ? { ...x, qty: Math.max(1, x.qty - 1) } : x)))}><Minus size={12} /></button>
                     <span className="w-6 text-center">{i.qty}</span>
@@ -232,7 +244,7 @@ export function CheckoutForm({
                   <p className="text-xs text-slate-500">x {i.qty}</p>
                 )}
               </div>
-              <span className="text-sm font-semibold">{tk(i.price * i.qty)}</span>
+              {!bundle && <span className="text-sm font-semibold">{tk(i.price * i.qty)}</span>}
             </li>
           ))}
         </ul>

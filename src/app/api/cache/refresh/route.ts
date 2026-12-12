@@ -2,7 +2,7 @@ import { revalidateTag } from "next/cache";
 import { exec } from "@/lib/db";
 import { getAdmin } from "@/lib/auth";
 
-const TAGS = ["settings", "categories", "products", "banners", "offers", "pages", "shipping", "landing", "blog"];
+const TAGS = ["settings", "categories", "products", "banners", "offers", "pages", "shipping", "landing", "blog", "bundles"];
 
 /**
  * Rebuilds cached storefront data. Allowed for a signed-in admin, or once after the

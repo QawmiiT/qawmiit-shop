@@ -9,8 +9,10 @@ import { ENABLED_COURIERS } from "@/lib/integrations/couriers";
 import { ORDER_STATUSES, STATUS_LABEL, fmtDate, tk } from "@/lib/format";
 import { PageHead, Panel, StatusBadge, Field } from "@/components/admin/ui";
 import { FraudBadge } from "@/components/admin/fraud-badge";
+import { CourierReportBox } from "@/components/admin/courier-report";
+import { cachedCourierReport, courierCheckConfigured } from "@/lib/integrations/courier-report";
 import { Submit } from "@/components/admin/submit";
-import { changeStatus, saveOrderInfo, sendToCourier } from "../../../actions/orders";
+import { changeStatus, checkCourier, saveOrderInfo, sendToCourier } from "../../../actions/orders";
 import { addBlock } from "../../../actions/misc";
 
 export default async function OrderDetail({ params }: PageProps<"/admin/orders/[id]">) {
@@ -30,6 +32,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
     q<{ id: number; name: string }>("SELECT id, name FROM admins WHERE active ORDER BY name"),
     fraudReport(o.phone, s.fraud.minSuccessRate),
   ]);
+  const report = await cachedCourierReport(o.phone);
   const couriers = ENABLED_COURIERS(s);
 
   return (
@@ -95,7 +98,13 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
             <p className="text-xs text-slate-500 mt-2">{fmtDate(o.created_at)} · {o.source} · IP {o.ip ?? "-"}</p>
             <p className="text-xs text-slate-500">পেমেন্ট: {o.payment_method} ({o.payment_status}) {o.payment_trx && `· TrxID ${o.payment_trx}`}</p>
           </Panel>
-          <Panel title="ফ্রড চেক">
+          <Panel title="কুরিয়ার রিপোর্ট (Steadfast / Pathao / RedX)">
+            {report ? <CourierReportBox r={report} /> : <p className="text-sm text-slate-500">{courierCheckConfigured(s) ? "এখনো চেক করা হয়নি।" : "চালু করতে Settings › Courier & Delivery তে কুরিয়ার মার্চেন্ট লগইন দিন।"}</p>}
+            {courierCheckConfigured(s) && (
+              <form action={checkCourier} className="mt-2"><input type="hidden" name="phone" value={o.phone} /><Submit className="btn btn-ghost py-1.5 text-sm w-full">কুরিয়ার রিপোর্ট চেক করুন</Submit></form>
+            )}
+          </Panel>
+          <Panel title="ফ্রড চেক (নিজের স্টোর)">
             <div className="flex items-center gap-2 mb-2"><ShieldAlert size={18} className="text-brand" /><FraudBadge f={fraud} /></div>
             <div className="grid grid-cols-4 text-center text-xs gap-1">
               <div className="bg-slate-50 rounded p-1"><b className="block text-base">{fraud.total}</b>মোট</div>

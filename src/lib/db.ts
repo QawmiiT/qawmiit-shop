@@ -8,7 +8,7 @@ import mysql, { type Pool, type PoolConnection, type RowDataPacket, type ResultS
  */
 
 /** Column names (or aliases) whose values are stored as JSON text. */
-const JSON_COLUMNS = new Set(["images", "tags", "permissions", "product_ids", "fraud", "cart", "config", "blocks", "json", "variants", "items", "logs"]);
+const JSON_COLUMNS = new Set(["images", "tags", "permissions", "product_ids", "fraud", "cart", "config", "blocks", "json", "variants", "items", "logs", "report", "order"]);
 
 export type Row = Record<string, unknown>;
 type Params = unknown[];

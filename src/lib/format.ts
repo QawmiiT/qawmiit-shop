@@ -32,32 +32,42 @@ export const fmtDate = (d: string | Date) =>
 export const effectivePrice = (p: { price: number; sale_price: number | null }) =>
   p.sale_price && p.sale_price > 0 && p.sale_price < p.price ? p.sale_price : p.price;
 
+/** Order statuses, in the same order as the tabs on the Orders page. */
 export const ORDER_STATUSES = [
   "pending",
-  "confirmed",
   "processing",
+  "confirmed",
   "ready",
-  "ship_later",
   "shipped",
-  "delivered",
   "cancelled",
-  "returned",
   "hold",
+  "ship_later",
+  "delivered",
+  "returned",
+  "lost",
+  "fake",
+  "trash",
 ] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const STATUS_LABEL: Record<string, string> = {
-  pending: "Pending",
-  confirmed: "Confirmed",
+  pending: "New Orders",
   processing: "Processing",
-  ready: "Ready to deliver",
-  ship_later: "Ship later",
-  shipped: "In courier",
-  delivered: "Delivered",
+  confirmed: "Confirmed",
+  ready: "Ready To Delivery",
+  shipped: "In-Courier",
   cancelled: "Cancelled",
-  returned: "Returned",
-  hold: "On hold",
+  hold: "Hold",
+  ship_later: "Ship Later",
+  delivered: "Paid",
+  returned: "Return",
+  lost: "Lost",
+  fake: "Fake",
+  trash: "Delete",
 };
+
+/** Statuses that put the items back in stock. */
+export const RESTOCK_STATUSES = ["cancelled", "returned", "fake", "trash"];
 
 export const STATUS_COLOR: Record<string, string> = {
   pending: "bg-amber-100 text-amber-800",
@@ -70,6 +80,9 @@ export const STATUS_COLOR: Record<string, string> = {
   cancelled: "bg-rose-100 text-rose-800",
   returned: "bg-orange-100 text-orange-800",
   hold: "bg-slate-200 text-slate-700",
+  lost: "bg-stone-200 text-stone-700",
+  fake: "bg-red-200 text-red-800",
+  trash: "bg-slate-300 text-slate-600",
 };
 
 /** timestamptz → value for <input type="datetime-local"> in Dhaka time. */

@@ -5,7 +5,9 @@ import { z } from "zod";
 import { q, one, tx } from "./db";
 import { loadSettings, type Settings } from "./settings";
 import { fraudReport, findDuplicate, isBlocked, recentCounts } from "./fraud";
-import { effectivePrice, normalizePhone, tierDiscount } from "./format";
+import { effectivePrice, normalizePhone, tierDiscount, ORDER_STATUSES } from "./format";
+import { emailStore, placeCall, sendWebhook } from "./webhooks";
+import { courierReport } from "./integrations/courier-report";
 import { sendSms, fillTemplate } from "./integrations/messaging";
 import { sendCapiEvent } from "./integrations/capi";
 import { bkashCreate, sslInit } from "./integrations/payments";
@@ -14,6 +16,8 @@ export const OrderInput = z.object({
   name: z.string().trim().min(2, "নাম দিন").max(100),
   phone: z.string(),
   address: z.string().trim().min(5, "ঠিকানা দিন").max(500),
+  district: z.string().trim().max(120).optional(),
+  bundleId: z.number().int().optional(),
   email: z.string().email().optional().or(z.literal("")),
   note: z.string().max(500).optional().default(""),
   trx: z.string().max(60).optional().default(""),
@@ -104,7 +108,29 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     const price = flash(p.id, effectivePrice(base));
     return { productId: p.id, variantId: v?.id ?? null, name: p.name, variantName: v?.name ?? null, price, cost: p.cost_price, qty: i.qty, total: price * i.qty, freeShipping: p.free_shipping };
   });
+  // Bundle: the customer fills a box from the bundle's products and pays one fixed price.
+  if (input.bundleId) {
+    const b = await one<{ name: string; price: number; item_count: number; product_ids: number[] }>(
+      "SELECT name, price, item_count, product_ids FROM bundles WHERE id = $1 AND active",
+      [input.bundleId],
+    );
+    if (!b) throw new OrderError("বান্ডেলটি আর পাওয়া যাচ্ছে না");
+    const units = lines.reduce((a, l) => a + l.qty, 0);
+    if (units !== b.item_count) throw new OrderError(`বান্ডেলে ঠিক ${b.item_count}টি পণ্য বাছাই করুন`);
+    if (lines.some((l) => !b.product_ids.includes(l.productId))) throw new OrderError("বান্ডেলের বাইরের পণ্য দেওয়া যাবে না");
+    // spread the bundle price over the units; the last line absorbs rounding
+    const each = Math.floor(b.price / units);
+    let left = b.price;
+    lines.forEach((l, n) => {
+      const lineTotal = n === lines.length - 1 ? left : each * l.qty;
+      left -= lineTotal;
+      l.total = lineTotal;
+      l.price = Math.round(lineTotal / l.qty);
+      l.variantName = [l.variantName, b.name].filter(Boolean).join(" · ");
+    });
+  }
   const subtotal = lines.reduce((a, l) => a + l.total, 0);
+  if (s.backend.requireDistrict && !input.district && ctx.source !== "pos" && ctx.source !== "manual") throw new OrderError("থানা ও জেলা দিন");
 
   // Fraud Guard: max quantity per product for new and/or returning customers.
   if (s.fraud.qtyLimitEnabled && !ctx.skipFraud) {
@@ -138,6 +164,16 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   const duplicateOf = ctx.source === "pos" ? null : await findDuplicate(phone, pids, s.checkout.duplicateWindowHours || 24);
 
   const isManualPay = input.paymentMethod.endsWith("_manual");
+  const online = ctx.source !== "pos" && ctx.source !== "manual";
+  const holdForCall = online && s.autocall.enabled && s.autocall.fakeOrderCheck && input.paymentMethod === "cod";
+  const defaultStatus = (ORDER_STATUSES as readonly string[]).includes(s.backend.defaultStatus) ? s.backend.defaultStatus : "pending";
+  let assignee = ctx.adminId ?? null;
+  if (!assignee && online && s.backend.autoAssign) {
+    const a = await one<{ id: number }>(
+      "SELECT a.id FROM admins a WHERE a.active AND a.role <> 'owner' ORDER BY (SELECT COALESCE(MAX(o.id),0) FROM orders o WHERE o.assigned_to = a.id), a.id LIMIT 1",
+    );
+    assignee = a?.id ?? null;
+  }
   const order = await tx(async (c) => {
     const { rows: [{ id }] } = await c.query<{ id: number }>("SELECT NEXTVAL(order_seq) AS id");
     const orderNo = `${1000 + id}${Math.floor(10 + Math.random() * 90)}`;
@@ -148,18 +184,18 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     );
     const cust = await c.query<{ id: number }>("SELECT id FROM customers WHERE phone = $1", [phone]);
     await c.query(
-      `INSERT INTO orders(id, order_no, customer_id, name, phone, address, zone_id, note, subtotal, shipping, discount, total, paid,
+      `INSERT INTO orders(id, order_no, customer_id, name, phone, address, district, zone_id, note, subtotal, shipping, discount, total, paid,
          payment_method, payment_status, payment_trx, status, coupon_code, source, landing_id, ip, user_agent, fraud, duplicate_of, assigned_to)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
+       VALUES ($1,$2,$3,$4,$5,$6,$26,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
       [
         id, orderNo, cust.rows[0].id, input.name, phone, input.address, zone?.id ?? null, input.note || null, subtotal, shipping, discount, total,
         ctx.source === "pos" ? total : 0,
         input.paymentMethod,
         ctx.source === "pos" ? "paid" : isManualPay ? "unpaid" : "unpaid",
         input.trx || null,
-        ctx.status ?? (ctx.source === "pos" ? "delivered" : duplicateOf ? "hold" : "pending"),
+        ctx.status ?? (ctx.source === "pos" ? "delivered" : duplicateOf || holdForCall ? "hold" : defaultStatus),
         couponCode, ctx.source ?? (input.landingId ? "landing" : "web"), input.landingId ?? null, ip, ctx.ua ?? null,
-        JSON.stringify(fraud), duplicateOf, ctx.adminId ?? null,
+        JSON.stringify(fraud), duplicateOf, assignee, input.district || null,
       ],
     );
     for (const l of lines) {
@@ -184,6 +220,14 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
       await sendSms(s, phone, fillTemplate(s.sms.templates.placed, { name: input.name, order: order.orderNo, total, store: s.store.name }));
     if (ctx.source !== "pos")
       await sendCapiEvent(s, { name: "Purchase", eventId, url: ctx.url, ip, ua: ctx.ua, phone, firstName: input.name, fbp: input.fbp, fbc: input.fbc, value: total, contentIds: pids.map(String) });
+    if (online && (s.autocall.onOrder || holdForCall)) await placeCall(s, { id: order.id, orderNo: order.orderNo, phone, total });
+    await emailStore(
+      s,
+      `নতুন অর্ডার #${order.orderNo} - ${total} টাকা`,
+      `${input.name} (${phone})\n${input.address}${input.district ? ", " + input.district : ""}\n\n${lines.map((l) => `${l.name}${l.variantName ? " (" + l.variantName + ")" : ""} x${l.qty} = ${l.total}`).join("\n")}\n\nমোট: ${total} টাকা`,
+    );
+    await sendWebhook(s, "order.created", { id: order.id });
+    if (online && s.courierCheck.autoOnOrder) await courierReport(s, phone).catch(() => null);
   });
 
   let paymentUrl: string | null = null;

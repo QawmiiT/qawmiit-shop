@@ -35,7 +35,7 @@ export async function saveSectionFromForm(section: keyof Settings, f: FormData) 
 }
 
 /** Returns a slug that is unique in `table`, ignoring the row with id `selfId`. */
-export async function uniqueSlug(table: "products" | "categories" | "brands" | "pages" | "landing_pages" | "blog_posts", slug: string, selfId: number | null) {
+export async function uniqueSlug(table: "products" | "categories" | "brands" | "pages" | "landing_pages" | "blog_posts" | "bundles", slug: string, selfId: number | null) {
   const { q } = await import("./db");
   let s = slug;
   for (let n = 2; n < 50; n++) {

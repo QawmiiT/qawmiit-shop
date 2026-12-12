@@ -1,19 +1,19 @@
-import { Settings as SettingsIcon } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { loadSettings } from "@/lib/settings";
 import { PageHead, Panel } from "@/components/admin/ui";
 import { SettingsForm } from "@/components/admin/settings-form";
 import { SBool, SText } from "@/components/admin/settings-fields";
 
-export const metadata = { title: "সেটিংস" };
+export const metadata = { title: "Fraud Guard" };
 
 export default async function Page() {
   await requireAdmin("settings");
-  const { checkout: c, fraud: f, discounts: d } = await loadSettings();
+  const { checkout: c, fraud: f } = await loadSettings();
   return (
     <div>
-      <PageHead title="সেটিংস" icon={SettingsIcon} />
-      <SettingsForm sections={["checkout", "fraud", "discounts"]}>
+      <PageHead title="Fraud Guard & Checkout" icon={ShieldCheck} />
+      <SettingsForm sections={["checkout", "fraud"]}>
         <Panel title="চেকআউট">
           <div className="grid sm:grid-cols-2 gap-3">
             <SBool name="checkout.captureIncomplete" label="ইনকমপ্লিট অর্ডার ক্যাপচার" value={c.captureIncomplete} />
@@ -41,12 +41,6 @@ export default async function Page() {
             <SText name="fraud.maxQtyPerProduct" label="একটি পণ্য সর্বোচ্চ কয়টি" value={f.maxQtyPerProduct} type="number" />
             <SBool name="fraud.qtyLimitNewUsers" label="নতুন কাস্টমারের জন্য প্রযোজ্য" value={f.qtyLimitNewUsers} />
             <SBool name="fraud.qtyLimitOldUsers" label="পুরনো কাস্টমারের জন্য প্রযোজ্য" value={f.qtyLimitOldUsers} />
-          </div>
-        </Panel>
-        <Panel title="কন্ডিশনাল ডিসকাউন্ট (কার্টের দাম অনুযায়ী অটো ছাড়)">
-          <div className="grid gap-3">
-            <SBool name="discounts.enabled" label="চালু" value={d.enabled} />
-            <SText name="discounts.tiers" label="প্রতি লাইনে: সর্বনিম্ন টাকা | ছাড় | fixed অথবা percent" value={d.tiers} textarea hint="যেমন: 2000 | 100 | fixed মানে ২০০০ টাকার বেশি অর্ডারে ১০০ টাকা ছাড়। সবচেয়ে বেশি যেটা মিলবে সেটাই প্রযোজ্য।" />
           </div>
         </Panel>
       </SettingsForm>

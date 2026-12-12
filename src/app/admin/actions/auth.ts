@@ -1,9 +1,16 @@
 "use server";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { one, q } from "@/lib/db";
-import { createSession, destroySession } from "@/lib/auth";
+import { createSession, destroySession, getAdmin } from "@/lib/auth";
 import { normalizePhone } from "@/lib/format";
+
+async function logAccess(adminId: number | null, phone: string, action: "login" | "logout" | "failed") {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || null;
+  await q("INSERT INTO admin_logins(admin_id, phone, action, ip, user_agent) VALUES ($1,$2,$3,$4,$5)", [adminId, phone, action, ip, h.get("user-agent")?.slice(0, 300) ?? null]).catch(() => {});
+}
 
 const attempts = new Map<string, { n: number; until: number }>();
 
@@ -15,15 +22,19 @@ export async function login(_: unknown, form: FormData) {
   const admin = await one<{ id: number; password_hash: string }>("SELECT id, password_hash FROM admins WHERE phone = $1 AND active", [phone]);
   if (!admin || !(await bcrypt.compare(password, admin.password_hash))) {
     attempts.set(phone, { n: (a?.n ?? 0) + 1, until: Date.now() + 10 * 60 * 1000 });
+    await logAccess(admin?.id ?? null, phone, "failed");
     return { error: "মোবাইল নম্বর বা পাসওয়ার্ড ভুল" };
   }
   attempts.delete(phone);
   await q("UPDATE admins SET last_login_at = CURRENT_TIMESTAMP(3) WHERE id = $1", [admin.id]);
   await createSession(admin.id);
+  await logAccess(admin.id, phone, "login");
   redirect("/admin");
 }
 
 export async function logout() {
+  const me = await getAdmin();
+  if (me) await logAccess(me.id, me.phone, "logout");
   await destroySession();
   redirect("/admin/login");
 }

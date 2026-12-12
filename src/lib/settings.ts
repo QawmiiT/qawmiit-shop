@@ -60,6 +60,7 @@ export type Settings = {
     fbDomainVerification: string;
     tawkId: string; // e.g. "64ab.../1h5abc"
     headScripts: string;
+    liveChatScript: string;
   };
   sms: {
     enabled: boolean;
@@ -97,6 +98,39 @@ export type Settings = {
     delaySeconds: number;
   };
   seo: { title: string; description: string; keywords: string; ogImage: string };
+  backend: {
+    requireDistrict: boolean; // ask থানা & জেলা on checkout
+    emailNotify: boolean; // email the store on every new order
+    notifyEmail: string;
+    autoInCourier: boolean; // set status "In courier" when sent to a courier
+    staffSeeOwnOnly: boolean; // staff only see orders assigned to them
+    autoAssign: boolean; // new orders are assigned round-robin to active staff
+    defaultStatus: string; // status for new web orders
+  };
+  autocall: {
+    enabled: boolean;
+    onOrder: boolean; // call right after an order is placed
+    fakeOrderCheck: boolean; // hold COD orders until the customer presses 1
+    serviceNumber: string; // press 2 connects here
+    confirmStatus: string; // status when the customer presses 1
+    buttonMode: "1and2" | "1only";
+    storeName: string;
+    callUrl: string; // provider API, placeholders {phone} {order} {total} {store} {callback}
+    secret: string; // shared secret for the provider callback
+  };
+  integrations: { webhookUrl: string; webhookSecret: string; webhookEvents: string };
+  /** Merchant-panel logins used only to read a phone's delivery history (courier report). */
+  courierCheck: {
+    enabled: boolean;
+    autoOnOrder: boolean;
+    cacheHours: number;
+    steadfastEmail: string;
+    steadfastPassword: string;
+    pathaoUser: string;
+    pathaoPassword: string;
+    redxPhone: string;
+    redxPassword: string;
+  };
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -140,7 +174,7 @@ export const DEFAULT_SETTINGS: Settings = {
     pathao: { enabled: false, mode: "sandbox", clientId: "", clientSecret: "", username: "", password: "", storeId: "" },
     redx: { enabled: false, mode: "sandbox", token: "", pickupStoreId: "" },
   },
-  marketing: { fbPixelId: "", fbCapiToken: "", fbTestCode: "", gtmId: "", ga4Id: "", tiktokPixelId: "", googleVerification: "", fbDomainVerification: "", tawkId: "", headScripts: "" },
+  marketing: { fbPixelId: "", fbCapiToken: "", fbTestCode: "", gtmId: "", ga4Id: "", tiktokPixelId: "", googleVerification: "", fbDomainVerification: "", tawkId: "", headScripts: "", liveChatScript: "" },
   sms: {
     enabled: false,
     provider: "bulksmsbd",
@@ -160,6 +194,10 @@ export const DEFAULT_SETTINGS: Settings = {
   discounts: { enabled: false, tiers: "2000 | 100 | fixed\n5000 | 5 | percent" },
   popup: { enabled: false, title: "", text: "", image: "", link: "", delaySeconds: 5 },
   seo: { title: "", description: "", keywords: "", ogImage: "" },
+  backend: { requireDistrict: false, emailNotify: false, notifyEmail: "", autoInCourier: true, staffSeeOwnOnly: false, autoAssign: false, defaultStatus: "pending" },
+  autocall: { enabled: false, onOrder: true, fakeOrderCheck: false, serviceNumber: "", confirmStatus: "confirmed", buttonMode: "1and2", storeName: "", callUrl: "", secret: "" },
+  integrations: { webhookUrl: "", webhookSecret: "", webhookEvents: "order.created,order.status" },
+  courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },
 };
 
 function deepMerge<T>(base: T, over: unknown): T {
@@ -181,7 +219,8 @@ export async function loadSettings(): Promise<Settings> {
 }
 
 export type PublicSettings = Pick<Settings, "store" | "theme" | "checkout" | "popup" | "seo" | "discounts"> & {
-  marketing: Pick<Settings["marketing"], "fbPixelId" | "gtmId" | "ga4Id" | "tiktokPixelId" | "googleVerification" | "fbDomainVerification" | "tawkId" | "headScripts">;
+  requireDistrict: boolean;
+  marketing: Pick<Settings["marketing"], "fbPixelId" | "gtmId" | "ga4Id" | "tiktokPixelId" | "googleVerification" | "fbDomainVerification" | "tawkId" | "headScripts" | "liveChatScript">;
   qtyLimit: number | null;
   payments: { cod: boolean; bkash: boolean; nagad: boolean; sslcommerz: boolean; manual: Settings["payments"]["manual"] };
 };
@@ -199,6 +238,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     popup: s.popup,
     seo: s.seo,
     discounts: s.discounts,
+    requireDistrict: s.backend.requireDistrict,
     qtyLimit: s.fraud.qtyLimitEnabled ? s.fraud.maxQtyPerProduct : null,
     marketing: {
       fbPixelId: s.marketing.fbPixelId,
@@ -209,6 +249,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       fbDomainVerification: s.marketing.fbDomainVerification,
       tawkId: s.marketing.tawkId,
       headScripts: s.marketing.headScripts,
+      liveChatScript: s.marketing.liveChatScript,
     },
     payments: {
       cod: s.payments.cod,

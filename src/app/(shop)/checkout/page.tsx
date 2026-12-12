@@ -10,7 +10,7 @@ export default async function Page() {
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-6">
       <h1 className="text-2xl font-bold mb-1">অর্ডার করতে নিচের তথ্যগুলো দিন</h1>
       <p className="text-sm text-slate-500 mb-5">শুধু নাম, মোবাইল ও ঠিকানা দিলেই অর্ডার হয়ে যাবে।</p>
-      <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} qtyLimit={s.qtyLimit} />
+      <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} qtyLimit={s.qtyLimit} requireDistrict={s.requireDistrict} />
     </div>
   );
 }
