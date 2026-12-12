@@ -32,7 +32,13 @@ async function Content({ params }: PageProps<"/order/[no]">) {
       <div className="card p-6 text-center">
         <CheckCircle2 className="mx-auto text-emerald-600" size={56} />
         <h1 className="text-2xl font-bold mt-3">ধন্যবাদ, {o.name}!</h1>
-        <p className="mt-2 text-slate-600">{s.checkout.orderSuccessMessage}</p>
+        <p className="mt-2 text-slate-600 whitespace-pre-line">
+          {String(s.sf.thanks?.message || s.checkout.orderSuccessMessage)
+            .replaceAll("{name}", o.name)
+            .replaceAll("{orderID}", o.order_no)
+            .replaceAll("{totalAmount}", String(o.total))
+            .replaceAll("{MySite}", s.store.name)}
+        </p>
         <p className="mt-4 text-sm">অর্ডার নম্বর: <b className="text-lg">#{o.order_no}</b></p>
         <p className="text-sm">স্ট্যাটাস: {STATUS_LABEL[o.status]} · পেমেন্ট: {o.payment_status === "paid" ? "পরিশোধিত" : o.payment_method === "cod" ? "ক্যাশ অন ডেলিভারি" : "যাচাই চলছে"}</p>
       </div>

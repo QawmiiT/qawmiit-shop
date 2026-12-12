@@ -26,11 +26,13 @@ export type Product = {
   brand_name?: string | null;
   rating?: number | null;
   review_count?: number;
+  has_variants?: number | boolean;
 };
 export type Variant = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
 export type Category = { id: number; name: string; slug: string; image: string | null; parent_id: number | null };
 
-const CARD_COLS = `p.id, p.name, p.slug, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
+const CARD_COLS = `p.id, p.name, p.slug, p.sku, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
+  EXISTS(SELECT 1 FROM product_variants v WHERE v.product_id = p.id) AS has_variants,
   (SELECT round(avg(rating),1) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
 
 export async function getCategories(): Promise<Category[]> {
@@ -231,4 +233,29 @@ export async function bundleSlugs() {
   cacheTag("bundles");
   const r = await q<{ slug: string }>("SELECT slug FROM bundles WHERE active ORDER BY id DESC LIMIT 20");
   return r.length ? r : [{ slug: "_" }];
+}
+
+/** Extra home sections from the Storefront Builder: products by category, brands, latest posts. */
+export async function getHomeExtras(slugs: string[], limit: number) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products", "categories", "blog");
+  const cats = slugs.length
+    ? await q<{ id: number; name: string; slug: string }>("SELECT id, name, slug FROM categories WHERE active AND slug IN ($1)", [slugs])
+    : await q<{ id: number; name: string; slug: string }>("SELECT id, name, slug FROM categories WHERE active AND parent_id IS NULL ORDER BY sort, name LIMIT 3");
+  const ordered = slugs.length ? slugs.map((s) => cats.find((c) => c.slug === s)).filter((c): c is (typeof cats)[number] => !!c) : cats;
+  const byCategory = await Promise.all(
+    ordered.map(async (c) => ({
+      ...c,
+      products: await q<Product>(
+        `SELECT ${CARD_COLS} FROM products p WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1)) ORDER BY sold DESC, id DESC LIMIT ${Math.min(30, Math.max(1, limit))}`,
+        [c.id],
+      ),
+    })),
+  );
+  const [brands, posts] = await Promise.all([
+    q<{ id: number; name: string; slug: string; logo: string | null }>("SELECT id, name, slug, logo FROM brands ORDER BY name LIMIT 24"),
+    q<{ id: number; title: string; slug: string; cover: string | null; excerpt: string | null }>("SELECT id, title, slug, cover, excerpt FROM blog_posts WHERE published ORDER BY created_at DESC LIMIT 3"),
+  ]);
+  return { byCategory: byCategory.filter((c) => c.products.length), brands, posts };
 }

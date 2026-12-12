@@ -176,7 +176,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   }
   const order = await tx(async (c) => {
     const { rows: [{ id }] } = await c.query<{ id: number }>("SELECT NEXTVAL(order_seq) AS id");
-    const orderNo = `${1000 + id}${Math.floor(10 + Math.random() * 90)}`;
+    const prefix = String(s.sf?.basic?.orderPrefix ?? "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 8);
+    const orderNo = `${prefix}${1000 + id}${Math.floor(10 + Math.random() * 90)}`;
     await c.query(
       `INSERT INTO customers(name, phone, email, address) VALUES ($1, $2, NULLIF($3,''), $4)
        ON DUPLICATE KEY UPDATE name = VALUES(name), address = VALUES(address), email = COALESCE(VALUES(email), email)`,

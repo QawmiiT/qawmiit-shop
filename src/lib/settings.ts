@@ -1,3 +1,4 @@
+import { SF_DEFAULTS, type Storefront } from "./storefront";
 import { cacheLife, cacheTag } from "next/cache";
 import { q } from "./db";
 
@@ -119,6 +120,8 @@ export type Settings = {
     secret: string; // shared secret for the provider callback
   };
   integrations: { webhookUrl: string; webhookSecret: string; webhookEvents: string };
+  /** Storefront Builder options (see lib/storefront.ts). */
+  sf: Storefront;
   /** Merchant-panel logins used only to read a phone's delivery history (courier report). */
   courierCheck: {
     enabled: boolean;
@@ -199,6 +202,7 @@ export const DEFAULT_SETTINGS: Settings = {
   backend: { requireDistrict: false, emailNotify: false, notifyEmail: "", autoInCourier: true, staffSeeOwnOnly: false, autoAssign: false, defaultStatus: "pending" },
   autocall: { enabled: false, onOrder: true, fakeOrderCheck: false, serviceNumber: "", confirmStatus: "confirmed", buttonMode: "1and2", storeName: "", callUrl: "", secret: "" },
   integrations: { webhookUrl: "", webhookSecret: "", webhookEvents: "order.created,order.status" },
+  sf: SF_DEFAULTS,
   courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, bdcourierKey: "", smartposKey: "", steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },
 };
 
@@ -220,7 +224,7 @@ export async function loadSettings(): Promise<Settings> {
   return deepMerge(DEFAULT_SETTINGS, obj);
 }
 
-export type PublicSettings = Pick<Settings, "store" | "theme" | "checkout" | "popup" | "seo" | "discounts"> & {
+export type PublicSettings = Pick<Settings, "store" | "theme" | "checkout" | "popup" | "seo" | "discounts" | "sf"> & {
   requireDistrict: boolean;
   marketing: Pick<Settings["marketing"], "fbPixelId" | "gtmId" | "ga4Id" | "tiktokPixelId" | "googleVerification" | "fbDomainVerification" | "tawkId" | "headScripts" | "liveChatScript">;
   qtyLimit: number | null;
@@ -240,6 +244,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     popup: s.popup,
     seo: s.seo,
     discounts: s.discounts,
+    sf: s.sf,
     requireDistrict: s.backend.requireDistrict,
     qtyLimit: s.fraud.qtyLimitEnabled ? s.fraud.maxQtyPerProduct : null,
     marketing: {

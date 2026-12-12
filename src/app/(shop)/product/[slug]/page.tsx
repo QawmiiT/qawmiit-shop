@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Star, Truck, Phone } from "lucide-react";
+import { Star, Truck, Phone, MessageCircle, Share2 } from "lucide-react";
+import { sfReader } from "@/lib/storefront";
 import { getProduct, getPopularSlugs } from "@/lib/catalog";
 import { getPublicSettings } from "@/lib/settings";
 import { AddToCart } from "@/components/shop/add-to-cart";
@@ -42,6 +43,20 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   if (!d) notFound();
   const { product: p, variants, reviews, related } = d;
   const price = effectivePrice(p);
+  const sf = sfReader(s.sf);
+  const D = (k: string) => sf.str("details", k);
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const url = encodeURIComponent(`${site}/product/${p.slug}`);
+  const shares = [
+    ["shareFacebook", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+    ["shareWhatsapp", "WhatsApp", `https://wa.me/?text=${url}`],
+    ["shareTwitter", "Twitter", `https://twitter.com/intent/tweet?url=${url}`],
+    ["shareLinkedin", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${url}`],
+    ["shareEmail", "Email", `mailto:?subject=${encodeURIComponent(p.name)}&body=${url}`],
+  ].filter(([k]) => sf.bool("details", k));
+  const calls = [1, 2].map((n) => ({ text: D(`call${n}Text`), number: D(`call${n}Number`), bg: D(`call${n}Bg`) })).filter((c) => c.text && c.number);
+  const wa = D("whatsappNumber").replace(/\D/g, "").replace(/^0/, "880");
+  const relatedLimit = sf.num("details", "relatedLimit") || 10;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -62,7 +77,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-4 py-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+      <nav className={sf.bool("basic", "breadcrumbs") ? "text-sm text-slate-500 mb-4" : "sr-only"} aria-label="Breadcrumb">
         <Link href="/">হোম</Link>
         {p.category_slug && <> / <Link href={`/category/${p.category_slug}`}>{p.category_name}</Link></>}
         {" / "}<span className="text-slate-700">{p.name}</span>
@@ -72,7 +87,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
           <div className="relative aspect-square card overflow-hidden">
             {p.images[0] && <Image src={p.images[0]} alt={p.name} fill preload fetchPriority="high" sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />}
           </div>
-          {p.images.length > 1 && (
+          {sf.bool("details", "gallery") && p.images.length > 1 && (
             <div className="flex gap-2 mt-3 overflow-x-auto scrollbar-none">
               {p.images.slice(1, 8).map((src, i) => (
                 <a key={i} href={src} target="_blank" className="relative w-20 h-20 shrink-0 card overflow-hidden">
@@ -92,7 +107,29 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
             </div>
           </div>
           {p.short_desc && <p className="text-slate-700 whitespace-pre-line">{p.short_desc}</p>}
-          <AddToCart product={{ id: p.id, name: p.name, slug: p.slug, price: p.price, sale_price: p.sale_price, stock: p.stock, image: p.images[0] }} variants={variants} />
+          <AddToCart
+            product={{ id: p.id, name: p.name, slug: p.slug, price: p.price, sale_price: p.sale_price, stock: p.stock, image: p.images[0] }}
+            variants={variants}
+            o={{ cartText: D("cartText"), buyText: D("buyText"), cartBg: D("cartBg"), cartColor: D("cartColor"), buyBg: D("buyBg"), buyColor: D("buyColor"), round: sf.num("details", "round"), sticky: sf.bool("details", "stickyMobile"), full: sf.bool("details", "fullWidth"), defaultVariant: sf.bool("details", "defaultVariant") }}
+          />
+          {(calls.length > 0 || wa || D("messenger")) && (
+            <div className="grid sm:grid-cols-2 gap-2">
+              {calls.map((c) => (
+                <a key={c.number + c.text} href={`tel:${c.number}`} className="btn text-white" style={{ background: c.bg }}><Phone size={18} /> {c.text}</a>
+              ))}
+              {wa && <a href={`https://wa.me/${wa}?text=${encodeURIComponent(p.name)}`} target="_blank" rel="noopener noreferrer" className="btn text-white bg-emerald-600"><MessageCircle size={18} /> {D("whatsappText")}</a>}
+              {D("messenger") && <a href={`https://m.me/${D("messenger")}`} target="_blank" rel="noopener noreferrer" className="btn text-white bg-blue-600"><MessageCircle size={18} /> {D("messengerText")}</a>}
+            </div>
+          )}
+          {D("note") && <div className="card p-3 text-sm whitespace-pre-line bg-amber-50 border-amber-200">{D("note")}</div>}
+          {shares.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Share2 size={16} className="text-slate-500" /> শেয়ার:
+              {shares.map(([k, label, href]) => (
+                <a key={k} href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{label}</a>
+              ))}
+            </div>
+          )}
           <div className="card p-4 text-sm space-y-2">
             <p className="flex items-center gap-2"><Truck size={18} className="text-brand" /> {p.free_shipping ? "ফ্রি ডেলিভারি" : "সারা দেশে হোম ডেলিভারি"}</p>
             <p className="flex items-center gap-2"><Phone size={18} className="text-brand" /> ফোনে অর্ডার: <a className="font-semibold" href={`tel:${s.store.phone}`}>{s.store.phone}</a></p>
@@ -122,10 +159,10 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
         <ReviewForm productId={p.id} />
       </section>
 
-      {related.length > 0 && (
+      {sf.bool("details", "related") && related.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-xl font-bold mb-4">সম্পর্কিত পণ্য</h2>
-          <ProductGrid items={related} />
+          <h2 className="text-xl font-bold mb-4">{D("relatedTitle")}</h2>
+          <ProductGrid items={related.slice(0, relatedLimit)} />
         </section>
       )}
       <p className="sr-only">{tk(price)}</p>

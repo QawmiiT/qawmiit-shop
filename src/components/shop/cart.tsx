@@ -21,14 +21,17 @@ type Ctx = {
   remove: (productId: number, variantId: number | null | undefined) => void;
   clear: () => void;
   ready: boolean;
+  drawer: boolean;
+  setDrawer: (open: boolean) => void;
 };
 
 const CartCtx = createContext<Ctx | null>(null);
 const KEY = "qit_cart_v1";
 const same = (a: CartItem, p: number, v?: number | null) => a.productId === p && (a.variantId ?? null) === (v ?? null);
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export function CartProvider({ children, sidebar = false }: { children: React.ReactNode; sidebar?: boolean }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [drawer, setDrawer] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
@@ -47,7 +50,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (ex) return prev.map((x) => (same(x, i.productId, i.variantId) ? { ...x, qty: x.qty + i.qty } : x));
       return [...prev, i];
     });
-  }, []);
+    if (sidebar) setDrawer(true);
+  }, [sidebar]);
   const setQty = useCallback((p: number, v: number | null | undefined, qty: number) => {
     setItems((prev) => prev.map((x) => (same(x, p, v) ? { ...x, qty: Math.max(1, qty) } : x)));
   }, []);
@@ -64,8 +68,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setQty,
       remove,
       clear,
+      drawer,
+      setDrawer,
     }),
-    [items, ready, add, setQty, remove, clear],
+    [items, ready, add, setQty, remove, clear, drawer],
   );
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }

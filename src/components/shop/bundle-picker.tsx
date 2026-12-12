@@ -66,7 +66,7 @@ export function BundlePicker({ bundle, products, zones, settings: s }: {
       {left === 0 ? (
         <div>
           <h2 className="text-xl font-bold mb-3">অর্ডার করতে তথ্য দিন</h2>
-          <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} requireDistrict={s.requireDistrict} fixedItems={items} bundle={{ id: bundle.id, price: bundle.price }} />
+          <CheckoutForm zones={zones} payments={s.payments} checkout={s.checkout} discounts={s.discounts} requireDistrict={s.requireDistrict} fixedItems={items} bundle={{ id: bundle.id, price: bundle.price }} sf={s.sf.checkout} />
         </div>
       ) : (
         <p className="text-center text-sm text-slate-500">বক্সে {bundle.count}টি পণ্য বাছাই করলে অর্ডার ফর্ম আসবে।</p>
