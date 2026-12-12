@@ -89,6 +89,16 @@
       "exportedName": "syncCourierStatus",
       "filename": "src/app/admin/actions/orders.ts"
     },
+    "40509071b5a529572e2fe1ab5bc9e246eca64f5da1": {
+      "workers": {
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": false
+        }
+      },
+      "exportedName": "checkCourierPhone",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
     "405a81aa500c69b97246ed2026f787f0b2501f0a9f": {
       "workers": {
         "app/admin/(panel)/orders/page": {

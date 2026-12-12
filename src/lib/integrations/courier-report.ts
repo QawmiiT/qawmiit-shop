@@ -85,6 +85,11 @@ async function redx(loginPhone: string, password: string, phone: string): Promis
   return { courier: "RedX", total, success, cancel: Math.max(0, total - success) };
 }
 
+/** Readable error, including the network cause (DNS, timeout, refused). */
+const errText = (e: unknown) => {
+  const err = e as Error & { cause?: { code?: string; message?: string } };
+  return [err.message, err.cause?.code || err.cause?.message].filter(Boolean).join(": ").slice(0, 200);
+};
 const num = (v: unknown) => Number(v) || 0;
 const nice = (k: string) => ({ steadfast: "Steadfast", pathao: "Pathao", redx: "RedX", paperfly: "Paperfly", carrybee: "CarryBee", parceldex: "ParcelDex", courrierfast: "CourierFast" })[k.toLowerCase()] ?? k;
 
@@ -148,7 +153,7 @@ export async function courierReport(s: Settings, phone: string, force = false): 
     try {
       couriers = await fn(key.trim(), phone);
     } catch (e) {
-      apiErrors.push({ courier: name, total: 0, success: 0, cancel: 0, error: (e as Error).message });
+      apiErrors.push({ courier: name, total: 0, success: 0, cancel: 0, error: errText(e) });
     }
   }
   if (!couriers) couriers = [...apiErrors, ...(await merchantLogins(c, phone))];
@@ -158,7 +163,11 @@ export async function courierReport(s: Settings, phone: string, force = false): 
   const report: CourierReport = {
     phone, total, success, cancel: ok.reduce((a, b) => a + b.cancel, 0), ratio: total ? Math.round((success / total) * 100) : null, couriers, checkedAt: new Date().toISOString(),
   };
-  if (ok.length) await q("INSERT INTO courier_reports(phone, data, checked_at) VALUES ($1,$2,now()) ON DUPLICATE KEY UPDATE data = VALUES(data), checked_at = now()", [phone, report]);
+  // A failed check is saved too (so the admin sees why), but marked stale so the next check retries.
+  await q(
+    "INSERT INTO courier_reports(phone, data, checked_at) VALUES ($1,$2,IF($3,now(),'2000-01-01')) ON DUPLICATE KEY UPDATE data = VALUES(data), checked_at = VALUES(checked_at)",
+    [phone, report, ok.length ? 1 : 0],
+  );
   return report;
 }
 
@@ -168,6 +177,6 @@ async function merchantLogins(c: Settings["courierCheck"], phone: string) {
   if (c.pathaoUser && c.pathaoPassword) jobs.push(["Pathao", () => pathao(c.pathaoUser, c.pathaoPassword, phone)]);
   if (c.redxPhone && c.redxPassword) jobs.push(["RedX", () => redx(c.redxPhone, c.redxPassword, phone)]);
   return Promise.all(
-    jobs.map(([name, fn]) => fn().catch((e: Error): CourierStat => ({ courier: name, total: 0, success: 0, cancel: 0, error: e.message }))),
+    jobs.map(([name, fn]) => fn().catch((e: Error): CourierStat => ({ courier: name, total: 0, success: 0, cancel: 0, error: errText(e) }))),
   );
 }

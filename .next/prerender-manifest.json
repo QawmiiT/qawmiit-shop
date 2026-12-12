@@ -1989,7 +1989,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 152757,
+      "htmlSize": 152714,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
