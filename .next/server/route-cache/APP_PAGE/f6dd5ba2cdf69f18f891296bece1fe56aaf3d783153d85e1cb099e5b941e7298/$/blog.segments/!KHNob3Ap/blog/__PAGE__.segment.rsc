@@ -1,0 +1,33 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$4"],"$12"]
+14:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:300
+9:C
+f:X
+f:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"mx-auto max-w-5xl px-4 py-8","children":[["$","h1",null,{"className":"text-3xl font-bold mb-6","children":"ব্লগ"}],["$","p",null,{"className":"text-slate-500","children":"শীঘ্রই আসছে।"}],["$","div",null,{"className":"grid sm:grid-cols-2 lg:grid-cols-3 gap-4","children":[]}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":"$f","s":"$9"}}]]
+2:[["children",{"s":"blog","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(shop)","h":114690,"c":"$Q2"}]]
+16:X
+16:C
+19:X
+19:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ব্লগ | Ikroy Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","link","3",{"rel":"canonical","href":"https://ikroy.com/blog"}],["$","meta","4",{"property":"og:title","content":"ব্লগ | Ikroy Shop"}],["$","meta","5",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","6",{"property":"og:site_name","content":"Ikroy Shop"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"ব্লগ | Ikroy Shop"}],["$","meta","10",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L14","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":"$16","s":"$9"}},"u":"$@17","a":"$@18","b":"vAijjnTKkZa-eVXYnzDtv","r":"$19"}
+d:null
+17:false
+18:[]
+7:"$undefined"
+15:"$undefined"
+e:"$undefined"

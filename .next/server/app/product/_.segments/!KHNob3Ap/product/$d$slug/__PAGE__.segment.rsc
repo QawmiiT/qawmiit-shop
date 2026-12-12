@@ -14,13 +14,13 @@ f:I[97367,["$4"],"OutletBoundary"]
 9:300
 9:300
 12:X
-c:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","$d",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-8","children":["$","div",null,{"className":"grid md:grid-cols-2 gap-8","children":[["$","div",null,{"className":"aspect-square card animate-pulse"}],["$","div",null,{"className":"space-y-3","children":[["$","div",null,{"className":"h-8 bg-slate-200 rounded w-3/4"}],["$","div",null,{"className":"h-6 bg-slate-200 rounded w-1/3"}]]}]]}]}],"children":"$Le"}],[["$","script","script-0",{"src":"/_next/static/chunks/3a-pcf60kbrlk.js","async":true}]],["$","$Lf",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$9"}}]]
+c:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","$d",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-8","children":["$","div",null,{"className":"grid md:grid-cols-2 gap-8","children":[["$","div",null,{"className":"aspect-square card animate-pulse"}],["$","div",null,{"className":"space-y-3","children":[["$","div",null,{"className":"h-8 bg-slate-200 rounded w-3/4"}],["$","div",null,{"className":"h-6 bg-slate-200 rounded w-1/3"}]]}]]}]}],"children":"$Le"}],[["$","script","script-0",{"src":"/_next/static/chunks/0j27lfawottp2.js","async":true}]],["$","$Lf",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$9"}}]]
 a:[["children",{"s":{"n":"slug","t":"d","k":null,"s":[]},"h":114786,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
 2:[["children",{"s":"product","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"(shop)","h":114690,"c":"$Q2"}]]
 19:X
 1c:X
-0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],null]}],"p":"$@18","v":"$19","s":"$9"}},"u":"$@1a","a":"$@1b","b":"qdqVHGEDT8m8r16bSUqoB","r":"$1c"}
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":"$19","s":"$9"}},"u":"$@1a","a":"$@1b","b":"vAijjnTKkZa-eVXYnzDtv","r":"$1c"}
 1d:I[27201,["$4"],"IconMark"]
 12:T4,slug19:T4,slug9:C
 19:C
@@ -30,7 +30,7 @@ a:[["children",{"s":{"n":"slug","t":"d","k":null,"s":[]},"h":114786,"d":{"r":["$
 17:[["$","title","0",{"children":"পণ্য পাওয়া যায়নি | My Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"property":"og:title","content":"পণ্য পাওয়া যায়নি | My Shop"}],["$","meta","4",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","5",{"property":"og:site_name","content":"My Shop"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"পণ্য পাওয়া যায়নি | My Shop"}],["$","meta","9",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","10",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1d","11",{}]]
 1a:false
 e:E{"digest":"NEXT_HTTP_ERROR_FALLBACK;404"}
-1b:[2083]
+1b:[2137]
 b:"$undefined"
 7:"$undefined"
 18:"$undefined"

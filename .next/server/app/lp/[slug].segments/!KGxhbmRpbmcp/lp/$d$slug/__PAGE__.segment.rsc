@@ -1,6 +1,6 @@
 2:"$Sreact.fragment"
 3:"/_next/static/chunks/3-tnfsmfboyis.js"
-4:"/_next/static/chunks/0lmb6_xekv1ch.js"
+4:"/_next/static/chunks/25fdr5gdjdos4.js"
 5:I[35281,["$3","$4"],"CartProvider"]
 6:I[39756,["$3"],"default"]
 7:I[37457,["$3"],"default"]
@@ -18,20 +18,20 @@ b:300
 e:X
 e:C
 17:X
-11:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":"$L13"}],[["$","script","script-0",{"src":"/_next/static/chunks/0llh1j_vjrol1.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0g9ls3k9iuwsp.js","async":true}]],["$","$L14",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":"$17","s":"$b"}}]]
+11:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"min-h-screen"}],"children":"$L13"}],[["$","script","script-0",{"src":"/_next/static/chunks/0llh1j_vjrol1.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0_e22jrnp7uz6.js","async":true}]],["$","$L14",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":"$17","s":"$b"}}]]
 f:[["children",{"s":{"n":"slug","t":"d","k":null,"s":[]},"h":114786,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@10","v":"$e","s":"$b"},"c":"$Q11"}]]
 c:[["children",{"s":"lp","h":114786,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
-1:[["children",{"s":"(landing)","h":114754,"d":{"r":["$","$2","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/0lmb6_xekv1ch.js","async":true}]],["$","$L5",null,{"children":[["$","main",null,{"className":"flex-1","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"text-center text-xs text-slate-500 py-6","children":["© ","My Shop"," · ",["$","a",null,{"href":"tel:01XXXXXXXXX","children":"01XXXXXXXXX"}]," · Developed by Qawmi iT"]}],["$","$L8",null,{"pixel":"","gtm":"","ga4":"","tiktok":"","tawk":"","custom":""}]]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+1:[["children",{"s":"(landing)","h":114754,"d":{"r":["$","$2","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/25fdr5gdjdos4.js","async":true}]],["$","$L5",null,{"children":[["$","main",null,{"className":"flex-1","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"text-center text-xs text-slate-500 py-6","children":["© ","My Shop"," · ",["$","a",null,{"href":"tel:01XXXXXXXXX","children":"01XXXXXXXXX"}]," · Developed by Qawmi iT"]}],["$","$L8",null,{"pixel":"","gtm":"","ga4":"","tiktok":"","tawk":"","custom":""}]]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
 1e:X
 21:X
-0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}],"p":"$@1d","v":"$1e","s":"$b"}},"u":"$@1f","a":"$@20","b":"qdqVHGEDT8m8r16bSUqoB","r":"$21","f":true}
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1d","v":"$1e","s":"$b"}},"u":"$@1f","a":"$@20","b":"vAijjnTKkZa-eVXYnzDtv","r":"$21","f":true}
 b:C
 1e:C
 21:C
 17:C
 a:C
 1f:true
-20:[3662]
+20:[3716]
 10:"$undefined"
 d:"$undefined"
 9:"$undefined"

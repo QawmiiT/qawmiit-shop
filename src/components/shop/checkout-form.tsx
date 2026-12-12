@@ -29,6 +29,7 @@ export function CheckoutForm({
   landingId,
   requireDistrict,
   bundle,
+  sf = {},
 }: {
   zones: Zone[];
   payments: PublicSettings["payments"];
@@ -41,7 +42,13 @@ export function CheckoutForm({
   requireDistrict?: boolean;
   /** Bundle mode: the items cost one fixed price. */
   bundle?: { id: number; price: number };
+  /** Storefront Builder › Checkout options (labels, toggles, custom fields). */
+  sf?: Record<string, string | number | boolean>;
 }) {
+  const L = (k: string, d: string) => (typeof sf[k] === "string" && sf[k] ? String(sf[k]) : d);
+  const on = (k: string, d: boolean) => (typeof sf[k] === "boolean" ? (sf[k] as boolean) : d);
+  const customs = [1, 2, 3, 4, 5].map((n) => ({ n, label: L(`custom${n}`, ""), req: on(`custom${n}Req`, false) })).filter((c) => c.label);
+  const [extra, setExtra] = useState<Record<number, string>>({});
   const cart = useCart();
   const router = useRouter();
   const [landingItems, setLandingItems] = useState<CartItem[]>(fixedItems ?? []);
@@ -49,7 +56,20 @@ export function CheckoutForm({
   const subtotal = bundle ? bundle.price : items.reduce((a, b) => a + b.price * b.qty, 0);
 
   const [form, setForm] = useState({ name: "", phone: "", address: "", district: "", note: "", email: "", trx: "" });
-  const [zoneId, setZoneId] = useState<number | null>(zones[0]?.id ?? null);
+  const [zoneId, setZoneId] = useState<number | null>(() => {
+    if (!on("defaultInsideDhaka", true)) return zones.length === 1 ? zones[0].id : null;
+    return (zones.find((z) => /ভিতরে|inside/i.test(z.name)) ?? zones[0])?.id ?? null;
+  });
+  // Billing prefill: remember the last name/phone/address on this device.
+  useEffect(() => {
+    if (!on("prefill", true)) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem("qit_billing") || "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved) setForm((f) => ({ ...f, name: saved.name || "", phone: saved.phone || "", address: saved.address || "", district: saved.district || "" }));
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const methods = useMemo(
     () =>
       [
@@ -122,6 +142,11 @@ export function CheckoutForm({
     if (!phone) return setError("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
     if (!items.length) return setError("কার্টে কোনো পণ্য নেই");
     if (checkout.minOrder && subtotal < checkout.minOrder) return setError(`সর্বনিম্ন অর্ডার ${tk(checkout.minOrder)}`);
+    if (zones.length && !zoneId) return setError(`${L("areaLabel", "ডেলিভারি এলাকা")} বাছাই করুন`);
+    const missing = customs.find((c) => c.req && !extra[c.n]?.trim());
+    if (missing) return setError(`${missing.label} দিন`);
+    const extraNote = customs.filter((c) => extra[c.n]?.trim()).map((c) => `${c.label}: ${extra[c.n].trim()}`).join("\n");
+    if (on("prefill", true)) localStorage.setItem("qit_billing", JSON.stringify({ name: form.name, phone: form.phone, address: form.address, district: form.district }));
     setBusy(true);
     try {
       const res = await fetch("/api/orders", {
@@ -129,6 +154,7 @@ export function CheckoutForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           ...form,
+          note: [form.note, extraNote].filter(Boolean).join("\n"),
           phone,
           zoneId,
           paymentMethod: method,
@@ -163,32 +189,38 @@ export function CheckoutForm({
     <form onSubmit={submit} className="grid lg:grid-cols-5 gap-6">
       <div className="lg:col-span-3 card p-5 space-y-4">
         <div>
-          <label className="label" htmlFor="c-name">আপনার নাম *</label>
-          <input id="c-name" className="input" required value={form.name} onChange={set("name")} autoComplete="name" />
+          <label className="label" htmlFor="c-name">{L("nameLabel", "আপনার নাম")} *</label>
+          <input id="c-name" className="input" required placeholder={L("namePh", "")} value={form.name} onChange={set("name")} autoComplete="name" />
         </div>
         <div>
-          <label className="label" htmlFor="c-phone">মোবাইল নম্বর *</label>
-          <input id="c-phone" className="input" required inputMode="tel" placeholder="01XXXXXXXXX" value={form.phone} onChange={set("phone")} autoComplete="tel" />
+          <label className="label" htmlFor="c-phone">{L("phoneLabel", "মোবাইল নম্বর")} *</label>
+          <input id="c-phone" className="input" required inputMode="tel" placeholder={L("phonePh", "01XXXXXXXXX")} value={form.phone} onChange={set("phone")} autoComplete="tel" />
         </div>
         <div>
-          <label className="label" htmlFor="c-address">সম্পূর্ণ ঠিকানা *</label>
-          <textarea id="c-address" className="input" required rows={2} placeholder="বাসা, রোড, থানা, জেলা" value={form.address} onChange={set("address")} autoComplete="street-address" />
+          <label className="label" htmlFor="c-address">{L("addressLabel", "সম্পূর্ণ ঠিকানা")} *</label>
+          <textarea id="c-address" className="input" required rows={2} placeholder={L("addressPh", "বাসা, রোড, থানা, জেলা")} value={form.address} onChange={set("address")} autoComplete="street-address" />
         </div>
         {requireDistrict && (
           <div>
-            <label className="label" htmlFor="c-district">থানা ও জেলা *</label>
+            <label className="label" htmlFor="c-district">{L("thanaLabel", "থানা")} ও {L("districtLabel", "জেলা")} *</label>
             <input id="c-district" className="input" required placeholder="যেমন: মিরপুর, ঢাকা" value={form.district} onChange={set("district")} />
           </div>
         )}
-        {checkout.requireEmail && (
+        {(checkout.requireEmail || on("emailField", false)) && (
           <div>
-            <label className="label" htmlFor="c-email">ইমেইল</label>
-            <input id="c-email" type="email" className="input" value={form.email} onChange={set("email")} />
+            <label className="label" htmlFor="c-email">{L("emailLabel", "ইমেইল")}{on("emailRequired", false) ? " *" : ""}</label>
+            <input id="c-email" type="email" className="input" required={on("emailRequired", false)} value={form.email} onChange={set("email")} />
           </div>
         )}
         {zones.length > 0 && (
           <fieldset>
-            <legend className="label">ডেলিভারি এলাকা</legend>
+            <legend className="label">{L("areaLabel", "ডেলিভারি এলাকা")} *</legend>
+            {!on("radioArea", true) ? (
+              <select className="input" aria-label={L("areaLabel", "ডেলিভারি এলাকা")} value={zoneId ?? ""} onChange={(e) => setZoneId(Number(e.target.value) || null)}>
+                <option value="">বাছাই করুন</option>
+                {zones.map((z) => <option key={z.id} value={z.id}>{z.name} ({tk(z.charge)})</option>)}
+              </select>
+            ) : (
             <div className="grid sm:grid-cols-2 gap-2">
               {zones.map((z) => (
                 <label key={z.id} className={`flex items-center justify-between gap-2 border rounded-lg px-3 py-2 cursor-pointer ${zoneId === z.id ? "border-brand bg-brand/5" : "border-slate-300"}`}>
@@ -197,8 +229,15 @@ export function CheckoutForm({
                 </label>
               ))}
             </div>
+            )}
           </fieldset>
         )}
+        {customs.map((c) => (
+          <div key={c.n}>
+            <label className="label" htmlFor={`c-x${c.n}`}>{c.label}{c.req ? " *" : ""}</label>
+            <input id={`c-x${c.n}`} className="input" required={c.req} value={extra[c.n] ?? ""} onChange={(e) => setExtra((x) => ({ ...x, [c.n]: e.target.value }))} />
+          </div>
+        ))}
         <fieldset>
           <legend className="label">পেমেন্ট পদ্ধতি</legend>
           <div className="space-y-2">
@@ -215,9 +254,9 @@ export function CheckoutForm({
             </div>
           )}
         </fieldset>
-        {checkout.showNote && (
+        {checkout.showNote && on("noteField", true) && (
           <div>
-            <label className="label" htmlFor="c-note">অর্ডার নোট (ঐচ্ছিক)</label>
+            <label className="label" htmlFor="c-note">{L("noteLabel", "অর্ডার নোট (ঐচ্ছিক)")}</label>
             <input id="c-note" className="input" value={form.note} onChange={set("note")} />
           </div>
         )}
@@ -248,21 +287,21 @@ export function CheckoutForm({
             </li>
           ))}
         </ul>
-        <div className="flex gap-2">
+        {on("coupon", true) && <div className="flex gap-2">
           <input className="input" placeholder="কুপন কোড" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} aria-label="কুপন কোড" />
           <button type="button" className="btn btn-ghost" onClick={applyCoupon} disabled={!coupon}><TicketPercent size={16} /> প্রয়োগ</button>
-        </div>
+        </div>}
         {couponMsg && <p className="text-xs text-slate-600">{couponMsg}</p>}
         <div className="text-sm space-y-1.5">
-          <div className="flex justify-between"><span>সাবটোটাল</span><span>{tk(subtotal)}</span></div>
-          <div className="flex justify-between"><span>ডেলিভারি চার্জ</span><span>{freeShip ? "ফ্রি" : tk(shipping)}</span></div>
-          {autoDiscount > 0 && <div className="flex justify-between text-emerald-700"><span>অফার ডিসকাউন্ট</span><span>-{tk(autoDiscount)}</span></div>}
+          <div className="flex justify-between"><span>{L("subtotalLabel", "সাবটোটাল")}</span><span>{tk(subtotal)}</span></div>
+          <div className="flex justify-between"><span>{L("deliveryLabel", "ডেলিভারি চার্জ")}</span><span>{freeShip ? "ফ্রি" : tk(shipping)}</span></div>
+          {autoDiscount > 0 && <div className="flex justify-between text-emerald-700"><span>{L("discountLabel", "অফার ডিসকাউন্ট")}</span><span>-{tk(autoDiscount)}</span></div>}
           {discount && <div className="flex justify-between text-emerald-700"><span>কুপন ডিসকাউন্ট</span><span>-{tk(discount.amount)}</span></div>}
-          <div className="flex justify-between text-lg font-bold pt-2 border-t"><span>সর্বমোট</span><span>{tk(total)}</span></div>
+          <div className="flex justify-between text-lg font-bold pt-2 border-t"><span>{L("totalLabel", "সর্বমোট")}</span><span>{tk(total)}</span></div>
         </div>
         {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
-        <button className="btn btn-brand w-full text-lg py-3" disabled={busy || !items.length}>
-          {busy ? <Loader2 className="animate-spin" size={20} /> : null} অর্ডার কনফার্ম করুন
+        <button className={`btn btn-brand w-full text-lg py-3 ${on("stickySubmit", false) ? "max-lg:fixed max-lg:bottom-[var(--bn,0px)] max-lg:inset-x-0 max-lg:z-40 max-lg:rounded-none" : ""}`} disabled={busy || !items.length}>
+          {busy ? <Loader2 className="animate-spin" size={20} /> : null} {L("buttonLabel", "অর্ডার কনফার্ম করুন")}
         </button>
       </div>
     </form>

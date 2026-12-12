@@ -707,6 +707,12 @@
       "regex": "^/track(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/track(?:/)?$"
+    },
+    {
+      "page": "/track/invoice",
+      "regex": "^/track/invoice(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/track/invoice(?:/)?$"
     }
   ],
   "dataRoutes": [],

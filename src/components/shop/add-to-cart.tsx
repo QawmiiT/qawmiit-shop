@@ -8,16 +8,20 @@ import { tk } from "@/lib/format";
 
 type V = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
 
+export type BuyOpts = { cartText: string; buyText: string; cartBg: string; cartColor: string; buyBg: string; buyColor: string; round: number; sticky: boolean; full: boolean; defaultVariant: boolean };
+
 export function AddToCart({
   product,
   variants,
+  o,
 }: {
   product: { id: number; name: string; slug: string; price: number; sale_price: number | null; stock: number; image?: string };
   variants: V[];
+  o?: BuyOpts;
 }) {
   const cart = useCart();
   const router = useRouter();
-  const [vid, setVid] = useState<number | null>(variants[0]?.id ?? null);
+  const [vid, setVid] = useState<number | null>(o && !o.defaultVariant ? null : (variants.find((x) => x.stock > 0) ?? variants[0])?.id ?? null);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const v = variants.find((x) => x.id === vid);
@@ -34,10 +38,14 @@ export function AddToCart({
     track("ViewContent", payload);
   }, [payload]);
 
+  const needPick = variants.length > 0 && !vid;
   const add = () => {
+    if (needPick) return false;
     cart.add({ productId: product.id, variantId: vid, name: product.name, variantName: v?.name, slug: product.slug, image: product.image, price, qty });
     track("AddToCart", { ...payload, value: price * qty });
+    return true;
   };
+  const bs = (bg?: string, color?: string) => (o ? { background: bg, color, borderRadius: o.round, borderColor: o.buyBg } : undefined);
 
   return (
     <div className="space-y-4">
@@ -72,29 +80,32 @@ export function AddToCart({
         </div>
         <span className={`text-sm ${stock > 0 ? "text-emerald-700" : "text-rose-600"}`}>{stock > 0 ? "স্টকে আছে" : "স্টক শেষ"}</span>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      {needPick && <p className="text-sm text-amber-700">অর্ডার করতে একটি ভ্যারিয়েন্ট বাছাই করুন।</p>}
+      <div className={`grid ${o?.full ? "grid-cols-1" : "grid-cols-2"} gap-3 ${o?.sticky ? "max-md:fixed max-md:bottom-[var(--bn,0px)] max-md:inset-x-0 max-md:z-40 max-md:bg-white max-md:p-3 max-md:border-t max-md:shadow-[0_-4px_12px_rgba(0,0,0,.06)]" : ""}`}>
         <button
           type="button"
-          disabled={stock <= 0}
-          className="btn btn-ghost"
+          disabled={stock <= 0 || needPick}
+          className="btn btn-ghost border"
+          style={bs(o?.cartBg, o?.cartColor)}
           onClick={() => {
-            add();
+            if (!add()) return;
             setAdded(true);
             setTimeout(() => setAdded(false), 1500);
           }}
         >
-          <ShoppingCart size={18} /> {added ? "যোগ হয়েছে ✓" : "কার্টে যোগ করুন"}
+          <ShoppingCart size={18} /> {added ? "যোগ হয়েছে ✓" : o?.cartText || "কার্টে যোগ করুন"}
         </button>
         <button
           type="button"
-          disabled={stock <= 0}
+          disabled={stock <= 0 || needPick}
           className="btn btn-brand"
+          style={bs(o?.buyBg, o?.buyColor)}
           onClick={() => {
-            add();
+            if (!add()) return;
             router.push("/checkout");
           }}
         >
-          <Zap size={18} /> এখনই অর্ডার করুন
+          <Zap size={18} /> {o?.buyText || "এখনই অর্ডার করুন"}
         </button>
       </div>
     </div>

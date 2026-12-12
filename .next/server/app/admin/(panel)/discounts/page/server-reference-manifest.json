@@ -5,14 +5,14 @@
         "app/admin/(panel)/discounts/page": {
           "moduleId": 68663,
           "async": false,
-          "durability": "9417ff4d2f188028e9ce78ac62c0dfbb"
+          "durability": "b81d1911334390a0c295263789e26666"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "9417ff4d2f188028e9ce78ac62c0dfbb": {
-          "codeHash": "d8862704b4dadb0e02d60ae049e9c8eb",
+        "b81d1911334390a0c295263789e26666": {
+          "codeHash": "7b1b802707a9c7c500c810a93d0b1d04",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

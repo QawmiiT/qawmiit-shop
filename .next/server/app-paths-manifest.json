@@ -12,6 +12,7 @@
   "/(shop)/product/[slug]/page": "app/(shop)/product/[slug]/page.js",
   "/(shop)/products/page": "app/(shop)/products/page.js",
   "/(shop)/search/page": "app/(shop)/search/page.js",
+  "/(shop)/track/invoice/page": "app/(shop)/track/invoice/page.js",
   "/(shop)/track/page": "app/(shop)/track/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",

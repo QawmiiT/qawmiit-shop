@@ -12,6 +12,7 @@
   "/(shop)/product/[slug]/page": "/product/[slug]",
   "/(shop)/products/page": "/products",
   "/(shop)/search/page": "/search",
+  "/(shop)/track/invoice/page": "/track/invoice",
   "/(shop)/track/page": "/track",
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",

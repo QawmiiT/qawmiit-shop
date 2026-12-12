@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[88444,a=>{var b=a.i(64831);let c={name:"printer",size:24,node:[["path",{d:"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",key:"143wyd"}],["path",{d:"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6",key:"1itne7"}],["rect",{x:"6",y:"14",width:"12",height:"8",rx:"1",key:"1ue0tg"}]]};c.node;let d=(0,b.f)(c);a.s(["f",0,d],88444)},62110,a=>{var b=a.i(87924),c=a.i(88444);a.s(["PrintButton",0,function(){return(0,b.jsxs)("button",{onClick:()=>window.print(),className:"btn btn-brand no-print",children:[(0,b.jsx)(c.f,{size:16})," প্রিন্ট করুন"]})}])}];})()
+
+//# sourceMappingURL=_0x242dz4us2x2._.js.map

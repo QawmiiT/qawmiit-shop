@@ -1,6 +1,7 @@
 {
   "status": 200,
   "headers": {
+    "link": "</>; rel=preconnect; crossorigin=\"\"",
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/page,_N_T_/(shop)/page/[slug]/layout,_N_T_/(shop)/page/[slug]/page,_N_T_/page/about,settings,categories,pages"

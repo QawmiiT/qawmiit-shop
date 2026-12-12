@@ -25,5 +25,6 @@ export default function Page(props: PageProps<"/category/[slug]">) {
 async function Content({ params }: PageProps<"/category/[slug]">) {
   const c = await getCategory(decodeURIComponent((await params).slug));
   if (!c) notFound();
-  return <Listing title={c.name} items={await getCategoryProducts(c.id)} />;
+  const [items, cats] = await Promise.all([getCategoryProducts(c.id), getCategories()]);
+  return <Listing title={c.name} items={items} subs={cats.filter((x) => x.parent_id === c.id)} />;
 }
