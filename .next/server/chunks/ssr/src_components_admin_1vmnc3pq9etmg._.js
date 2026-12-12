@@ -1,3 +1,0 @@
-(()=>{"use strict";module.exports=[28707,a=>{var b=a.i(87924);a.s(["SelectAll",0,function({form:a}){return(0,b.jsx)("input",{type:"checkbox","aria-label":"সব সিলেক্ট",className:"w-4 h-4",onChange:b=>document.querySelectorAll(`#${a} input[name=ids]`).forEach(a=>a.checked=b.target.checked)})}])},1109,a=>{var b=a.i(87924),c=a.i(35112);a.s(["Submit",0,function({children:a="সেভ করুন",className:d="btn btn-brand",confirm:e}){let{pending:f}=(0,c.useFormStatus)();return(0,b.jsx)("button",{className:d,disabled:f,onClick:a=>{e&&!window.confirm(e)&&a.preventDefault()},children:f?"অপেক্ষা করুন...":a})}])}];})()
-
-//# sourceMappingURL=src_components_admin_1vmnc3pq9etmg._.js.map

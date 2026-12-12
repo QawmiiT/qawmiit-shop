@@ -5,14 +5,14 @@
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "d1741bdfe45e0e83705d67badfbdfe6a": {
-          "codeHash": "3844addfd2e6cfee97bb7c3797ffe361",
+        "e10d6d7960217508a3551391bce42a15": {
+          "codeHash": "96070a78d81dc8b4147f872128cbb224",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -87,6 +87,16 @@
         }
       },
       "exportedName": "changeStatus",
+      "filename": "src/app/admin/actions/orders.ts"
+    },
+    "405a81aa500c69b97246ed2026f787f0b2501f0a9f": {
+      "workers": {
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 80144,
+          "async": false
+        }
+      },
+      "exportedName": "checkCourier",
       "filename": "src/app/admin/actions/orders.ts"
     },
     "409ebce6bdded42b665185d76c70d16df2866d6d25": {

@@ -5,89 +5,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_2",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -119,89 +124,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_10",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -233,89 +243,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_5",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -347,89 +362,213 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_12",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "80895f6aa6ea7f9bd40da4260b7428c268d7afecb8": {
+      "workers": {
+        "app/(landing)/lp/[slug]/page": {
+          "moduleId": 25181,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/blog/[slug]/page": {
+          "moduleId": 38522,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/blog/page": {
+          "moduleId": 50208,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/cart/page": {
+          "moduleId": 6598,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/category/[slug]/page": {
+          "moduleId": 54105,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/checkout/page": {
+          "moduleId": 24058,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/order/[no]/page": {
+          "moduleId": 28086,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/page": {
+          "moduleId": 93291,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/page/[slug]/page": {
+          "moduleId": 92556,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/product/[slug]/page": {
+          "moduleId": 11903,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/products/page": {
+          "moduleId": 39701,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/search/page": {
+          "moduleId": 58014,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/track/page": {
+          "moduleId": 12949,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/feeds/facebook/route": {
+          "moduleId": 6689,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/feeds/google/route": {
+          "moduleId": 4375,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/sitemap.xml/route": {
+          "moduleId": 54100,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        }
+      },
+      "filename": "src/lib/catalog.ts",
+      "exportedName": "$$RSC_SERVER_CACHE_16",
+      "durability": {
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -461,89 +600,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -575,89 +719,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_8",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -689,89 +838,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_13",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -803,89 +957,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_6",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -917,89 +1076,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_14",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1031,89 +1195,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_7",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1145,89 +1314,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_4",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1259,89 +1433,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_1",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1373,89 +1552,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_11",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1487,89 +1671,94 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_9",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1601,89 +1790,213 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         },
         "app/sitemap.xml/route": {
           "moduleId": 54100,
           "async": false,
-          "durability": "4822de6f371921dc324ac5c9967213c9"
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
         }
       },
       "filename": "src/lib/catalog.ts",
       "exportedName": "$$RSC_SERVER_CACHE_3",
       "durability": {
-        "4822de6f371921dc324ac5c9967213c9": {
-          "codeHash": "e58501338a500a0f9e815ac6cbad8b45",
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "c0ee0d26664034180d14dcad9a7d5be4d162c37f46": {
+      "workers": {
+        "app/(landing)/lp/[slug]/page": {
+          "moduleId": 25181,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/blog/[slug]/page": {
+          "moduleId": 38522,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/blog/page": {
+          "moduleId": 50208,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/cart/page": {
+          "moduleId": 6598,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/category/[slug]/page": {
+          "moduleId": 54105,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/checkout/page": {
+          "moduleId": 24058,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/order/[no]/page": {
+          "moduleId": 28086,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/page": {
+          "moduleId": 93291,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/page/[slug]/page": {
+          "moduleId": 92556,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/product/[slug]/page": {
+          "moduleId": 11903,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/products/page": {
+          "moduleId": 39701,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/search/page": {
+          "moduleId": 58014,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/(shop)/track/page": {
+          "moduleId": 12949,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/feeds/facebook/route": {
+          "moduleId": 6689,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/feeds/google/route": {
+          "moduleId": 4375,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        },
+        "app/sitemap.xml/route": {
+          "moduleId": 54100,
+          "async": false,
+          "durability": "31748bc8b5f9e7d044cab071ba925135"
+        }
+      },
+      "filename": "src/lib/catalog.ts",
+      "exportedName": "$$RSC_SERVER_CACHE_15",
+      "durability": {
+        "31748bc8b5f9e7d044cab071ba925135": {
+          "codeHash": "e714229c0256c56c9bb9ec9c8ca938cb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -1715,304 +2028,409 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/(shop)/bundle/[slug]/page": {
+          "moduleId": 9572,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/_not-found/page": {
           "moduleId": 2013,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/accounts/page": {
           "moduleId": 42657,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 7977,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 2533,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 22673,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 4313,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 72533,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 26094,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 91491,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/domain/page": {
+          "moduleId": 67758,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 41125,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 94231,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 78958,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 23975,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 80144,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 31971,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/page": {
           "moduleId": 9239,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 94164,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 36366,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 95507,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 90078,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 76061,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 48715,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/security/page": {
+          "moduleId": 82559,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 4680,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 28255,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/staff-reports/page": {
+          "moduleId": 23421,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/support/page": {
+          "moduleId": 98928,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 43875,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/admin/login/page": {
           "moduleId": 94392,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/api/coupon/route": {
           "moduleId": 84724,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/api/ivr/route": {
+          "moduleId": 23405,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/api/orders/route": {
           "moduleId": 51018,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/api/payments/bkash/callback/route": {
           "moduleId": 35037,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/api/payments/sslcommerz/callback/route": {
           "moduleId": 73459,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/api/v1/orders/[id]/route": {
+          "moduleId": 81132,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
+        },
+        "app/api/v1/orders/route": {
+          "moduleId": 26574,
+          "async": false,
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "d1741bdfe45e0e83705d67badfbdfe6a"
+          "durability": "e10d6d7960217508a3551391bce42a15"
         }
       },
       "filename": "src/lib/settings.ts",
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "durability": {
-        "d1741bdfe45e0e83705d67badfbdfe6a": {
-          "codeHash": "3844addfd2e6cfee97bb7c3797ffe361",
+        "e10d6d7960217508a3551391bce42a15": {
+          "codeHash": "96070a78d81dc8b4147f872128cbb224",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -2044,14 +2462,14 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "4bf2d5205a3d41694bc4b4734fa8ac6d"
+          "durability": "a1efa788458bb2dccd043ce92484984f"
         }
       },
       "filename": "src/app/(landing)/lp/[slug]/page.tsx",
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "durability": {
-        "4bf2d5205a3d41694bc4b4734fa8ac6d": {
-          "codeHash": "d4b1fa35cd8ffe40b023e63a79c787fc",
+        "a1efa788458bb2dccd043ce92484984f": {
+          "codeHash": "427714fddb3b1555f9d5c1e30b6b89c7",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -2084,8 +2502,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
@@ -2104,6 +2534,10 @@
           "moduleId": 4313,
           "async": false
         },
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
           "async": false
@@ -2120,6 +2554,14 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
+        "app/admin/(panel)/domain/page": {
+          "moduleId": 67758,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2130,6 +2572,10 @@
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
           "async": false
         },
         "app/admin/(panel)/inventory/page": {
@@ -2148,8 +2594,32 @@
           "moduleId": 78958,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2208,6 +2678,10 @@
           "moduleId": 48715,
           "async": false
         },
+        "app/admin/(panel)/security/page": {
+          "moduleId": 82559,
+          "async": false
+        },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
           "async": false
@@ -2220,8 +2694,16 @@
           "moduleId": 28255,
           "async": false
         },
+        "app/admin/(panel)/staff-reports/page": {
+          "moduleId": 23421,
+          "async": false
+        },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
+          "async": false
+        },
+        "app/admin/(panel)/support/page": {
+          "moduleId": 98928,
           "async": false
         },
         "app/admin/(panel)/targets/page": {
@@ -2230,6 +2712,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2242,8 +2728,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
@@ -2262,6 +2760,10 @@
           "moduleId": 4313,
           "async": false
         },
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
           "async": false
@@ -2278,6 +2780,14 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
+        "app/admin/(panel)/domain/page": {
+          "moduleId": 67758,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2288,6 +2798,10 @@
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
           "async": false
         },
         "app/admin/(panel)/inventory/page": {
@@ -2306,8 +2820,32 @@
           "moduleId": 78958,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2366,6 +2904,10 @@
           "moduleId": 48715,
           "async": false
         },
+        "app/admin/(panel)/security/page": {
+          "moduleId": 82559,
+          "async": false
+        },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
           "async": false
@@ -2378,8 +2920,16 @@
           "moduleId": 28255,
           "async": false
         },
+        "app/admin/(panel)/staff-reports/page": {
+          "moduleId": 23421,
+          "async": false
+        },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
+          "async": false
+        },
+        "app/admin/(panel)/support/page": {
+          "moduleId": 98928,
           "async": false
         },
         "app/admin/(panel)/targets/page": {
@@ -2388,6 +2938,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         },
         "app/admin/login/page": {
@@ -2404,8 +2958,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/blog-categories/page": {
@@ -2424,6 +2990,10 @@
           "moduleId": 4313,
           "async": false
         },
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
         "app/admin/(panel)/categories/page": {
           "moduleId": 82284,
           "async": false
@@ -2440,6 +3010,14 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
+        "app/admin/(panel)/domain/page": {
+          "moduleId": 67758,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2450,6 +3028,10 @@
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 98958,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
           "async": false
         },
         "app/admin/(panel)/inventory/page": {
@@ -2468,8 +3050,32 @@
           "moduleId": 78958,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2528,6 +3134,10 @@
           "moduleId": 48715,
           "async": false
         },
+        "app/admin/(panel)/security/page": {
+          "moduleId": 82559,
+          "async": false
+        },
         "app/admin/(panel)/settings/page": {
           "moduleId": 71795,
           "async": false
@@ -2540,8 +3150,16 @@
           "moduleId": 28255,
           "async": false
         },
+        "app/admin/(panel)/staff-reports/page": {
+          "moduleId": 23421,
+          "async": false
+        },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 82511,
+          "async": false
+        },
+        "app/admin/(panel)/support/page": {
+          "moduleId": 98928,
           "async": false
         },
         "app/admin/(panel)/targets/page": {
@@ -2550,6 +3168,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         },
         "app/admin/login/page": {
@@ -2566,8 +3188,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2582,6 +3216,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2590,12 +3228,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2632,6 +3298,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2644,8 +3314,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2660,6 +3342,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2668,12 +3354,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2710,6 +3424,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2722,8 +3440,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2738,6 +3468,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2746,12 +3480,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2788,6 +3550,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2800,8 +3566,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2816,6 +3594,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2824,12 +3606,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2866,6 +3676,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2878,8 +3692,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2894,6 +3720,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2902,12 +3732,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -2944,6 +3802,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -2956,8 +3818,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -2972,6 +3846,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -2980,12 +3858,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3022,6 +3928,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3034,8 +3944,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3050,6 +3972,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3058,12 +3984,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3100,6 +4054,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3112,8 +4070,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3128,6 +4098,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3136,12 +4110,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3178,6 +4180,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3190,8 +4196,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3206,6 +4224,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3214,12 +4236,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3256,6 +4306,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3268,8 +4322,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3284,6 +4350,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3292,12 +4362,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3334,6 +4432,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3346,8 +4448,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3362,6 +4476,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3370,12 +4488,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3412,6 +4558,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3424,8 +4574,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3440,6 +4602,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3448,12 +4614,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3490,6 +4684,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3502,8 +4700,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3518,6 +4728,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3526,12 +4740,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3568,6 +4810,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3580,8 +4826,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3596,6 +4854,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3604,12 +4866,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3646,6 +4936,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3658,8 +4952,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3674,6 +4980,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3682,12 +4992,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3724,6 +5062,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3736,8 +5078,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3752,6 +5106,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3760,12 +5118,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3802,6 +5188,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3814,8 +5204,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3830,6 +5232,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3838,12 +5244,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3880,6 +5314,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3892,8 +5330,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3908,6 +5358,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3916,12 +5370,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -3958,6 +5440,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -3970,8 +5456,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -3986,6 +5484,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -3994,12 +5496,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -4036,6 +5566,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -4048,8 +5582,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -4064,6 +5610,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -4072,12 +5622,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -4114,6 +5692,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -4126,8 +5708,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -4142,6 +5736,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -4150,12 +5748,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -4192,6 +5818,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -4204,8 +5834,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -4220,6 +5862,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -4228,12 +5874,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -4270,6 +5944,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -4282,8 +5960,20 @@
           "moduleId": 42657,
           "async": false
         },
+        "app/admin/(panel)/auto-call/page": {
+          "moduleId": 10414,
+          "async": false
+        },
+        "app/admin/(panel)/backend/page": {
+          "moduleId": 17084,
+          "async": false
+        },
         "app/admin/(panel)/banners/page": {
           "moduleId": 66971,
+          "async": false
+        },
+        "app/admin/(panel)/blocklist/page": {
+          "moduleId": 71695,
           "async": false
         },
         "app/admin/(panel)/coupons/page": {
@@ -4298,6 +5988,10 @@
           "moduleId": 91491,
           "async": false
         },
+        "app/admin/(panel)/discounts/page": {
+          "moduleId": 68663,
+          "async": false
+        },
         "app/admin/(panel)/employees/page": {
           "moduleId": 10553,
           "async": false
@@ -4306,12 +6000,40 @@
           "moduleId": 41125,
           "async": false
         },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 16579,
           "async": false
         },
+        "app/admin/(panel)/livechat/page": {
+          "moduleId": 92581,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/analytics/page": {
+          "moduleId": 76616,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/domain-verification/page": {
+          "moduleId": 13791,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/google/page": {
+          "moduleId": 73957,
+          "async": false
+        },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 58054,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/seo/page": {
+          "moduleId": 83187,
+          "async": false
+        },
+        "app/admin/(panel)/marketing/tiktok/page": {
+          "moduleId": 47316,
           "async": false
         },
         "app/admin/(panel)/offers/page": {
@@ -4348,6 +6070,10 @@
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 82091,
+          "async": false
+        },
+        "app/admin/(panel)/third-party/page": {
+          "moduleId": 84262,
           "async": false
         }
       },
@@ -4790,6 +6516,62 @@
       "filename": "src/app/admin/actions/catalog.ts",
       "exportedName": "saveCategory"
     },
+    "40551d8af32fa4e1c8c9a83952e47afaf7f1810967": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/more.ts",
+      "exportedName": "saveBundle"
+    },
+    "4057bd0ef75dcc66456a457b3ddac50290fa210128": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/more.ts",
+      "exportedName": "revokeApiKey"
+    },
+    "40cb8933cbea00a319af52351d39d525b2db62231d": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/more.ts",
+      "exportedName": "deleteBundle"
+    },
+    "600c9f2524b3468cbbb668d7fa7f1481935248984d": {
+      "workers": {
+        "app/admin/(panel)/bundles/page": {
+          "moduleId": 14933,
+          "async": false
+        },
+        "app/admin/(panel)/integrations/page": {
+          "moduleId": 76423,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/more.ts",
+      "exportedName": "createApiKey"
+    },
     "00d5b1af5f64525ad44c3cf0302df627c48ca0880b": {
       "workers": {
         "app/admin/(panel)/incomplete/page": {
@@ -4825,6 +6607,24 @@
       },
       "filename": "src/app/admin/actions/orders.ts",
       "exportedName": "changeStatus"
+    },
+    "405a81aa500c69b97246ed2026f787f0b2501f0a9f": {
+      "workers": {
+        "app/admin/(panel)/incomplete/page": {
+          "moduleId": 98958,
+          "async": false
+        },
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 80144,
+          "async": false
+        },
+        "app/admin/(panel)/orders/page": {
+          "moduleId": 31971,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/orders.ts",
+      "exportedName": "checkCourier"
     },
     "409ebce6bdded42b665185d76c70d16df2866d6d25": {
       "workers": {

@@ -1,7 +1,7 @@
 module.exports=[42134,a=>{"use strict";var b=a.i(61469);async function c(a,c){let d=await (0,b.one)("SELECT count(*) c FROM blocklist WHERE (type = 'phone' AND value = $1) OR (type = 'ip' AND value = $2)",[a??"",c??""]);return(d?.c??0)>0}a.s(["D",0,async function(){return(0,b.q)("SELECT * FROM blocklist ORDER BY id DESC")},"H",0,async function(a,c){return await (0,b.one)(`SELECT COUNT(CASE WHEN phone = $1 THEN 1 END) by_phone, COUNT(CASE WHEN ip = $2 THEN 1 END) by_ip
      FROM orders WHERE created_at > now() - INTERVAL 24 HOUR`,[a,c??""])??{by_phone:0,by_ip:0}},"V",0,c,"d",0,async function(a,d=50){let[e,f,g]=await Promise.all([(0,b.one)(`SELECT count(*) total,
         COUNT(CASE WHEN status = 'delivered' THEN 1 END) delivered,
-        COUNT(CASE WHEN status = 'cancelled' THEN 1 END) cancelled,
+        COUNT(CASE WHEN status IN ('cancelled','fake') THEN 1 END) cancelled,
         COUNT(CASE WHEN status = 'returned' THEN 1 END) returned
        FROM orders WHERE phone = $1`,[a]),c(a,null),(0,b.one)("SELECT blocked FROM customers WHERE phone = $1",[a])]),h=e??{total:0,delivered:0,cancelled:0,returned:0},i=h.delivered+h.cancelled+h.returned,j=i?Math.round(h.delivered/i*100):null,k=[],l="new";null!==j&&(l=j>=80?"low":j>=d?"medium":"high",j<d&&k.push(`সফল ডেলিভারি মাত্র ${j}%`)),h.returned>=2&&(k.push(`${h.returned} বার রিটার্ন`),"low"===l&&(l="medium"));let m=f||!!g?.blocked;return m&&(k.push("ব্লকলিস্টে আছে"),l="high"),{...h,successRate:j,risk:l,blocked:m,reasons:k}},"y",0,async function(a,c,d){let e=await (0,b.one)(`SELECT o.id FROM orders o WHERE o.phone = $1 AND o.created_at > now() - INTERVAL $2 HOUR
        AND o.status IN ('pending','confirmed','hold')

@@ -22,7 +22,7 @@ R.c("server/chunks/ssr/src_components_shop_0k7xhi69ju2xh._.js")
 R.c("server/chunks/ssr/node_modules_0kzwpq3siqgb9._.js")
 R.c("server/chunks/ssr/src_1_2x0r4nbtj2n._.js")
 R.c("server/chunks/ssr/src_lib_catalog_ts_0z3id6mpma39e._.js")
-R.c("server/chunks/ssr/node_modules_0yxqv0nrvt47r._.js")
+R.c("server/chunks/ssr/node_modules_1hbox-ki0rt2p._.js")
 R.c("server/chunks/ssr/_next-internal_server_app_(shop)_blog_page_actions_mjs_06m2jmo5f3-d7._.js")
 R.m(75249)
 module.exports=R.m(75249).exports

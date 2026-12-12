@@ -348,3 +348,45 @@ CREATE TABLE IF NOT EXISTS app_secrets (
 
 -- Order ids come from a sequence so the order number is known before insert
 CREATE SEQUENCE IF NOT EXISTS order_seq START WITH 1 INCREMENT BY 1;
+
+CREATE TABLE IF NOT EXISTS bundles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name text NOT NULL,
+  slug VARCHAR(191) UNIQUE NOT NULL,
+  description text,
+  image text,
+  price int NOT NULL DEFAULT 0,
+  item_count int NOT NULL DEFAULT 3,
+  product_ids JSON NOT NULL DEFAULT ('[]'),
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admin_logins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id int REFERENCES admins(id) ON DELETE CASCADE,
+  phone VARCHAR(32),
+  action VARCHAR(16) NOT NULL,            -- login | logout | failed
+  ip VARCHAR(64),
+  user_agent text,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS admin_logins_created_idx ON admin_logins(created_at);
+
+CREATE TABLE IF NOT EXISTS api_keys (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name text NOT NULL,
+  key_hash VARCHAR(191) UNIQUE NOT NULL,
+  prefix VARCHAR(16) NOT NULL,
+  scopes VARCHAR(191) NOT NULL DEFAULT 'orders:read,products:read',
+  active BOOLEAN NOT NULL DEFAULT true,
+  last_used_at DATETIME(3),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Courier network delivery history per phone (Steadfast / Pathao / RedX merchant panels), cached
+CREATE TABLE IF NOT EXISTS courier_reports (
+  phone VARCHAR(32) PRIMARY KEY,
+  data JSON NOT NULL,
+  checked_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
