@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/fraud">) 
         <div className="grid lg:grid-cols-2 gap-4">
           <Panel title="কুরিয়ার রিপোর্ট (সব মার্চেন্ট)">
             {courier ? <CourierReportBox r={courier} /> : (
-              <p className="text-sm text-slate-500">কুরিয়ার রিপোর্ট পেতে <Link href="/admin/couriers#courier-check" className="text-brand underline">Courier & Delivery</Link> পেজে Steadfast/Pathao/RedX মার্চেন্ট লগইন দিন।</p>
+              <p className="text-sm text-slate-500">কুরিয়ার রিপোর্ট পেতে <Link href="/admin/couriers#courier-check" className="text-brand underline">Courier & Delivery</Link> পেজে BD Courier বা SmartPOS এর API Key দিন (ফ্রি)।</p>
             )}
           </Panel>
           {report && (

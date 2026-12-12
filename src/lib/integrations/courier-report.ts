@@ -85,9 +85,42 @@ async function redx(loginPhone: string, password: string, phone: string): Promis
   return { courier: "RedX", total, success, cancel: Math.max(0, total - success) };
 }
 
+const num = (v: unknown) => Number(v) || 0;
+const nice = (k: string) => ({ steadfast: "Steadfast", pathao: "Pathao", redx: "RedX", paperfly: "Paperfly", carrybee: "CarryBee", parceldex: "ParcelDex", courrierfast: "CourierFast" })[k.toLowerCase()] ?? k;
+
+/** BD Courier API (bdcourier.com): one call returns every courier. */
+async function bdcourierApi(key: string, phone: string): Promise<CourierStat[]> {
+  const r = await fetch("https://api.bdcourier.com/courier-check", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json", authorization: `Bearer ${key}` },
+    body: JSON.stringify({ phone }),
+    signal: T(),
+  });
+  const d = (await r.json().catch(() => null)) as { status?: string; message?: string; error?: string; data?: Record<string, { name?: string; total_parcel?: unknown; success_parcel?: unknown; cancelled_parcel?: unknown }> } | null;
+  if (!r.ok || !d?.data || d.status === "error") throw new Error(d?.message || d?.error || `BD Courier HTTP ${r.status}`);
+  return Object.entries(d.data)
+    .filter(([k]) => k !== "summary")
+    .map(([k, v]) => ({ courier: v?.name || nice(k), total: num(v?.total_parcel), success: num(v?.success_parcel), cancel: num(v?.cancelled_parcel) }));
+}
+
+/** SmartPOS Free Fraud Checker API (fraudchecker.smartposbd.com). */
+async function smartposApi(key: string, phone: string): Promise<CourierStat[]> {
+  const r = await fetch("https://fraudchecker.smartposbd.com/api/v1/fraud-check", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json", "x-api-key": key },
+    body: JSON.stringify({ phone }),
+    signal: T(),
+  });
+  const d = (await r.json().catch(() => null)) as { message?: string; response?: Record<string, { status?: boolean; data?: { total?: unknown; success?: unknown; cancel?: unknown } }> } | null;
+  if (!r.ok || !d?.response) throw new Error(d?.message || `SmartPOS HTTP ${r.status}`);
+  return Object.entries(d.response)
+    .filter(([, v]) => v?.data)
+    .map(([k, v]) => ({ courier: nice(k), total: num(v.data?.total), success: num(v.data?.success), cancel: num(v.data?.cancel) }));
+}
+
 export const courierCheckConfigured = (s: Settings) => {
   const c = s.courierCheck;
-  return c.enabled && !!((c.steadfastEmail && c.steadfastPassword) || (c.pathaoUser && c.pathaoPassword) || (c.redxPhone && c.redxPassword));
+  return c.enabled && !!(c.bdcourierKey || c.smartposKey || (c.steadfastEmail && c.steadfastPassword) || (c.pathaoUser && c.pathaoPassword) || (c.redxPhone && c.redxPassword));
 };
 
 /** Cached report for a phone (no network). */
@@ -107,13 +140,18 @@ export async function courierReport(s: Settings, phone: string, force = false): 
     if (c?.fresh) return c.report;
   }
   const c = s.courierCheck;
-  const jobs: [string, () => Promise<CourierStat>][] = [];
-  if (c.steadfastEmail && c.steadfastPassword) jobs.push(["Steadfast", () => steadfast(c.steadfastEmail, c.steadfastPassword, phone)]);
-  if (c.pathaoUser && c.pathaoPassword) jobs.push(["Pathao", () => pathao(c.pathaoUser, c.pathaoPassword, phone)]);
-  if (c.redxPhone && c.redxPassword) jobs.push(["RedX", () => redx(c.redxPhone, c.redxPassword, phone)]);
-  const couriers = await Promise.all(
-    jobs.map(([name, fn]) => fn().catch((e: Error): CourierStat => ({ courier: name, total: 0, success: 0, cancel: 0, error: e.message }))),
-  );
+  let couriers: CourierStat[] | null = null;
+  const apiErrors: CourierStat[] = [];
+  // Fraud-check API services first (no courier passwords needed); the first that answers wins.
+  for (const [name, key, fn] of [["BD Courier", c.bdcourierKey, bdcourierApi], ["SmartPOS", c.smartposKey, smartposApi]] as const) {
+    if (couriers || !key.trim()) continue;
+    try {
+      couriers = await fn(key.trim(), phone);
+    } catch (e) {
+      apiErrors.push({ courier: name, total: 0, success: 0, cancel: 0, error: (e as Error).message });
+    }
+  }
+  if (!couriers) couriers = [...apiErrors, ...(await merchantLogins(c, phone))];
   const ok = couriers.filter((x) => !x.error);
   const total = ok.reduce((a, b) => a + b.total, 0);
   const success = ok.reduce((a, b) => a + b.success, 0);
@@ -122,4 +160,14 @@ export async function courierReport(s: Settings, phone: string, force = false): 
   };
   if (ok.length) await q("INSERT INTO courier_reports(phone, data, checked_at) VALUES ($1,$2,now()) ON DUPLICATE KEY UPDATE data = VALUES(data), checked_at = now()", [phone, report]);
   return report;
+}
+
+async function merchantLogins(c: Settings["courierCheck"], phone: string) {
+  const jobs: [string, () => Promise<CourierStat>][] = [];
+  if (c.steadfastEmail && c.steadfastPassword) jobs.push(["Steadfast", () => steadfast(c.steadfastEmail, c.steadfastPassword, phone)]);
+  if (c.pathaoUser && c.pathaoPassword) jobs.push(["Pathao", () => pathao(c.pathaoUser, c.pathaoPassword, phone)]);
+  if (c.redxPhone && c.redxPassword) jobs.push(["RedX", () => redx(c.redxPhone, c.redxPassword, phone)]);
+  return Promise.all(
+    jobs.map(([name, fn]) => fn().catch((e: Error): CourierStat => ({ courier: name, total: 0, success: 0, cancel: 0, error: e.message }))),
+  );
 }

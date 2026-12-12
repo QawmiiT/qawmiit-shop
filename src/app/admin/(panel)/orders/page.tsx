@@ -150,7 +150,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
             <option value="print">ইনভয়েস প্রিন্ট</option>
           </select>
           <Submit className="btn btn-brand py-2">প্রয়োগ করুন</Submit>
-          {!canCheck && <Link href="/admin/couriers#courier-check" className="ml-auto text-xs text-amber-700 underline">কুরিয়ার রিপোর্ট (সব কুরিয়ারের সাকসেস রেট) চালু করতে কুরিয়ার লগইন দিন</Link>}
+          {!canCheck && <Link href="/admin/couriers#courier-check" className="ml-auto text-xs text-amber-700 underline">কুরিয়ার রিপোর্ট (সব কুরিয়ারের সাকসেস রেট) চালু করতে ফ্রি API Key দিন</Link>}
         </div>
         {rows.length === 0 ? <Empty /> : (
           <div className="overflow-x-auto">
