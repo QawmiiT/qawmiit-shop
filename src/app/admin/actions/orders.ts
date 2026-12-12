@@ -20,8 +20,12 @@ export async function changeStatus(form: FormData) {
 }
 
 export async function checkCourier(form: FormData) {
+  await checkCourierPhone(str(form, "phone"));
+}
+
+/** Bound per row (a button's name/value is replaced by the action id, so the phone is bound instead). */
+export async function checkCourierPhone(phone: string) {
   await requireAdmin("orders");
-  const phone = str(form, "phone");
   if (phone) await courierReport(await loadSettings(), phone, true);
   done();
 }

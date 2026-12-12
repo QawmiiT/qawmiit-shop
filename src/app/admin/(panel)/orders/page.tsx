@@ -12,7 +12,7 @@ import { FraudBadge } from "@/components/admin/fraud-badge";
 import { CourierBadge } from "@/components/admin/courier-report";
 import { RowStatus } from "@/components/admin/row-status";
 import { Submit } from "@/components/admin/submit";
-import { bulkAction, checkCourier, syncCourierStatus } from "../../actions/orders";
+import { bulkAction, checkCourierPhone, syncCourierStatus } from "../../actions/orders";
 import type { FraudReport } from "@/lib/fraud";
 
 export const metadata = { title: "Orders" };
@@ -176,7 +176,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
                       <div><FraudBadge f={o.fraud} /></div>
                       <div><CourierBadge r={o.report} /></div>
                       {canCheck && (
-                        <button formAction={checkCourier} formNoValidate name="phone" value={o.phone} className="text-[11px] text-brand underline flex items-center gap-1">
+                        <button formAction={checkCourierPhone.bind(null, o.phone)} formNoValidate className="text-[11px] text-brand underline flex items-center gap-1">
                           <Truck size={12} /> {o.report ? "আবার চেক" : "কুরিয়ার চেক"}
                         </button>
                       )}

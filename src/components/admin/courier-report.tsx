@@ -9,7 +9,7 @@ export function CourierBadge({ r }: { r: CourierReport | null }) {
   const title = r.couriers.map((c) => `${c.courier}: ${c.error ? "error" : `${c.success}/${c.total}`}`).join(" · ");
   return (
     <span className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold ${tone(r.ratio)}`} title={title}>
-      <Truck size={12} /> {r.total ? `${r.ratio}% (${r.success}/${r.total})` : "নতুন"}
+      <Truck size={12} /> {r.total ? `${r.ratio}% (${r.success}/${r.total})` : r.couriers.length && r.couriers.every((c) => c.error) ? "চেক ব্যর্থ" : "নতুন"}
     </span>
   );
 }
@@ -27,7 +27,7 @@ export function CourierReportBox({ r }: { r: CourierReport }) {
         const pct = c.total ? Math.round((c.success / c.total) * 100) : 0;
         return (
           <div key={c.courier}>
-            <div className="flex justify-between text-xs"><span className="font-semibold">{c.courier}</span><span>{c.error ? <span className="text-rose-600">লগইন/কানেকশন সমস্যা</span> : `${c.success}/${c.total} (${pct}%)`}</span></div>
+            <div className="flex justify-between text-xs"><span className="font-semibold">{c.courier}</span><span>{c.error ? <span className="text-rose-600" title={c.error}>সমস্যা: {c.error}</span> : `${c.success}/${c.total} (${pct}%)`}</span></div>
             <div className="h-2 rounded bg-rose-100 overflow-hidden"><div className="h-full bg-emerald-500" style={{ width: `${c.total ? pct : 0}%` }} /></div>
           </div>
         );
