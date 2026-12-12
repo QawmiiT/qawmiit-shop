@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Star, Truck, Phone, MessageCircle, Share2 } from "lucide-react";
+import { Star, Truck, Phone, MessageCircle, Share2, Gift } from "lucide-react";
 import { sfReader } from "@/lib/storefront";
 import { getProduct, getPopularSlugs } from "@/lib/catalog";
 import { getPublicSettings } from "@/lib/settings";
@@ -56,6 +56,12 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   ].filter(([k]) => sf.bool("details", k));
   const calls = [1, 2].map((n) => ({ text: D(`call${n}Text`), number: D(`call${n}Number`), bg: D(`call${n}Bg`) })).filter((c) => c.text && c.number);
   const wa = D("whatsappNumber").replace(/\D/g, "").replace(/^0/, "880");
+  const pre = p.availability === "pre_order";
+  const out = p.availability === "out_of_stock";
+  const untracked = !p.track_inventory || p.is_digital || p.availability === "in_stock";
+  const avail = pre ? "PreOrder" : out ? "OutOfStock" : p.availability === "in_stock" || untracked || p.stock > 0 ? "InStock" : "OutOfStock";
+  const vpos = p.video_position || "last";
+  const offers = (p.offers ?? []).filter(Boolean);
   const relatedLimit = sf.num("details", "relatedLimit") || 10;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,7 +75,8 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
       "@type": "Offer",
       priceCurrency: "BDT",
       price,
-      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      availability: `https://schema.org/${avail}`,
+      itemCondition: `https://schema.org/${p.item_condition === "used" ? "UsedCondition" : p.item_condition === "refurbished" ? "RefurbishedCondition" : "NewCondition"}`,
     },
     aggregateRating: p.rating && p.review_count ? { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.review_count } : undefined,
   };
@@ -96,6 +103,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
               ))}
             </div>
           )}
+          {p.video_url && vpos === "gallery" && <VideoEmbed url={p.video_url} />}
         </div>
         <div className="space-y-5">
           <div>
@@ -104,11 +112,21 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
               {p.rating ? <span className="flex items-center gap-1"><Star size={14} className="fill-amber-400 text-amber-400" /> {p.rating} ({p.review_count})</span> : null}
               {p.sku && <span>SKU: {p.sku}</span>}
               {p.brand_name && <span>ব্র্যান্ড: {p.brand_name}</span>}
+              {p.item_condition && p.item_condition !== "new" && <span className="badge bg-slate-100">{p.item_condition === "used" ? "ব্যবহৃত" : "রিফার্বিশড"}</span>}
             </div>
           </div>
           {p.short_desc && <p className="text-slate-700 whitespace-pre-line">{p.short_desc}</p>}
+          {offers.length > 0 && (
+            <ul className="space-y-1.5">
+              {offers.map((o, i) => <li key={i} className="flex items-start gap-2 text-sm bg-rose-50 text-rose-800 rounded-lg px-3 py-2"><Gift size={16} className="shrink-0 mt-0.5" /> {o}</li>)}
+            </ul>
+          )}
           <AddToCart
-            product={{ id: p.id, name: p.name, slug: p.slug, price: p.price, sale_price: p.sale_price, stock: p.stock, image: p.images[0] }}
+            product={{
+              id: p.id, name: p.name, slug: p.slug, price: p.price, sale_price: p.sale_price, stock: p.stock, image: p.images[0],
+              kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) : 0, free: p.free_shipping || p.delivery_type === "free",
+              untracked: Boolean(untracked), pre, out, preNote: p.preorder_note, unit: p.unit,
+            }}
             variants={variants}
             o={{ cartText: D("cartText"), buyText: D("buyText"), cartBg: D("cartBg"), cartColor: D("cartColor"), buyBg: D("buyBg"), buyColor: D("buyColor"), round: sf.num("details", "round"), sticky: sf.bool("details", "stickyMobile"), full: sf.bool("details", "fullWidth"), defaultVariant: sf.bool("details", "defaultVariant") }}
           />
@@ -131,17 +149,18 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
             </div>
           )}
           <div className="card p-4 text-sm space-y-2">
-            <p className="flex items-center gap-2"><Truck size={18} className="text-brand" /> {p.free_shipping ? "ফ্রি ডেলিভারি" : "সারা দেশে হোম ডেলিভারি"}</p>
+            <p className="flex items-center gap-2"><Truck size={18} className="text-brand" /> {p.free_shipping || p.delivery_type === "free" ? "ফ্রি ডেলিভারি" : "সারা দেশে হোম ডেলিভারি"}{p.delivery_type === "weight" && Number(p.weight) > 0 ? ` · ওজন ${Number(p.weight)} কেজি` : ""}</p>
             <p className="flex items-center gap-2"><Phone size={18} className="text-brand" /> ফোনে অর্ডার: <a className="font-semibold" href={`tel:${s.store.phone}`}>{s.store.phone}</a></p>
           </div>
         </div>
       </div>
 
-      {(p.description || p.video_url) && (
+      {(p.description || (p.video_url && vpos !== "gallery")) && (
         <section className="card p-5 mt-8">
           <h2 className="text-lg font-bold mb-3">পণ্যের বিবরণ</h2>
+          {p.video_url && vpos === "first" && <VideoEmbed url={p.video_url} />}
           {p.description && <div className="prose-shop whitespace-pre-line">{p.description}</div>}
-          {p.video_url && <VideoEmbed url={p.video_url} />}
+          {p.video_url && vpos === "last" && <VideoEmbed url={p.video_url} />}
         </section>
       )}
 

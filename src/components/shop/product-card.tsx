@@ -7,6 +7,13 @@ import { getPublicSettings } from "@/lib/settings";
 import { sfReader, type SfReader } from "@/lib/storefront";
 import { CardButtons, type CardBtn } from "./card-buttons";
 
+/** Stock the shopper can buy: unlimited for pre-order / untracked, 0 when marked out of stock. */
+function sellable(p: Product) {
+  if (p.availability === "out_of_stock") return 0;
+  if (p.availability === "pre_order" || p.availability === "in_stock" || p.is_digital || (p.track_inventory != null && !Number(p.track_inventory))) return Math.max(p.stock, 9999);
+  return p.stock;
+}
+
 export type CardOpts = {
   ratio: string; freeShipTag: boolean; discountPct: boolean; rating: boolean; maxPrice: boolean; sku: boolean; sold: boolean;
   freeShipBg: string; offBg: string; btn: CardBtn;
@@ -60,7 +67,8 @@ export function ProductCard({ p, priority = false, o }: { p: Product; priority?:
           )}
           {o.discountPct && off > 0 && <span className="absolute top-2 left-2 rounded text-white text-xs font-bold px-2 py-0.5" style={{ background: o.offBg }}>-{off}%</span>}
           {o.freeShipTag && p.free_shipping && <span className="absolute top-2 right-2 rounded text-white text-[10px] font-bold px-1.5 py-0.5" style={{ background: o.freeShipBg }}>ফ্রি ডেলিভারি</span>}
-          {p.stock <= 0 && <span className="absolute inset-x-0 bottom-0 bg-black/60 text-white text-xs text-center py-1">স্টক শেষ</span>}
+          {(p.hot_deal || p.special_deal) && <span className="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-bold rounded px-1.5 py-0.5">{p.hot_deal ? "HOT" : "SPECIAL"}</span>}
+          {sellable(p) <= 0 && <span className="absolute inset-x-0 bottom-0 bg-black/60 text-white text-xs text-center py-1">স্টক শেষ</span>}
         </div>
         <div className="p-3 pb-2 flex flex-col gap-1 flex-1">
           <p className="text-sm font-medium line-clamp-2 min-h-10">{p.name}</p>
@@ -79,7 +87,7 @@ export function ProductCard({ p, priority = false, o }: { p: Product; priority?:
       </Link>
       {o.btn.mode !== "none" && (
         <div className="px-3 pb-3">
-          <CardButtons p={{ id: p.id, name: p.name, slug: p.slug, price, image: p.images?.[0], hasVariants: !!Number(p.has_variants), stock: p.stock }} o={o.btn} />
+          <CardButtons p={{ id: p.id, name: p.name, slug: p.slug, price, image: p.images?.[0], hasVariants: !!Number(p.has_variants), stock: sellable(p), kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) : 0, free: !!p.free_shipping || p.delivery_type === "free" }} o={o.btn} />
         </div>
       )}
     </div>

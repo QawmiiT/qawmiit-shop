@@ -128,9 +128,9 @@ export async function deletePage(form: FormData) {
 export async function saveZone(form: FormData) {
   await requireAdmin("settings");
   const id = int(form, "id");
-  const args = [str(form, "name"), int(form, "charge") ?? 0, int(form, "sort") ?? 0, bool(form, "active")];
-  if (id) await q("UPDATE shipping_zones SET name=$1, charge=$2, sort=$3, active=$4 WHERE id=$5", [...args, id]);
-  else await q("INSERT INTO shipping_zones(name, charge, sort, active) VALUES ($1,$2,$3,$4)", args);
+  const args = [str(form, "name"), int(form, "charge") ?? 0, int(form, "sort") ?? 0, bool(form, "active"), int(form, "w_half"), int(form, "w_one"), int(form, "w_two"), int(form, "w_extra")];
+  if (id) await q("UPDATE shipping_zones SET name=$1, charge=$2, sort=$3, active=$4, w_half=$5, w_one=$6, w_two=$7, w_extra=$8 WHERE id=$9", [...args, id]);
+  else await q("INSERT INTO shipping_zones(name, charge, sort, active, w_half, w_one, w_two, w_extra) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)", args);
   done("shipping");
 }
 export async function deleteZone(form: FormData) {

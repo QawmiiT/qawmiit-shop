@@ -53,7 +53,7 @@ export const SF_TABS: SfTab[] = [
       {
         title: "Section Serialization",
         fields: [
-          { k: "order", label: "সেকশনের ক্রম (কমা দিয়ে)", t: "text", d: "slider,features,categories,flash,offers,featured,latest,bestsellers,bycategory,custom,brands,blog", hint: "slider, features, categories, flash, offers, featured, latest, bestsellers, bycategory, custom, brands, blog — যেটা লিখবেন না সেটা দেখাবে না।" },
+          { k: "order", label: "সেকশনের ক্রম (কমা দিয়ে)", t: "text", d: "slider,features,categories,flash,hot,special,offers,featured,latest,bestsellers,bycategory,custom,brands,blog", hint: "slider, features, categories, flash, hot (হট ডিল), special (স্পেশাল ডিল), offers, featured, latest, bestsellers, bycategory, custom, brands, blog — যেটা লিখবেন না সেটা দেখাবে না।" },
           { k: "sliderFullHeight", label: "Hero Slider Full Height", t: "bool", d: false },
         ],
       },

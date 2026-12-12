@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { q, one } from "./db";
+import type { ShipZone } from "./shipping";
 
 export type Product = {
   id: number;
@@ -27,11 +28,23 @@ export type Product = {
   rating?: number | null;
   review_count?: number;
   has_variants?: number | boolean;
+  unit?: string | null;
+  weight?: number | string | null;
+  item_condition?: string;
+  availability?: string;
+  preorder_note?: string | null;
+  video_position?: string;
+  delivery_type?: string;
+  offers?: string[];
+  track_inventory?: boolean | number;
+  hot_deal?: boolean | number;
+  special_deal?: boolean | number;
 };
 export type Variant = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
 export type Category = { id: number; name: string; slug: string; image: string | null; parent_id: number | null };
 
 const CARD_COLS = `p.id, p.name, p.slug, p.sku, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
+  p.delivery_type, p.weight, p.availability, p.track_inventory, p.is_digital, p.hot_deal, p.special_deal,
   EXISTS(SELECT 1 FROM product_variants v WHERE v.product_id = p.id) AS has_variants,
   (SELECT round(avg(rating),1) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
 
@@ -53,23 +66,25 @@ export async function getHomeData() {
   "use cache";
   cacheLife("max");
   cacheTag("products", "banners", "offers", "categories");
-  const [banners, featured, latest, bestsellers, flash] = await Promise.all([
+  const [banners, featured, latest, bestsellers, flash, hot, special] = await Promise.all([
     q<{ id: number; title: string | null; subtitle: string | null; image: string; link: string | null; position: string }>(
       "SELECT id, title, subtitle, image, link, position FROM banners WHERE active ORDER BY sort, id",
     ),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND featured ORDER BY updated_at DESC LIMIT 10`),
-    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY created_at DESC LIMIT 10`),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY is_latest DESC, created_at DESC LIMIT 10`),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY sold DESC LIMIT 10`),
     one<{ id: number; title: string; ends_at: string; product_ids: number[]; discount_type: string; discount_value: number }>(
       `SELECT id, title, ends_at, product_ids, discount_type, discount_value FROM offers
        WHERE type = 'flash' AND active AND (starts_at IS NULL OR starts_at <= now()) AND ends_at > now()
        ORDER BY ends_at LIMIT 1`,
     ),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND hot_deal ORDER BY updated_at DESC LIMIT 10`),
+    q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND special_deal ORDER BY updated_at DESC LIMIT 10`),
   ]);
   const flashProducts = flash?.product_ids.length
     ? await q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND id IN ($1)`, [flash.product_ids])
     : [];
-  return { banners, featured, latest, bestsellers, flash: flash ? { ...flash, ends_at: String(flash.ends_at), products: flashProducts } : null };
+  return { banners, featured, latest, bestsellers, hot, special, flash: flash ? { ...flash, ends_at: String(flash.ends_at), products: flashProducts } : null };
 }
 
 export async function searchProducts(term: string) {
@@ -132,7 +147,7 @@ export async function getShippingZones() {
   "use cache";
   cacheLife("max");
   cacheTag("shipping");
-  return q<{ id: number; name: string; charge: number }>("SELECT id, name, charge FROM shipping_zones WHERE active ORDER BY sort, id");
+  return q<ShipZone>("SELECT id, name, charge, w_half, w_one, w_two, w_extra FROM shipping_zones WHERE active ORDER BY sort, id");
 }
 
 export async function getLanding(slug: string) {
@@ -180,7 +195,7 @@ export async function getCategoryProducts(categoryId: number) {
   cacheTag("products");
   return q<Product & { created_ts: number }>(
     `SELECT ${CARD_COLS}, UNIX_TIMESTAMP(p.created_at) AS created_ts FROM products p
-     WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1))
+     WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1) OR JSON_CONTAINS(extra_categories, CAST($1 AS CHAR)))
      ORDER BY created_at DESC LIMIT 120`,
     [categoryId],
   );
@@ -248,7 +263,7 @@ export async function getHomeExtras(slugs: string[], limit: number) {
     ordered.map(async (c) => ({
       ...c,
       products: await q<Product>(
-        `SELECT ${CARD_COLS} FROM products p WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1)) ORDER BY sold DESC, id DESC LIMIT ${Math.min(30, Math.max(1, limit))}`,
+        `SELECT ${CARD_COLS} FROM products p WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1) OR JSON_CONTAINS(extra_categories, CAST($1 AS CHAR))) ORDER BY sold DESC, id DESC LIMIT ${Math.min(30, Math.max(1, limit))}`,
         [c.id],
       ),
     })),

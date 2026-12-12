@@ -1,4 +1,5 @@
 import "server-only";
+import { zoneCharge, type ShipZone } from "./shipping";
 import { randomUUID } from "crypto";
 import { after } from "next/server";
 import { z } from "zod";
@@ -85,8 +86,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
 
   // Load products & variants; prices are always computed on the server.
   const pids = [...new Set(input.items.map((i) => i.productId))];
-  const products = await q<{ id: number; name: string; price: number; sale_price: number | null; cost_price: number | null; stock: number; free_shipping: boolean; is_digital: boolean }>(
-    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital FROM products WHERE id IN ($1) AND active",
+  const products = await q<{ id: number; name: string; price: number; sale_price: number | null; cost_price: number | null; stock: number; free_shipping: boolean; is_digital: boolean; track_inventory: boolean; availability: string; weight: number | null; delivery_type: string }>(
+    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital, track_inventory, availability, weight, delivery_type FROM products WHERE id IN ($1) AND active",
     [pids],
   );
   const vids = input.items.map((i) => i.variantId).filter(Boolean) as number[];
@@ -103,10 +104,13 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     const v = i.variantId ? variants.find((x) => x.id === i.variantId && x.product_id === p.id) : undefined;
     if (i.variantId && !v) throw new OrderError("ভ্যারিয়েন্ট পাওয়া যায়নি");
     const stock = v ? v.stock : p.stock;
-    if (!p.is_digital && stock < i.qty) throw new OrderError(`${p.name} স্টকে যথেষ্ট নেই`);
+    if (p.availability === "out_of_stock") throw new OrderError(`${p.name} এখন স্টকে নেই`);
+    const tracked = !p.is_digital && p.track_inventory && !["pre_order", "in_stock"].includes(p.availability);
+    if (tracked && stock < i.qty) throw new OrderError(`${p.name} স্টকে যথেষ্ট নেই`);
     const base = v ? { price: v.price ?? p.price, sale_price: v.sale_price ?? (v.price ? null : p.sale_price) } : p;
     const price = flash(p.id, effectivePrice(base));
-    return { productId: p.id, variantId: v?.id ?? null, name: p.name, variantName: v?.name ?? null, price, cost: p.cost_price, qty: i.qty, total: price * i.qty, freeShipping: p.free_shipping };
+    return { productId: p.id, variantId: v?.id ?? null, name: p.name, variantName: v?.name ?? null, price, cost: p.cost_price, qty: i.qty, total: price * i.qty, freeShipping: p.free_shipping, tracked,
+      kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) * i.qty : 0 };
   });
   // Bundle: the customer fills a box from the bundle's products and pays one fixed price.
   if (input.bundleId) {
@@ -152,10 +156,10 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     couponCode = c.code;
     couponFreeShip = c.freeShipping;
   }
-  const zone = input.zoneId ? await one<{ id: number; charge: number }>("SELECT id, charge FROM shipping_zones WHERE id = $1", [input.zoneId]) : null;
+  const zone = input.zoneId ? await one<ShipZone>("SELECT id, name, charge, w_half, w_one, w_two, w_extra FROM shipping_zones WHERE id = $1", [input.zoneId]) : null;
   const allFree = lines.every((l) => l.freeShipping);
   const freeShip = ctx.source === "pos" || couponFreeShip || allFree || (s.checkout.freeShippingOver > 0 && subtotal >= s.checkout.freeShippingOver);
-  const shipping = freeShip ? 0 : zone?.charge ?? 0;
+  const shipping = freeShip ? 0 : zoneCharge(zone, lines.reduce((a, l) => a + l.kg, 0));
   const total = Math.max(0, subtotal + shipping - discount);
 
   const fraud = await fraudReport(phone, s.fraud.minSuccessRate);
@@ -204,8 +208,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
         "INSERT INTO order_items(order_id, product_id, variant_id, name, variant_name, price, cost, qty, total) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
         [id, l.productId, l.variantId, l.name, l.variantName, l.price, l.cost, l.qty, l.total],
       );
-      if (l.variantId) await c.query("UPDATE product_variants SET stock = stock - $1 WHERE id = $2", [l.qty, l.variantId]);
-      await c.query("UPDATE products SET stock = stock - $1, sold = sold + $1 WHERE id = $2", [l.qty, l.productId]);
+      if (l.variantId && l.tracked) await c.query("UPDATE product_variants SET stock = stock - $1 WHERE id = $2", [l.qty, l.variantId]);
+      await c.query("UPDATE products SET stock = stock - $2, sold = sold + $1 WHERE id = $3", [l.qty, l.tracked ? l.qty : 0, l.productId]);
     }
     if (couponCode) await c.query("UPDATE coupons SET used = used + 1 WHERE code = $1", [couponCode]);
     await c.query("UPDATE customers SET total_orders = total_orders + 1, total_spent = total_spent + $1 WHERE id = $2", [total, cust.rows[0].id]);

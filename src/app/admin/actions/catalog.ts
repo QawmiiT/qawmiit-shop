@@ -5,16 +5,43 @@ import { requireAdmin } from "@/lib/auth";
 import { bool, done, int, list, str, strOrNull, uniqueSlug } from "@/lib/admin";
 import { slugify } from "@/lib/format";
 
+/** Sale price from a Flat / % discount, else the typed offer price. */
+function salePrice(form: FormData, price: number) {
+  const type = str(form, "discount_type");
+  const val = int(form, "discount_value");
+  if (type && val && val > 0) return Math.max(0, type === "percent" ? Math.round(price * (1 - Math.min(val, 100) / 100)) : price - val);
+  return int(form, "sale_price");
+}
+
+const PRODUCT_COLS = [
+  "name", "slug", "sku", "category_id", "brand_id", "short_desc", "description", "price", "sale_price", "cost_price", "stock", "low_stock_alert",
+  "images", "video_url", "tags", "is_digital", "featured", "active", "free_shipping", "seo_title", "seo_desc",
+  "unit", "weight", "item_condition", "availability", "preorder_note", "extra_categories", "video_position", "discount_type", "discount_value",
+  "delivery_type", "offers", "hot_deal", "special_deal", "is_latest", "track_inventory",
+];
+
+const pick = (v: string, ok: string[], d: string) => (ok.includes(v) ? v : d);
+
 export async function saveProduct(form: FormData) {
   await requireAdmin("products");
   const id = int(form, "id");
   const name = str(form, "name");
   const slug = await uniqueSlug("products", slugify(str(form, "slug") || name), id);
+  const price = int(form, "price") ?? 0;
+  const catId = int(form, "category_id");
+  const delivery = pick(str(form, "delivery_type"), ["zone", "free", "weight"], "zone");
+  const extraCats = form.getAll("extra_categories").map(Number).filter((n) => n && n !== catId);
   const vals = [
-    name, slug, strOrNull(form, "sku"), int(form, "category_id"), int(form, "brand_id"), strOrNull(form, "short_desc"), strOrNull(form, "description"),
-    int(form, "price") ?? 0, int(form, "sale_price"), int(form, "cost_price"), int(form, "stock") ?? 0, int(form, "low_stock_alert") ?? 5,
+    name, slug, strOrNull(form, "sku"), catId, int(form, "brand_id"), strOrNull(form, "short_desc"), strOrNull(form, "description"),
+    price, salePrice(form, price), int(form, "cost_price"), int(form, "stock") ?? 0, int(form, "low_stock_alert") ?? 5,
     list(form, "images"), strOrNull(form, "video_url"), list(form, "tags"), bool(form, "is_digital"), bool(form, "featured"), bool(form, "active"),
-    bool(form, "free_shipping"), strOrNull(form, "seo_title"), strOrNull(form, "seo_desc"),
+    delivery === "free", strOrNull(form, "seo_title"), strOrNull(form, "seo_desc"),
+    strOrNull(form, "unit"), Number(str(form, "weight")) || null, pick(str(form, "item_condition"), ["new", "used", "refurbished"], "new"),
+    pick(str(form, "availability"), ["auto", "in_stock", "out_of_stock", "pre_order"], "auto"),
+    strOrNull(form, "preorder_note"), extraCats, pick(str(form, "video_position"), ["gallery", "first", "last"], "last"),
+    pick(str(form, "discount_type"), ["flat", "percent"], "") || null, int(form, "discount_value"),
+    delivery, [1, 2, 3].map((n) => str(form, `offer${n}`)).filter(Boolean), bool(form, "hot_deal"), bool(form, "special_deal"), bool(form, "is_latest"),
+    !form.has("track_inventory:present") || bool(form, "track_inventory"),
   ];
   const variants = str(form, "variants")
     .split("\n")
@@ -23,17 +50,10 @@ export async function saveProduct(form: FormData) {
   const pid = await tx(async (c) => {
     let pid = id;
     if (id) {
-      await c.query(
-        `UPDATE products SET name=$1, slug=$2, sku=$3, category_id=$4, brand_id=$5, short_desc=$6, description=$7, price=$8, sale_price=$9,
-          cost_price=$10, stock=$11, low_stock_alert=$12, images=$13, video_url=$14, tags=$15, is_digital=$16, featured=$17, active=$18,
-          free_shipping=$19, seo_title=$20, seo_desc=$21, updated_at=now() WHERE id=$22`,
-        [...vals, id],
-      );
+      await c.query(`UPDATE products SET ${PRODUCT_COLS.map((k, i) => `${k}=$${i + 1}`).join(", ")}, updated_at=now() WHERE id=$${PRODUCT_COLS.length + 1}`, [...vals, id]);
     } else {
       const r = await c.query<{ id: number }>(
-        `INSERT INTO products(name, slug, sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, low_stock_alert,
-          images, video_url, tags, is_digital, featured, active, free_shipping, seo_title, seo_desc)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21) RETURNING id`,
+        `INSERT INTO products(${PRODUCT_COLS.join(", ")}) VALUES (${PRODUCT_COLS.map((_, i) => `$${i + 1}`).join(",")}) RETURNING id`,
         vals,
       );
       pid = r.rows[0].id;
@@ -41,9 +61,9 @@ export async function saveProduct(form: FormData) {
     // Variants: "Name | price | sale price | stock | sku" one per line. Existing ones are matched by name.
     const existing = (await c.query<{ id: number; name: string }>("SELECT id, name FROM product_variants WHERE product_id=$1", [pid])).rows;
     const keep: number[] = [];
-    for (const [vname, price, sale, stock, sku] of variants) {
+    for (const [vname, vprice, sale, stock, sku] of variants) {
       const ex = existing.find((e) => e.name === vname);
-      const args = [price ? Number(price) : null, sale ? Number(sale) : null, Number(stock || 0), sku || null];
+      const args = [vprice ? Number(vprice) : null, sale ? Number(sale) : null, Number(stock || 0), sku || null];
       if (ex) {
         await c.query("UPDATE product_variants SET price=$1, sale_price=$2, stock=$3, sku=$4 WHERE id=$5", [...args, ex.id]);
         keep.push(ex.id);
@@ -67,17 +87,51 @@ export async function deleteProduct(form: FormData) {
   redirect("/admin/products");
 }
 
+/** Copies a product (all fields and variants) as a hidden draft. */
 export async function duplicateProduct(form: FormData) {
+  const id = await copyProduct(int(form, "id"));
+  redirect(`/admin/products/${id}`);
+}
+
+async function copyProduct(id: number | null) {
   await requireAdmin("products");
-  const id = int(form, "id");
-  const r = await one<{ id: number }>(
-    `INSERT INTO products(name, slug, sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, images, tags, active)
-     SELECT name || ' (copy)', slug || '-' || floor(random()*100000), sku, category_id, brand_id, short_desc, description, price, sale_price, cost_price, stock, images, tags, false
-     FROM products WHERE id=$1 RETURNING id`,
-    [id],
-  );
+  const cols = PRODUCT_COLS.filter((c) => !["name", "slug", "active"].includes(c)).join(", ");
+  const newId = await tx(async (c) => {
+    const r = await c.query<{ id: number }>(
+      `INSERT INTO products(name, slug, active, ${cols})
+       SELECT CONCAT(name, ' (copy)'), CONCAT(slug, '-', FLOOR(RAND()*1000000)), false, ${cols} FROM products WHERE id=$1 RETURNING id`,
+      [id],
+    );
+    const nid = r.rows[0].id;
+    await c.query("INSERT INTO product_variants(product_id, name, price, sale_price, stock, sku) SELECT $1, name, price, sale_price, stock, sku FROM product_variants WHERE product_id=$2", [nid, id]);
+    return nid;
+  });
   done("products");
-  redirect(`/admin/products/${r!.id}`);
+  return newId;
+}
+
+/** Product list: copy a row and stay on the list. */
+export async function duplicateFromList(id: number) {
+  await copyProduct(id);
+}
+
+/** Product list: inline price / offer price edit. */
+export async function quickPrice(id: number, form: FormData) {
+  await requireAdmin("products");
+  const price = int(form, "price");
+  if (price == null) return;
+  const sale = int(form, "sale_price");
+  await q("UPDATE products SET price=$1, sale_price=$2, discount_type=NULL, discount_value=NULL, updated_at=now() WHERE id=$3", [price, sale && sale < price ? sale : null, id]);
+  done("products");
+}
+
+const FLAGS = ["hot_deal", "special_deal", "is_latest", "track_inventory", "active", "featured"];
+/** Product list: toggle a tag / switch. */
+export async function toggleProductFlag(id: number, flag: string) {
+  await requireAdmin("products");
+  if (!FLAGS.includes(flag)) return;
+  await q(`UPDATE products SET ${flag} = NOT ${flag}, updated_at=now() WHERE id=$1`, [id]);
+  done("products");
 }
 
 export async function quickStock(form: FormData) {

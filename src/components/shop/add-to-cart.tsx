@@ -15,7 +15,13 @@ export function AddToCart({
   variants,
   o,
 }: {
-  product: { id: number; name: string; slug: string; price: number; sale_price: number | null; stock: number; image?: string };
+  product: {
+    id: number; name: string; slug: string; price: number; sale_price: number | null; stock: number; image?: string;
+    /** kg per unit for "rate by weight" delivery; free = ships free. */
+    kg?: number; free?: boolean;
+    /** untracked = stock not counted; pre = pre-order; out = marked out of stock. */
+    untracked?: boolean; pre?: boolean; out?: boolean; preNote?: string | null; unit?: string | null;
+  };
   variants: V[];
   o?: BuyOpts;
 }) {
@@ -28,7 +34,8 @@ export function AddToCart({
   const base = v?.price ?? product.price;
   const sale = v ? v.sale_price : product.sale_price;
   const price = sale && sale > 0 && sale < base ? sale : base;
-  const stock = v ? v.stock : product.stock;
+  const rawStock = v ? v.stock : product.stock;
+  const stock = product.out ? 0 : product.untracked || product.pre ? Math.max(rawStock, 9999) : rawStock;
 
   const payload = useMemo(
     () => ({ content_ids: [String(product.id)], content_name: product.name, content_type: "product", value: price, currency: "BDT" }),
@@ -39,9 +46,9 @@ export function AddToCart({
   }, [payload]);
 
   const needPick = variants.length > 0 && !vid;
-  const add = () => {
+  const add = (open = true) => {
     if (needPick) return false;
-    cart.add({ productId: product.id, variantId: vid, name: product.name, variantName: v?.name, slug: product.slug, image: product.image, price, qty });
+    cart.add({ productId: product.id, variantId: vid, name: product.name, variantName: v?.name, slug: product.slug, image: product.image, price, qty, kg: product.kg || undefined, free: product.free || undefined }, open);
     track("AddToCart", { ...payload, value: price * qty });
     return true;
   };
@@ -62,7 +69,7 @@ export function AddToCart({
                 key={x.id}
                 type="button"
                 onClick={() => setVid(x.id)}
-                disabled={x.stock <= 0}
+                disabled={x.stock <= 0 && !product.untracked && !product.pre}
                 className={`px-3 py-1.5 rounded-lg border text-sm ${vid === x.id ? "border-brand bg-brand text-white" : "border-slate-300 bg-white"} disabled:opacity-40 disabled:line-through`}
               >
                 {x.name}
@@ -78,8 +85,9 @@ export function AddToCart({
           <span className="w-10 text-center font-semibold">{qty}</span>
           <button type="button" className="p-2" onClick={() => setQty((q) => q + 1)} aria-label="বাড়ান"><Plus size={16} /></button>
         </div>
-        <span className={`text-sm ${stock > 0 ? "text-emerald-700" : "text-rose-600"}`}>{stock > 0 ? "স্টকে আছে" : "স্টক শেষ"}</span>
+        <span className={`text-sm ${stock > 0 ? (product.pre ? "text-amber-700" : "text-emerald-700") : "text-rose-600"}`}>{product.pre ? "প্রি-অর্ডার" : stock > 0 ? "স্টকে আছে" : "স্টক শেষ"}{product.unit ? ` · প্রতি ${product.unit}` : ""}</span>
       </div>
+      {product.pre && product.preNote && <p className="text-sm text-amber-800 bg-amber-50 rounded-lg px-3 py-2">{product.preNote}</p>}
       {needPick && <p className="text-sm text-amber-700">অর্ডার করতে একটি ভ্যারিয়েন্ট বাছাই করুন।</p>}
       <div className={`grid ${o?.full ? "grid-cols-1" : "grid-cols-2"} gap-3 ${o?.sticky ? "max-md:fixed max-md:bottom-[var(--bn,0px)] max-md:inset-x-0 max-md:z-40 max-md:bg-white max-md:p-3 max-md:border-t max-md:shadow-[0_-4px_12px_rgba(0,0,0,.06)]" : ""}`}>
         <button
@@ -101,7 +109,7 @@ export function AddToCart({
           className="btn btn-brand"
           style={bs(o?.buyBg, o?.buyColor)}
           onClick={() => {
-            if (!add()) return;
+            if (!add(false)) return;
             router.push("/checkout");
           }}
         >

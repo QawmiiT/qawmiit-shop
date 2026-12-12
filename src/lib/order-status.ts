@@ -19,7 +19,7 @@ export async function setOrderStatus(ids: number[], status: string, adminId: num
       const sign = RESTOCK.includes(status) && !RESTOCK.includes(prev) ? 1 : !RESTOCK.includes(status) && RESTOCK.includes(prev) ? -1 : 0;
       if (sign)
         for (const it of items) {
-          await c.query("UPDATE products SET stock = stock + $1, sold = sold - $1 WHERE id=$2", [sign * it.qty, it.product_id]);
+          await c.query("UPDATE products SET stock = stock + IF(track_inventory, $1, 0), sold = sold - $1 WHERE id=$2", [sign * it.qty, it.product_id]);
           if (it.variant_id) await c.query("UPDATE product_variants SET stock = stock + $1 WHERE id=$2", [sign * it.qty, it.variant_id]);
         }
       await c.query(

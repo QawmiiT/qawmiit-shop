@@ -8,7 +8,9 @@ import { track } from "./tracking";
 import { tk, normalizePhone, tierDiscount } from "@/lib/format";
 import type { PublicSettings } from "@/lib/settings";
 
-type Zone = { id: number; name: string; charge: number };
+import { zoneCharge, type ShipZone } from "@/lib/shipping";
+
+type Zone = ShipZone;
 
 function sessionKey() {
   let k = localStorage.getItem("qit_sk");
@@ -90,7 +92,9 @@ export function CheckoutForm({
 
   const zone = zones.find((z) => z.id === zoneId);
   const freeShip = discount?.freeShipping || (checkout.freeShippingOver > 0 && subtotal >= checkout.freeShippingOver);
-  const shipping = freeShip ? 0 : zone?.charge ?? 0;
+  const kg = items.reduce((a, b) => a + (b.kg ?? 0) * b.qty, 0);
+  const allFree = items.length > 0 && items.every((i) => i.free);
+  const shipping = freeShip || allFree ? 0 : zoneCharge(zone, kg);
   const autoDiscount = discounts ? tierDiscount(discounts, subtotal) : 0;
   const total = Math.max(0, subtotal + shipping - (discount?.amount ?? 0) - autoDiscount);
 
@@ -218,14 +222,14 @@ export function CheckoutForm({
             {!on("radioArea", true) ? (
               <select className="input" aria-label={L("areaLabel", "ডেলিভারি এলাকা")} value={zoneId ?? ""} onChange={(e) => setZoneId(Number(e.target.value) || null)}>
                 <option value="">বাছাই করুন</option>
-                {zones.map((z) => <option key={z.id} value={z.id}>{z.name} ({tk(z.charge)})</option>)}
+                {zones.map((z) => <option key={z.id} value={z.id}>{z.name} ({tk(zoneCharge(z, kg))})</option>)}
               </select>
             ) : (
             <div className="grid sm:grid-cols-2 gap-2">
               {zones.map((z) => (
                 <label key={z.id} className={`flex items-center justify-between gap-2 border rounded-lg px-3 py-2 cursor-pointer ${zoneId === z.id ? "border-brand bg-brand/5" : "border-slate-300"}`}>
                   <span className="flex items-center gap-2"><input type="radio" name="zone" checked={zoneId === z.id} onChange={() => setZoneId(z.id)} /> {z.name}</span>
-                  <span className="font-semibold">{tk(z.charge)}</span>
+                  <span className="font-semibold">{tk(zoneCharge(z, kg))}</span>
                 </label>
               ))}
             </div>
@@ -294,7 +298,7 @@ export function CheckoutForm({
         {couponMsg && <p className="text-xs text-slate-600">{couponMsg}</p>}
         <div className="text-sm space-y-1.5">
           <div className="flex justify-between"><span>{L("subtotalLabel", "সাবটোটাল")}</span><span>{tk(subtotal)}</span></div>
-          <div className="flex justify-between"><span>{L("deliveryLabel", "ডেলিভারি চার্জ")}</span><span>{freeShip ? "ফ্রি" : tk(shipping)}</span></div>
+          <div className="flex justify-between"><span>{L("deliveryLabel", "ডেলিভারি চার্জ")}</span><span>{freeShip || allFree ? "ফ্রি" : tk(shipping)}</span></div>
           {autoDiscount > 0 && <div className="flex justify-between text-emerald-700"><span>{L("discountLabel", "অফার ডিসকাউন্ট")}</span><span>-{tk(autoDiscount)}</span></div>}
           {discount && <div className="flex justify-between text-emerald-700"><span>কুপন ডিসকাউন্ট</span><span>-{tk(discount.amount)}</span></div>}
           <div className="flex justify-between text-lg font-bold pt-2 border-t"><span>{L("totalLabel", "সর্বমোট")}</span><span>{tk(total)}</span></div>

@@ -10,13 +10,18 @@ export type CartItem = {
   image?: string;
   price: number;
   qty: number;
+  /** Weight in kg per unit, only for "rate by weight" products. */
+  kg?: number;
+  /** Product ships free. */
+  free?: boolean;
 };
 
 type Ctx = {
   items: CartItem[];
   count: number;
   subtotal: number;
-  add: (i: CartItem) => void;
+  /** open = show the cart drawer (when enabled). Pass false for "Buy now". */
+  add: (i: CartItem, open?: boolean) => void;
   setQty: (productId: number, variantId: number | null | undefined, qty: number) => void;
   remove: (productId: number, variantId: number | null | undefined) => void;
   clear: () => void;
@@ -44,13 +49,13 @@ export function CartProvider({ children, sidebar = false }: { children: React.Re
     if (ready) localStorage.setItem(KEY, JSON.stringify(items));
   }, [items, ready]);
 
-  const add = useCallback((i: CartItem) => {
+  const add = useCallback((i: CartItem, open = true) => {
     setItems((prev) => {
       const ex = prev.find((x) => same(x, i.productId, i.variantId));
       if (ex) return prev.map((x) => (same(x, i.productId, i.variantId) ? { ...x, qty: x.qty + i.qty } : x));
       return [...prev, i];
     });
-    if (sidebar) setDrawer(true);
+    if (sidebar && open) setDrawer(true);
   }, [sidebar]);
   const setQty = useCallback((p: number, v: number | null | undefined, qty: number) => {
     setItems((prev) => prev.map((x) => (same(x, p, v) ? { ...x, qty: Math.max(1, qty) } : x)));
