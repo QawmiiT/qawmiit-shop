@@ -1,3 +1,3 @@
-module.exports=[1109,a=>{"use strict";var b=a.i(87924),c=a.i(35112);a.s(["Submit",0,function({children:a="সেভ করুন",className:d="btn btn-brand",confirm:e}){let{pending:f}=(0,c.useFormStatus)();return(0,b.jsx)("button",{className:d,disabled:f,onClick:a=>{e&&!window.confirm(e)&&a.preventDefault()},children:f?"অপেক্ষা করুন...":a})}])}];
+module.exports=[1109,a=>{"use strict";var b=a.i(87924),c=a.i(35112);a.s(["Submit",0,function({children:a="সেভ করুন",className:d="btn btn-brand",confirm:e,title:f}){let{pending:g}=(0,c.useFormStatus)();return(0,b.jsx)("button",{className:d,disabled:g,title:f,"aria-label":f,onClick:a=>{e&&!window.confirm(e)&&a.preventDefault()},children:g?"অপেক্ষা করুন...":a})}])}];
 
 //# sourceMappingURL=src_components_admin_submit_tsx_1p0abmapj01ch._.js.map

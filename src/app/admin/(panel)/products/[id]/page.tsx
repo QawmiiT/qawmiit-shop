@@ -11,7 +11,18 @@ import { saveProduct, deleteProduct, duplicateProduct } from "../../../actions/c
 type P = {
   id: number; name: string; slug: string; sku: string | null; category_id: number | null; brand_id: number | null; short_desc: string | null; description: string | null; price: number; sale_price: number | null;
   cost_price: number | null; stock: number; low_stock_alert: number; images: string[]; video_url: string | null; tags: string[]; is_digital: boolean; featured: boolean; active: boolean; free_shipping: boolean; seo_title: string | null; seo_desc: string | null;
+  unit: string | null; weight: string | null; item_condition: string; availability: string; preorder_note: string | null; extra_categories: number[]; video_position: string;
+  discount_type: string | null; discount_value: number | null; delivery_type: string; offers: string[]; hot_deal: boolean; special_deal: boolean; is_latest: boolean; track_inventory: boolean;
 };
+
+function Sel({ label, name, value, options }: { label: string; name: string; value?: string | null; options: [string, string][] }) {
+  return (
+    <div>
+      <label className="label" htmlFor={name}>{label}</label>
+      <select id={name} name={name} defaultValue={value ?? options[0][0]} className="input">{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
+    </div>
+  );
+}
 
 export default async function EditProduct({ params, searchParams }: PageProps<"/admin/products/[id]">) {
   await requireAdmin("products");
@@ -47,10 +58,18 @@ export default async function EditProduct({ params, searchParams }: PageProps<"/
           </Panel>
           <Panel title="ছবি ও ভিডিও">
             <ImageInput name="images" defaultValue={p?.images} />
-            <div className="mt-3"><Field label="YouTube ভিডিও লিংক" name="video_url" defaultValue={p?.video_url} /></div>
+            <div className="mt-3 grid sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-2"><Field label="YouTube ভিডিও লিংক" name="video_url" defaultValue={p?.video_url} /></div>
+              <Sel label="ভিডিওর পজিশন" name="video_position" value={p?.video_position ?? "last"} options={[["last", "বিবরণের নিচে"], ["first", "বিবরণের উপরে"], ["gallery", "ছবির নিচে"]]} />
+            </div>
           </Panel>
           <Panel title="ভ্যারিয়েন্ট (সাইজ/কালার)">
             <Field label="প্রতি লাইনে একটি: নাম | দাম | অফার দাম | স্টক | SKU" name="variants" defaultValue={vtext} textarea rows={5} placeholder={"Red / M | 950 | 850 | 10 | SKU-RM\nRed / L | | | 5"} hint="দাম খালি রাখলে মূল দাম ব্যবহার হবে। ভ্যারিয়েন্ট থাকলে মোট স্টক ভ্যারিয়েন্ট থেকে হিসাব হবে।" />
+          </Panel>
+          <Panel title="অফার (প্রোডাক্ট পেজে দেখাবে)">
+            <div className="grid gap-3">
+              {[1, 2, 3].map((n) => <Field key={n} label={`অফার ০${n}`} name={`offer${n}`} defaultValue={p?.offers?.[n - 1]} placeholder={n === 1 ? "যেমন: ২টি কিনলে ডেলিভারি ফ্রি" : ""} />)}
+            </div>
           </Panel>
           <Panel title="SEO">
             <div className="grid gap-3">
@@ -64,19 +83,43 @@ export default async function EditProduct({ params, searchParams }: PageProps<"/
           <Panel title="দাম ও স্টক">
             <div className="grid grid-cols-2 gap-3">
               <Field label="রেগুলার দাম *" name="price" type="number" defaultValue={p?.price} required />
-              <Field label="অফার দাম" name="sale_price" type="number" defaultValue={p?.sale_price} />
+              <Field label="অফার দাম" name="sale_price" type="number" defaultValue={p?.sale_price} hint="ডিসকাউন্ট দিলে অটো হিসাব হবে" />
+              <Sel label="ডিসকাউন্ট টাইপ" name="discount_type" value={p?.discount_type ?? ""} options={[["", "নেই"], ["flat", "ফ্ল্যাট (৳)"], ["percent", "পার্সেন্ট (%)"]]} />
+              <Field label="ডিসকাউন্ট" name="discount_value" type="number" defaultValue={p?.discount_value} />
               <Field label="ক্রয় মূল্য" name="cost_price" type="number" defaultValue={p?.cost_price} hint="প্রফিট হিসাবের জন্য" />
               <Field label="স্টক" name="stock" type="number" defaultValue={p?.stock ?? 0} />
               <Field label="লো স্টক অ্যালার্ট" name="low_stock_alert" type="number" defaultValue={p?.low_stock_alert ?? 5} />
+              <Field label="ইউনিট" name="unit" defaultValue={p?.unit} placeholder="পিস / কেজি / লিটার" />
+              <Sel label="অ্যাভেইলেবিলিটি" name="availability" value={p?.availability ?? "auto"} options={[["auto", "স্টক অনুযায়ী"], ["in_stock", "স্টকে আছে"], ["out_of_stock", "স্টক শেষ"], ["pre_order", "প্রি-অর্ডার"]]} />
+              <Sel label="কন্ডিশন" name="item_condition" value={p?.item_condition ?? "new"} options={[["new", "নতুন"], ["used", "ব্যবহৃত"], ["refurbished", "রিফার্বিশড"]]} />
+              <div className="col-span-2"><Field label="প্রি-অর্ডার নোট" name="preorder_note" defaultValue={p?.preorder_note} placeholder="যেমন: ৭-১০ দিনে ডেলিভারি" /></div>
+              <div className="col-span-2"><input type="hidden" name="track_inventory:present" value="1" /><Check label="ইনভেন্টরি ট্র্যাক করুন (বন্ধ থাকলে স্টক গোনা হবে না)" name="track_inventory" defaultChecked={p?.track_inventory ?? true} /></div>
             </div>
+          </Panel>
+          <Panel title="ডেলিভারি">
+            <div className="grid grid-cols-2 gap-3">
+              <Sel label="ডেলিভারি টাইপ" name="delivery_type" value={p?.delivery_type === "zone" && p?.free_shipping ? "free" : p?.delivery_type ?? "zone"} options={[["zone", "এরিয়া চার্জ"], ["free", "ফ্রি ডেলিভারি"], ["weight", "ওজন অনুযায়ী"]]} />
+              <Field label="ওজন (কেজি)" name="weight" type="number" step="0.001" defaultValue={p?.weight ? Number(p.weight) : null} />
+            </div>
+            <p className="text-xs text-slate-500 mt-2">ওজন অনুযায়ী চার্জ সেট করুন <Link href="/admin/shipping" className="text-brand underline">ডেলিভারি চার্জ</Link> পেজে।</p>
           </Panel>
           <Panel title="অর্গানাইজ">
             <div className="space-y-3">
               <div><label className="label" htmlFor="category_id">ক্যাটাগরি</label><select id="category_id" name="category_id" defaultValue={p?.category_id ?? ""} className="input"><option value="">—</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+              {cats.length > 1 && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer label mb-0">আরও ক্যাটাগরি ({p?.extra_categories?.length ?? 0})</summary>
+                  <div className="mt-2 max-h-44 overflow-y-auto space-y-1">
+                    {cats.map((c) => <label key={c.id} className="flex items-center gap-2"><input type="checkbox" name="extra_categories" value={c.id} defaultChecked={p?.extra_categories?.includes(c.id)} className="accent-teal-600" /> {c.name}</label>)}
+                  </div>
+                </details>
+              )}
               <div><label className="label" htmlFor="brand_id">ব্র্যান্ড</label><select id="brand_id" name="brand_id" defaultValue={p?.brand_id ?? ""} className="input"><option value="">—</option>{brands.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
               <Check label="চালু (সাইটে দেখাবে)" name="active" defaultChecked={p?.active ?? true} />
               <Check label="ফিচার্ড (হোমপেজে)" name="featured" defaultChecked={p?.featured} />
-              <Check label="ফ্রি ডেলিভারি" name="free_shipping" defaultChecked={p?.free_shipping} />
+              <Check label="🔥 হট ডিল" name="hot_deal" defaultChecked={p?.hot_deal} />
+              <Check label="✨ স্পেশাল ডিল" name="special_deal" defaultChecked={p?.special_deal} />
+              <Check label="🆕 লেটেস্ট" name="is_latest" defaultChecked={p?.is_latest} />
               <Check label="ডিজিটাল প্রোডাক্ট (স্টক লাগবে না)" name="is_digital" defaultChecked={p?.is_digital} />
             </div>
           </Panel>

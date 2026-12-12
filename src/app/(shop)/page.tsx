@@ -13,7 +13,7 @@ export default async function Home() {
   const H = (k: string) => sf.str("home", k);
   const order = H("order").split(",").map((x) => x.trim()).filter(Boolean);
   const slugs = H("byCategorySlugs").split(",").map((x) => x.trim()).filter(Boolean);
-  const [{ banners, featured, latest, bestsellers, flash }, cats, extras] = await Promise.all([
+  const [{ banners, featured, latest, bestsellers, flash, hot, special }, cats, extras] = await Promise.all([
     getHomeData(),
     getCategories(),
     order.some((k) => ["bycategory", "brands", "blog"].includes(k)) ? getHomeExtras(slugs, sf.num("home", "productsLimit") || 10) : Promise.resolve({ byCategory: [], brands: [], posts: [] }),
@@ -103,6 +103,8 @@ export default async function Home() {
         ))}
       </section>
     ),
+    hot: hot.length > 0 && <Block key="hot" title="🔥 হট ডিল" items={hot} href="/products" />,
+    special: special.length > 0 && <Block key="special" title="✨ স্পেশাল ডিল" items={special} href="/products" />,
     featured: featured.length > 0 && <Block key="featured" title="বিশেষ পণ্য" items={featured} href="/products" />,
     bestsellers: bestsellers.length > 0 && <Block key="bestsellers" title="সর্বাধিক বিক্রিত" items={bestsellers} href="/products" />,
     latest: latest.length > 0 && <Block key="latest" title="নতুন পণ্য" items={latest} href="/products" />,

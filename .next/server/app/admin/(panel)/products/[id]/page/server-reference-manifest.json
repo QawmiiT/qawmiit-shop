@@ -5,14 +5,14 @@
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 75792,
           "async": false,
-          "durability": "b81d1911334390a0c295263789e26666"
+          "durability": "808968f9392a37fc15a14fe7127c5d94"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "b81d1911334390a0c295263789e26666": {
-          "codeHash": "7b1b802707a9c7c500c810a93d0b1d04",
+        "808968f9392a37fc15a14fe7127c5d94": {
+          "codeHash": "d0650a3f321be8e7ad9dccd5ee66f1f8",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -129,6 +129,16 @@
       "exportedName": "deleteBrand",
       "filename": "src/app/admin/actions/catalog.ts"
     },
+    "40be91b59551eb57a6eb3f931290f73a5820e074b6": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": false
+        }
+      },
+      "exportedName": "duplicateFromList",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
     "40c11908fa4fe2b4e0ae06c15728f6318b1b4949c0": {
       "workers": {
         "app/admin/(panel)/products/[id]/page": {
@@ -157,6 +167,26 @@
         }
       },
       "exportedName": "saveCategory",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "60649638a707aea98b2d1d9e6399fe523c78c98dcc": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": false
+        }
+      },
+      "exportedName": "toggleProductFlag",
+      "filename": "src/app/admin/actions/catalog.ts"
+    },
+    "60787f46077e895ef5f8c0697a5bf76ebd61382c6e": {
+      "workers": {
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 75792,
+          "async": false
+        }
+      },
+      "exportedName": "quickPrice",
       "filename": "src/app/admin/actions/catalog.ts"
     }
   },

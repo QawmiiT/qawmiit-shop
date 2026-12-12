@@ -19,8 +19,8 @@ export async function productFeedXml() {
 <g:link>${base}/product/${encodeURI(p.slug)}</g:link>
 ${p.images[0] ? `<g:image_link>${esc(abs(p.images[0]))}</g:image_link>` : ""}
 ${p.images.slice(1, 10).map((i) => `<g:additional_image_link>${esc(abs(i))}</g:additional_image_link>`).join("")}
-<g:availability>${p.stock > 0 ? "in stock" : "out of stock"}</g:availability>
-<g:condition>new</g:condition>
+<g:availability>${p.availability === "pre_order" ? "preorder" : p.availability === "out_of_stock" ? "out of stock" : p.availability === "in_stock" || p.stock > 0 || (p.track_inventory != null && !Number(p.track_inventory)) ? "in stock" : "out of stock"}</g:availability>
+<g:condition>${p.item_condition === "used" ? "used" : p.item_condition === "refurbished" ? "refurbished" : "new"}</g:condition>
 <g:price>${p.price} BDT</g:price>
 ${sale < p.price ? `<g:sale_price>${sale} BDT</g:sale_price>` : ""}
 <g:brand>${esc(p.brand_name || s.store.name)}</g:brand>

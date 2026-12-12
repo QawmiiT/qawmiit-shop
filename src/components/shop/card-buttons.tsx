@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "./cart";
 import { track } from "./tracking";
 
-type P = { id: number; name: string; slug: string; price: number; image?: string; hasVariants: boolean; stock: number };
+type P = { id: number; name: string; slug: string; price: number; image?: string; hasVariants: boolean; stock: number; kg?: number; free?: boolean };
 export type CardBtn = { mode: string; cartText: string; buyText: string; cartBg: string; cartColor: string; buyBg: string; buyColor: string; full: boolean };
 
 /** Add to cart / Buy now on product cards. Products with variants open the product page to pick one. */
@@ -15,7 +15,7 @@ export function CardButtons({ p, o }: { p: P; o: CardBtn }) {
   const cls = "text-xs sm:text-sm font-semibold rounded py-2 px-2 text-center";
   const add = (go: boolean) => {
     if (p.hasVariants) return router.push(`/product/${p.slug}`);
-    cart.add({ productId: p.id, variantId: null, name: p.name, slug: p.slug, image: p.image, price: p.price, qty: 1 });
+    cart.add({ productId: p.id, variantId: null, name: p.name, slug: p.slug, image: p.image, price: p.price, qty: 1, kg: p.kg || undefined, free: p.free || undefined }, !go);
     track("AddToCart", { content_ids: [String(p.id)], content_name: p.name, content_type: "product", value: p.price, currency: "BDT" });
     if (go) router.push("/checkout");
   };

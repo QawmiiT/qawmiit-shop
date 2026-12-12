@@ -390,3 +390,26 @@ CREATE TABLE IF NOT EXISTS courier_reports (
   data JSON NOT NULL,
   checked_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Product extras (unit, weight, condition, availability, pre-order, extra categories, discount, delivery type, offers, deal tags, inventory tracking)
+ALTER TABLE products ADD COLUMN IF NOT EXISTS unit VARCHAR(32);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS weight DECIMAL(8,3);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS item_condition VARCHAR(16) NOT NULL DEFAULT 'new';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS availability VARCHAR(16) NOT NULL DEFAULT 'auto';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_note VARCHAR(191);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS extra_categories JSON NOT NULL DEFAULT ('[]');
+ALTER TABLE products ADD COLUMN IF NOT EXISTS video_position VARCHAR(8) NOT NULL DEFAULT 'last';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_type VARCHAR(8);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS discount_value INT;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS delivery_type VARCHAR(16) NOT NULL DEFAULT 'zone';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS offers JSON NOT NULL DEFAULT ('[]');
+ALTER TABLE products ADD COLUMN IF NOT EXISTS hot_deal BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS special_deal BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS is_latest BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS track_inventory BOOLEAN NOT NULL DEFAULT true;
+
+-- Weight based delivery charge per zone (null = use the flat charge)
+ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_half INT;
+ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_one INT;
+ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_two INT;
+ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_extra INT;

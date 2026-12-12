@@ -5,8 +5,8 @@ module.exports=[18384,a=>{"use strict";var b=a.i(32791),c=a.i(14507),d=a.i(36328
 <g:link>${g}/product/${encodeURI(a.slug)}</g:link>
 ${a.images[0]?`<g:image_link>${e(h(a.images[0]))}</g:image_link>`:""}
 ${a.images.slice(1,10).map(a=>`<g:additional_image_link>${e(h(a))}</g:additional_image_link>`).join("")}
-<g:availability>${a.stock>0?"in stock":"out of stock"}</g:availability>
-<g:condition>new</g:condition>
+<g:availability>${"pre_order"===a.availability?"preorder":"out_of_stock"===a.availability?"out of stock":"in_stock"===a.availability||a.stock>0||null!=a.track_inventory&&!Number(a.track_inventory)?"in stock":"out of stock"}</g:availability>
+<g:condition>${"used"===a.item_condition?"used":"refurbished"===a.item_condition?"refurbished":"new"}</g:condition>
 <g:price>${a.price} BDT</g:price>
 ${b<a.price?`<g:sale_price>${b} BDT</g:sale_price>`:""}
 <g:brand>${e(a.brand_name||f.store.name)}</g:brand>
