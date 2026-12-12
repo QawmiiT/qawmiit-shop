@@ -54,6 +54,7 @@
   "/admin/(panel)/theme/page": "/admin/theme",
   "/admin/export/[kind]/route": "/admin/export/[kind]",
   "/admin/login/page": "/admin/login",
+  "/api/cache/refresh/route": "/api/cache/refresh",
   "/api/coupon/route": "/api/coupon",
   "/api/incomplete/route": "/api/incomplete",
   "/api/orders/route": "/api/orders",

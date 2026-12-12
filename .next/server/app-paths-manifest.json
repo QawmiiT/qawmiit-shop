@@ -54,6 +54,7 @@
   "/admin/(panel)/theme/page": "app/admin/(panel)/theme/page.js",
   "/admin/export/[kind]/route": "app/admin/export/[kind]/route.js",
   "/admin/login/page": "app/admin/login/page.js",
+  "/api/cache/refresh/route": "app/api/cache/refresh/route.js",
   "/api/coupon/route": "app/api/coupon/route.js",
   "/api/incomplete/route": "app/api/incomplete/route.js",
   "/api/orders/route": "app/api/orders/route.js",

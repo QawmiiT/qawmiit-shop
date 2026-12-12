@@ -450,6 +450,12 @@
       "namedRegex": "^/admin/theme(?:/)?$"
     },
     {
+      "page": "/api/cache/refresh",
+      "regex": "^/api/cache/refresh(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cache/refresh(?:/)?$"
+    },
+    {
       "page": "/api/coupon",
       "regex": "^/api/coupon(?:/)?$",
       "routeKeys": {},

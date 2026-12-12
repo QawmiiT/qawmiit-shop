@@ -1,3 +1,0 @@
-module.exports=[23322,a=>{"use strict";a.s(["register",0,async function(){if("true"===process.env.SKIP_MIGRATE||"phase-production-build"===process.env.NEXT_PHASE)return;let{migrate:b}=await a.A(1076);await b().catch(a=>console.error("[migrate] failed:",a))}])},1076,a=>{a.v(b=>Promise.all(["server/chunks/[externals]__10mal0q48kp1g._.js","server/chunks/_1niepx3fem2ca._.js"].map(b=>a.l(b))).then(()=>b(64409)))}];
-
-//# sourceMappingURL=src_0jzxa6zeg_ubj._.js.map
