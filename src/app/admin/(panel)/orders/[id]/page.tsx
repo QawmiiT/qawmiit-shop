@@ -99,7 +99,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
             <p className="text-xs text-slate-500">পেমেন্ট: {o.payment_method} ({o.payment_status}) {o.payment_trx && `· TrxID ${o.payment_trx}`}</p>
           </Panel>
           <Panel title="কুরিয়ার রিপোর্ট (Steadfast / Pathao / RedX)">
-            {report ? <CourierReportBox r={report} /> : <p className="text-sm text-slate-500">{courierCheckConfigured(s) ? "এখনো চেক করা হয়নি।" : "চালু করতে Settings › Courier & Delivery তে কুরিয়ার মার্চেন্ট লগইন দিন।"}</p>}
+            {report ? <CourierReportBox r={report} /> : <p className="text-sm text-slate-500">{courierCheckConfigured(s) ? "এখনো চেক করা হয়নি।" : "চালু করতে Settings › Courier & Delivery তে Fraud Checker API Key দিন।"}</p>}
             {courierCheckConfigured(s) && (
               <form action={checkCourier} className="mt-2"><input type="hidden" name="phone" value={o.phone} /><Submit className="btn btn-ghost py-1.5 text-sm w-full">কুরিয়ার রিপোর্ট চেক করুন</Submit></form>
             )}

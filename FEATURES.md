@@ -1,103 +1,131 @@
 # Qawmi iT — অ্যাডমিন ফিচার লিস্ট
 
-প্রতিটা ফিচারের পাশে ইমোজি আর অ্যাডমিন সাইডবারের আসল আইকনের নাম (lucide) দেওয়া আছে।
+অ্যাডমিন সাইডবারের ক্রম ও নাম অনুযায়ী। প্রতিটা ফিচারের পাশে সাইডবারের আসল আইকনের নাম (lucide) দেওয়া আছে.
 
-## ওভারভিউ
+## Home
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 📊 | **ড্যাশবোর্ড** (`/admin`) | আজকের সেল, অর্ডার, প্রফিট, টার্গেট ও স্টক অ্যালার্ট | `LayoutDashboard` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Home** (`/admin`) | আজকের সেল, অর্ডার, প্রফিট, টার্গেট ও স্টক অ্যালার্ট | `LayoutDashboard` |
 
-## অর্ডার
+## Orders
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🛍️ | **সব অর্ডার** (`/admin/orders`) | স্ট্যাটাস, ফ্রড চেক, ডুপ্লিকেট, কুরিয়ার বুকিং, বাল্ক ইনভয়েস প্রিন্ট | `ShoppingBag` |
-| ➕ | **নতুন অর্ডার (ম্যানুয়াল)** (`/admin/orders/new`) | ফোন/ফেসবুকের অর্ডার নিজে এন্ট্রি | `PlusCircle` |
-| 🛒 | **ইনকমপ্লিট অর্ডার** (`/admin/incomplete`) | চেকআউটে থেমে যাওয়া কাস্টমার, কল করে কনভার্ট | `ShoppingCart` |
-| 🏪 | **POS** (`/admin/pos`) | দোকানে সরাসরি বিক্রি, স্টক অটো আপডেট | `Store` |
-| 🖨️ | **ইনভয়েস প্রিন্ট** (`/admin/invoices`) | এক ক্লিকে একাধিক ইনভয়েস/লেবেল প্রিন্ট | `Printer` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **All Orders** (`/admin/orders`) | স্ট্যাটাস, ফ্রড চেক, ডুপ্লিকেট, কুরিয়ার বুকিং, বাল্ক ইনভয়েস প্রিন্ট | `ShoppingBag` |
+| **Create Order** (`/admin/orders/new`) | ফোন/ফেসবুকের অর্ডার নিজে এন্ট্রি | `PlusCircle` |
+| **Incomplete Orders** (`/admin/incomplete`) | চেকআউটে থেমে যাওয়া কাস্টমার, কল করে কনভার্ট | `ShoppingCart` |
+| **POS** (`/admin/pos`) | দোকানে সরাসরি বিক্রি, স্টক অটো আপডেট | `Store` |
+| **Bulk Invoice** (`/admin/invoices`) | এক ক্লিকে একাধিক ইনভয়েস/লেবেল প্রিন্ট | `Printer` |
 
-## ক্যাটালগ
+## Manage Products
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 📦 | **প্রোডাক্ট** (`/admin/products`) | ছবি, দাম, ভ্যারিয়েন্ট, SEO, ভিডিও | `Package` |
-| 🗂️ | **ক্যাটাগরি** (`/admin/categories`) | ক্যাটাগরি ও সাব-ক্যাটাগরি | `FolderTree` |
-| 🏷️ | **ব্র্যান্ড** (`/admin/brands`) | ব্র্যান্ড ম্যানেজমেন্ট | `BadgeCheck` |
-| 📚 | **স্টক / ইনভেন্টরি** (`/admin/inventory`) | লো-স্টক অ্যালার্ট, দ্রুত স্টক আপডেট | `Boxes` |
-| ⭐ | **রিভিউ** (`/admin/reviews`) | কাস্টমার রিভিউ অ্যাপ্রুভ/ডিলিট | `Star` |
-| 🏭 | **সাপ্লায়ার** (`/admin/suppliers`) | সাপ্লায়ার লিস্ট, মোট ক্রয় ও বাকি | `Factory` |
-| 📋 | **পারচেজ (স্টক ইন)** (`/admin/purchases`) | মাল কেনা, স্টক অটো বাড়ে, ক্রয় মূল্য আপডেট | `ClipboardList` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Products** (`/admin/products`) | ছবি, দাম, ভ্যারিয়েন্ট, SEO, ভিডিও | `Package` |
+| **Bundles** (`/admin/bundles`) | কাস্টমার নির্দিষ্ট পণ্য থেকে বক্স ভরে এক দামে কিনবে | `Gift` |
+| **Categories** (`/admin/categories`) | ক্যাটাগরি ও সাব-ক্যাটাগরি | `FolderTree` |
+| **Brands** (`/admin/brands`) | ব্র্যান্ড ম্যানেজমেন্ট | `BadgeCheck` |
+| **Suppliers** (`/admin/suppliers`) | সাপ্লায়ার লিস্ট, মোট ক্রয় ও বাকি | `Factory` |
+| **Purchases** (`/admin/purchases`) | মাল কেনা, স্টক অটো বাড়ে, ক্রয় মূল্য আপডেট | `ClipboardList` |
+| **Inventory** (`/admin/inventory`) | লো-স্টক অ্যালার্ট, দ্রুত স্টক আপডেট | `Boxes` |
+| **Reviews** (`/admin/reviews`) | কাস্টমার রিভিউ অ্যাপ্রুভ/ডিলিট | `Star` |
 
-## কাস্টমার
+## Marketing
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 👥 | **কাস্টমার** (`/admin/customers`) | অর্ডার হিস্টোরি, মোট খরচ, ব্লক | `Users` |
-| 🛡️ | **ফ্রড চেকার ও ব্লকার** (`/admin/fraud`) | ফোন চেক, সাকসেস রেট, ফোন/IP ব্লক | `ShieldAlert` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| _Facebook_ | | |
+| **Conversion API** (`/admin/marketing`) | FB Pixel + সার্ভার সাইড Conversion API, ক্যাটালগ ফিড | `Megaphone` |
+| **Domain Verification** (`/admin/marketing/domain-verification`) | Facebook ডোমেইন ভেরিফিকেশন meta tag | `Globe` |
+| **Tiktok** (`/admin/marketing/tiktok`) | TikTok Pixel | `Music2` |
+| _Google_ | | |
+| **Tag Manager** (`/admin/marketing/google`) | Google Tag Manager ও Search Console | `Tags` |
+| **Analytics (GA4)** (`/admin/marketing/analytics`) | Google Analytics 4 | `LineChart` |
+| _SEO_ | | |
+| **Technical** (`/admin/marketing/seo`) | হোমপেজ টাইটেল, মেটা ডেসক্রিপশন, কিওয়ার্ড | `Search` |
+| _Offers_ | | |
+| **Flash Sale** (`/admin/offers`) | ফ্ল্যাশ সেল কাউন্টডাউন, কম্বো, পপআপ অফার | `Zap` |
+| **Coupons** (`/admin/coupons`) | পার্সেন্ট/ফিক্সড, মিনিমাম অর্ডার, লিমিট, ফ্রি শিপিং | `TicketPercent` |
+| **Discounts** (`/admin/discounts`) | কার্টের দাম অনুযায়ী অটো ছাড় (কন্ডিশনাল ডিসকাউন্ট) | `Percent` |
+| _More_ | | |
+| **Live Chat (tawk.to)** (`/admin/livechat`) | tawk.to / Crisp / যেকোনো লাইভ চ্যাট উইজেট | `MessagesSquare` |
+| **3rd Party Integration** (`/admin/third-party`) | যেকোনো থার্ড পার্টি স্ক্রিপ্ট স্টোরফ্রন্টে যোগ | `Puzzle` |
+| **SMS** (`/admin/sms`) | অর্ডার SMS অটো, বাল্ক SMS ক্যাম্পেইন | `MessageSquare` |
 
-## মার্কেটিং
+## Auto Call
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🎟️ | **কুপন** (`/admin/coupons`) | পার্সেন্ট/ফিক্সড, মিনিমাম অর্ডার, লিমিট, ফ্রি শিপিং | `TicketPercent` |
-| ⚡ | **অফার (ফ্ল্যাশ/কম্বো/পপআপ)** (`/admin/offers`) | ফ্ল্যাশ সেল কাউন্টডাউন, কম্বো, পপআপ অফার | `Zap` |
-| 🧩 | **ল্যান্ডিং পেজ** (`/admin/landing`) | ব্লক বিল্ডার দিয়ে আনলিমিটেড ল্যান্ডিং পেজ | `LayoutTemplate` |
-| 📣 | **পিক্সেল ও ট্র্যাকিং** (`/admin/marketing`) | FB Pixel + Conversion API, GTM, GA4, TikTok, ক্যাটালগ ফিড | `Megaphone` |
-| 💬 | **SMS** (`/admin/sms`) | অর্ডার SMS অটো, বাল্ক SMS ক্যাম্পেইন | `MessageSquare` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Auto Call** (`/admin/auto-call`) | অর্ডারের পর অটো IVR কল, ১ চাপলে কনফার্ম | `PhoneCall` |
 
-## ওয়েবসাইট
+## Accounting (হিসাব)
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🖼️ | **ব্যানার / স্লাইডার** (`/admin/banners`) | হোমপেজ স্লাইডার ও প্রোমো ব্যানার | `ImageIcon` |
-| 📄 | **পেজ** (`/admin/pages`) | About, Privacy, Return Policy ইত্যাদি | `FileText` |
-| 📰 | **ব্লগ** (`/admin/blog`) | SEO ব্লগ পোস্ট ও ক্যাটাগরি | `Newspaper` |
-| 🎨 | **থিম ও স্টোর** (`/admin/theme`) | লোগো, কালার, নোটিশ বার, SEO | `Palette` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Accounting** (`/admin/accounts`) | আয়-ব্যয়, লাভ-ক্ষতি | `Landmark` |
+| **Sales Report** (`/admin/reports`) | সেল, প্রোডাক্ট, সোর্স রিপোর্ট | `BarChart3` |
+| **Targets** (`/admin/targets`) | মাসিক সেল ও অর্ডার টার্গেট | `Target` |
 
-## ডেলিভারি ও পেমেন্ট
+## Customers
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🚚 | **ডেলিভারি চার্জ** (`/admin/shipping`) | ঢাকার ভিতরে/বাইরে জোন ও চার্জ | `Truck` |
-| ✅ | **কুরিয়ার** (`/admin/couriers`) | Steadfast, Pathao, RedX API | `PackageCheck` |
-| 💳 | **পেমেন্ট গেটওয়ে** (`/admin/payments`) | bKash, SSLCommerz, সেন্ড মানি, COD | `Wallet` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **All Customers** (`/admin/customers`) | অর্ডার হিস্টোরি, মোট খরচ, ব্লক | `Users` |
+| **Block List** (`/admin/blocklist`) | ফোন/IP ব্লক লিস্ট | `Ban` |
+| **Fraud Checker** (`/admin/fraud`) | ফোন চেক, কুরিয়ার সাকসেস রেট | `ShieldAlert` |
 
-## হিসাব ও রিপোর্ট
+## Blogs
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🏦 | **একাউন্টস** (`/admin/accounts`) | আয়-ব্যয়, লাভ-ক্ষতি | `Landmark` |
-| 📈 | **রিপোর্ট** (`/admin/reports`) | সেল, প্রোডাক্ট, সোর্স, এমপ্লয়ী পারফরম্যান্স | `BarChart3` |
-| 🎯 | **টার্গেট** (`/admin/targets`) | মাসিক সেল ও অর্ডার টার্গেট | `Target` |
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Blog List** (`/admin/blog`) | SEO ব্লগ পোস্ট | `Newspaper` |
+| **Categories** (`/admin/blog-categories`) | ব্লগ ক্যাটাগরি | `FolderOpen` |
 
-## সিস্টেম
+# Management
 
-| | ফিচার | কী করে | আইকন |
-|---|---|---|---|
-| 🧑‍💼 | **এমপ্লয়ী** (`/admin/employees`) | স্টাফ, রোল ও পারমিশন | `UserCog` |
-| ⚙️ | **সেটিংস** (`/admin/settings`) | চেকআউট, ফ্রড গার্ড, কন্ডিশনাল ডিসকাউন্ট | `Settings` |
-| 👤 | **প্রোফাইল** (`/admin/profile`) | নিজের নাম ও পাসওয়ার্ড পরিবর্তন | `UserCircle` |
+## Builder
 
-## স্টোরফ্রন্ট (কাস্টমার সাইড)
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Storefront Builder** (`/admin/theme`) | লোগো, কালার, নোটিশ বার, হোমপেজ | `Palette` |
+| **Banners / Slider** (`/admin/banners`) | হোমপেজ স্লাইডার ও প্রোমো ব্যানার | `ImageIcon` |
+| **Landing Page Builder** (`/admin/landing`) | ব্লক বিল্ডার দিয়ে আনলিমিটেড ল্যান্ডিং পেজ | `LayoutTemplate` |
+| **General Pages** (`/admin/pages`) | About, Privacy, Return Policy ইত্যাদি | `FileText` |
 
-| | ফিচার |
-|---|---|
-| 🏠 | হোম: ব্যানার স্লাইডার, ক্যাটাগরি, ফ্ল্যাশ সেল কাউন্টডাউন, নতুন ও জনপ্রিয় প্রোডাক্ট |
-| 🔍 | সার্চ, ক্যাটাগরি ও সব প্রোডাক্ট পেজ, সর্টিং, লোড মোর |
-| 📦 | প্রোডাক্ট পেজ: গ্যালারি, ভ্যারিয়েন্ট, রিভিউ, JSON-LD (Google rich result) |
-| 🛒 | কার্ট ও এক পেজ চেকআউট (ক্যাশ অন ডেলিভারি, বিকাশ, SSLCommerz), কুপন, অটো ডিসকাউন্ট |
-| 🧾 | অর্ডার সাকসেস পেজ ও অর্ডার ট্র্যাকিং |
-| 🧩 | ল্যান্ডিং পেজ (`/lp/...`) এর ভেতরেই অর্ডার ফর্ম |
-| 📰 | ব্লগ |
-| 💬 | হোয়াটসঅ্যাপ বাটন, পপআপ, লাইভ চ্যাট (tawk.to) |
-| 📡 | Facebook Pixel + Conversions API, GTM, GA4, TikTok Pixel (স্পিড বাঁচাতে দেরিতে লোড হয়) |
-| 🗺️ | sitemap.xml, robots.txt, Facebook ও Google প্রোডাক্ট ফিড |
-| ⚡ | PageSpeed: ডেস্কটপে 100/100/100/100, মোবাইলে Performance ৯৩–৯৮ আর বাকি তিনটা 100 |
+## Staffs
 
-## এখনো বানানো হয়নি
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Employee List** (`/admin/employees`) | স্টাফ, রোল ও পারমিশন | `UserCog` |
+| **Reports** (`/admin/staff-reports`) | কোন স্টাফ কত অর্ডার কোন স্ট্যাটাসে নিয়েছে | `ClipboardCheck` |
 
-- অটো কল (এর জন্য বাইরের কল সার্ভিস লাগে)
-- অর্ডারের ইমেইল নোটিফিকেশন (SMTP সেটআপ লাগবে)
-- মাল্টি-স্টোর, 2FA লগইন, Nagad ডাইরেক্ট গেটওয়ে (Nagad এখন SSLCommerz বা ম্যানুয়াল পেমেন্ট দিয়ে নেওয়া যায়)
+## Domain Setup
+
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Domain Setup** (`/admin/domain`) | নিজের ডোমেইন, DNS ও SSL | `Link2` |
+
+## Settings
+
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Backend Customize** (`/admin/backend`) | অর্ডার ফর্ম, স্ট্যাটাস, এমপ্লয়ী ও নোটিফিকেশন সেটিংস | `SlidersHorizontal` |
+| **Courier & Delivery** (`/admin/couriers`) | Steadfast, Pathao, RedX API ও ডেলিভারি চার্জ | `Truck` |
+| **Payment Methods** (`/admin/payments`) | bKash, SSLCommerz, সেন্ড মানি, COD | `Wallet` |
+| **Fraud Guard** (`/admin/settings`) | চেকআউট, ফ্রড গার্ড, কোয়ান্টিটি লিমিট | `ShieldCheck` |
+| **Integrations API** (`/admin/integrations`) | API Key ও Webhook দিয়ে অন্য সিস্টেম কানেক্ট | `KeyRound` |
+| **Login Security** (`/admin/security`) | কে কখন কোথা থেকে লগইন করেছে | `Lock` |
+
+## Support
+
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Support** (`/admin/support`) | সাহায্য ও গাইড | `LifeBuoy` |
+
+## Profile Settings
+
+| ফিচার | কী করে | আইকন |
+|---|---|---|
+| **Profile Settings** (`/admin/profile`) | নিজের নাম ও পাসওয়ার্ড পরিবর্তন | `UserCircle` |
+

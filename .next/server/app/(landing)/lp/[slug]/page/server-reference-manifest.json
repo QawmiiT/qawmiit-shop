@@ -5,14 +5,14 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "e10d6d7960217508a3551391bce42a15"
+          "durability": "9417ff4d2f188028e9ce78ac62c0dfbb"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "e10d6d7960217508a3551391bce42a15": {
-          "codeHash": "96070a78d81dc8b4147f872128cbb224",
+        "9417ff4d2f188028e9ce78ac62c0dfbb": {
+          "codeHash": "d8862704b4dadb0e02d60ae049e9c8eb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -44,14 +44,14 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "a1efa788458bb2dccd043ce92484984f"
+          "durability": "2845c6e3dbb7f0428d18eda96e108828"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/app/(landing)/lp/[slug]/page.tsx",
       "durability": {
-        "a1efa788458bb2dccd043ce92484984f": {
-          "codeHash": "427714fddb3b1555f9d5c1e30b6b89c7",
+        "2845c6e3dbb7f0428d18eda96e108828": {
+          "codeHash": "4b50d8bd626426bdde45c1ebfb3688a4",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

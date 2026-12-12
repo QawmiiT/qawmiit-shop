@@ -49,13 +49,16 @@ export default async function Page() {
           <Panel title="কুরিয়ার রিপোর্ট / Fraud Checker (সব কুরিয়ারের ডেলিভারি হিস্টোরি)">
             <p className="text-xs text-slate-500 mb-3">
               কাস্টমারের ফোন নম্বর দিয়ে Steadfast, Pathao ও RedX এ আগে কয়টা পার্সেল ডেলিভারি/ক্যান্সেল হয়েছে তা দেখায় (সব মার্চেন্ট মিলিয়ে)।
-              এর জন্য আপনার মার্চেন্ট প্যানেলের লগইন লাগে (API key না)। যেকোনো একটা দিলেও চলবে। পাসওয়ার্ড শুধু আপনার ডাটাবেসে থাকে।
+              সহজ উপায়: BD Courier (bdcourier.com) বা SmartPOS Free Fraud Checker (fraudchecker.smartposbd.com) এ ফ্রি অ্যাকাউন্ট খুলে API Key দিন — কোনো পাসওয়ার্ড লাগবে না, এক রিকোয়েস্টেই সব কুরিয়ারের রিপোর্ট আসে।
+              দুইটা দিলে প্রথমটা কাজ না করলে দ্বিতীয়টা চলবে। API Key না থাকলে নিচে কুরিয়ার মার্চেন্ট লগইন দিতে পারেন (যেকোনো একটা)।
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
               <SBool name="courierCheck.enabled" label="কুরিয়ার রিপোর্ট চালু" value={k.enabled} />
               <SBool name="courierCheck.autoOnOrder" label="নতুন অর্ডার আসলেই অটো চেক" value={k.autoOnOrder} />
               <SText name="courierCheck.cacheHours" label="একই নম্বর আবার চেক (ঘণ্টা পর)" value={k.cacheHours} type="number" />
               <span />
+              <SText name="courierCheck.bdcourierKey" label="BD Courier API Key (bdcourier.com)" value={k.bdcourierKey} type="password" />
+              <SText name="courierCheck.smartposKey" label="SmartPOS Fraud Checker API Key" value={k.smartposKey} type="password" />
               <SText name="courierCheck.steadfastEmail" label="Steadfast লগইন ইমেইল" value={k.steadfastEmail} />
               <SText name="courierCheck.steadfastPassword" label="Steadfast পাসওয়ার্ড" value={k.steadfastPassword} type="password" />
               <SText name="courierCheck.pathaoUser" label="Pathao মার্চেন্ট ইমেইল/ফোন" value={k.pathaoUser} />

@@ -124,6 +124,8 @@ export type Settings = {
     enabled: boolean;
     autoOnOrder: boolean;
     cacheHours: number;
+    bdcourierKey: string;
+    smartposKey: string;
     steadfastEmail: string;
     steadfastPassword: string;
     pathaoUser: string;
@@ -197,7 +199,7 @@ export const DEFAULT_SETTINGS: Settings = {
   backend: { requireDistrict: false, emailNotify: false, notifyEmail: "", autoInCourier: true, staffSeeOwnOnly: false, autoAssign: false, defaultStatus: "pending" },
   autocall: { enabled: false, onOrder: true, fakeOrderCheck: false, serviceNumber: "", confirmStatus: "confirmed", buttonMode: "1and2", storeName: "", callUrl: "", secret: "" },
   integrations: { webhookUrl: "", webhookSecret: "", webhookEvents: "order.created,order.status" },
-  courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },
+  courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, bdcourierKey: "", smartposKey: "", steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },
 };
 
 function deepMerge<T>(base: T, over: unknown): T {

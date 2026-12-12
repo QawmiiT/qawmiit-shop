@@ -5,14 +5,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "e10d6d7960217508a3551391bce42a15"
+          "durability": "9417ff4d2f188028e9ce78ac62c0dfbb"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "e10d6d7960217508a3551391bce42a15": {
-          "codeHash": "96070a78d81dc8b4147f872128cbb224",
+        "9417ff4d2f188028e9ce78ac62c0dfbb": {
+          "codeHash": "d8862704b4dadb0e02d60ae049e9c8eb",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
