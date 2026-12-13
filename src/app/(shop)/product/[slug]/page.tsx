@@ -125,7 +125,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
             product={{
               id: p.id, name: p.name, slug: p.slug, price: p.price, sale_price: p.sale_price, stock: p.stock, image: p.images[0],
               kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) : 0, free: p.free_shipping || p.delivery_type === "free",
-              untracked: Boolean(untracked), pre, out, preNote: p.preorder_note, unit: p.unit,
+              untracked: Boolean(untracked), pre, out, preNote: p.preorder_note, unit: p.unit, advType: p.advance_type, advValue: p.advance_value,
             }}
             variants={variants}
             o={{ cartText: D("cartText"), buyText: D("buyText"), cartBg: D("cartBg"), cartColor: D("cartColor"), buyBg: D("buyBg"), buyColor: D("buyColor"), round: sf.num("details", "round"), sticky: sf.bool("details", "stickyMobile"), full: sf.bool("details", "fullWidth"), defaultVariant: sf.bool("details", "defaultVariant") }}

@@ -39,12 +39,14 @@ export type Product = {
   track_inventory?: boolean | number;
   hot_deal?: boolean | number;
   special_deal?: boolean | number;
+  advance_type?: string | null;
+  advance_value?: number | null;
 };
 export type Variant = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
 export type Category = { id: number; name: string; slug: string; image: string | null; parent_id: number | null };
 
 const CARD_COLS = `p.id, p.name, p.slug, p.sku, p.price, p.sale_price, p.stock, p.images, p.featured, p.free_shipping, p.sold,
-  p.delivery_type, p.weight, p.availability, p.track_inventory, p.is_digital, p.hot_deal, p.special_deal,
+  p.delivery_type, p.weight, p.availability, p.track_inventory, p.is_digital, p.hot_deal, p.special_deal, p.advance_type, p.advance_value,
   EXISTS(SELECT 1 FROM product_variants v WHERE v.product_id = p.id) AS has_variants,
   (SELECT round(avg(rating),1) FROM reviews r WHERE r.product_id = p.id AND r.approved) AS rating`;
 
@@ -73,10 +75,10 @@ export async function getHomeData() {
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND featured ORDER BY updated_at DESC LIMIT 10`),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY is_latest DESC, created_at DESC LIMIT 10`),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ORDER BY sold DESC LIMIT 10`),
-    one<{ id: number; title: string; ends_at: string; product_ids: number[]; discount_type: string; discount_value: number }>(
-      `SELECT id, title, ends_at, product_ids, discount_type, discount_value FROM offers
+    one<{ id: number; title: string; ends_at: string; product_ids: number[]; discount_type: string; discount_value: number; config: { banner?: string; link?: string } }>(
+      `SELECT id, title, ends_at, product_ids, discount_type, discount_value, config FROM offers
        WHERE type = 'flash' AND active AND (starts_at IS NULL OR starts_at <= now()) AND ends_at > now()
-       ORDER BY ends_at LIMIT 1`,
+       ORDER BY COALESCE(JSON_VALUE(config, '$.serial'), 999) + 0, ends_at LIMIT 1`,
     ),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND hot_deal ORDER BY updated_at DESC LIMIT 10`),
     q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active AND special_deal ORDER BY updated_at DESC LIMIT 10`),
@@ -154,8 +156,8 @@ export async function getLanding(slug: string) {
   "use cache";
   cacheLife("max");
   cacheTag("landing", `landing-${slug}`);
-  const lp = await one<{ id: number; title: string; slug: string; product_id: number | null; blocks: LandingBlock[]; theme_color: string | null }>(
-    "SELECT id, title, slug, product_id, blocks, theme_color FROM landing_pages WHERE slug = $1 AND active",
+  const lp = await one<{ id: number; title: string; slug: string; product_id: number | null; blocks: LandingBlock[]; theme_color: string | null; footer_products: boolean }>(
+    "SELECT id, title, slug, product_id, blocks, theme_color, footer_products FROM landing_pages WHERE slug = $1 AND active",
     [slug],
   );
   if (!lp) return null;

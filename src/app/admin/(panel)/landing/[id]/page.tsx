@@ -21,7 +21,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/l
   await requireAdmin("marketing");
   const { id } = await params;
   const saved = (await searchParams).saved;
-  const lp = id === "new" ? null : await one<{ id: number; title: string; slug: string; product_id: number | null; blocks: LandingBlock[]; theme_color: string | null; active: boolean }>("SELECT * FROM landing_pages WHERE id=$1", [Number(id)]);
+  const lp = id === "new" ? null : await one<{ id: number; title: string; slug: string; product_id: number | null; blocks: LandingBlock[]; theme_color: string | null; active: boolean; footer_products: boolean }>("SELECT * FROM landing_pages WHERE id=$1", [Number(id)]);
   if (id !== "new" && !lp) notFound();
   const products = await q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000");
   return (
@@ -41,6 +41,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/l
               <div><label className="label" htmlFor="product_id">প্রোডাক্ট (অর্ডার ফর্মের জন্য)</label><select id="product_id" name="product_id" defaultValue={lp?.product_id ?? ""} className="input" required><option value="">বাছাই করুন</option>{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
               <Field label="থিম কালার" name="theme_color" type="color" defaultValue={lp?.theme_color ?? "#0f766e"} />
               <Check label="চালু" name="active" defaultChecked={lp?.active ?? true} />
+              <Check label="নিচে আরও প্রোডাক্ট দেখান (Footer Products)" name="footer_products" defaultChecked={lp?.footer_products} />
               <Submit className="btn btn-brand w-full">সেভ করুন</Submit>
             </div>
           </Panel>

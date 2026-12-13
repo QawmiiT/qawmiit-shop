@@ -49,19 +49,26 @@ export async function emailStore(s: Settings, subject: string, text: string) {
  * Auto Call: asks the store's IVR/voice provider to call the customer.
  * `callUrl` is the provider's HTTP API with placeholders; the provider reports the key press to /api/ivr.
  */
-export async function placeCall(s: Settings, o: { id: number; orderNo: string; phone: string; total: number }) {
+export async function placeCall(s: Settings, o: { id: number | string; orderNo: string; phone: string; total: number; name?: string }) {
   const a = s.autocall;
   if (!a.enabled || !a.callUrl) return;
+  const { q } = await import("./db");
+  const store = a.storeName || s.store.name;
+  const msg = (t: string) => t.replace(/\{(name|order|total|store)\}/g, (_, k: string) => ({ name: o.name ?? "", order: o.orderNo, total: String(o.total), store })[k] ?? "");
   const site = process.env.NEXT_PUBLIC_SITE_URL || "";
   const callback = `${site}/api/ivr?order=${o.orderNo}&key=${encodeURIComponent(a.secret)}`;
   const fill = (t: string, enc: boolean) =>
-    t.replace(/\{(phone|order|total|store|callback|service|mode)\}/g, (_, k: string) => {
-      const v = { phone: o.phone, order: o.orderNo, total: String(o.total), store: a.storeName || s.store.name, callback, service: a.serviceNumber, mode: a.buttonMode }[k] ?? "";
+    t.replace(/\{(phone|order|total|store|callback|service|mode|message|serviceMessage)\}/g, (_, k: string) => {
+      const v = { phone: o.phone, order: o.orderNo, total: String(o.total), store, callback, service: a.serviceNumber, mode: a.buttonMode, message: msg(a.welcomeText), serviceMessage: msg(a.serviceText) }[k] ?? "";
       return enc ? encodeURIComponent(v) : v;
     });
+  let status = "placed";
   try {
-    await fetch(fill(a.callUrl, true), { signal: AbortSignal.timeout(10000) });
+    const r = await fetch(fill(a.callUrl, true), { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) status = "failed";
   } catch (e) {
+    status = "failed";
     console.error("[autocall]", (e as Error).message);
   }
+  await q("INSERT INTO call_logs(order_id, order_no, phone, status) VALUES ($1,$2,$3,$4)", [String(o.id), o.orderNo, o.phone, status]).catch(() => {});
 }

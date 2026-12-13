@@ -413,3 +413,44 @@ ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_half INT;
 ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_one INT;
 ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_two INT;
 ALTER TABLE shipping_zones ADD COLUMN IF NOT EXISTS w_extra INT;
+
+-- Employee profile extras
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS designation VARCHAR(100);
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS photo text;
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS commission INT NOT NULL DEFAULT 0;
+
+-- Auto call history (one row per IVR call)
+CREATE TABLE IF NOT EXISTS call_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id VARCHAR(64),
+  order_no VARCHAR(64),
+  phone VARCHAR(32),
+  status VARCHAR(16) NOT NULL DEFAULT 'placed',   -- placed | failed | confirmed | service | no_answer
+  sms_sent BOOLEAN NOT NULL DEFAULT false,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS call_logs_created_idx ON call_logs(created_at);
+CREATE INDEX IF NOT EXISTS call_logs_order_idx ON call_logs(order_no);
+
+-- Product-wise advance payment and the advance asked on each order
+ALTER TABLE products ADD COLUMN IF NOT EXISTS advance_type VARCHAR(8);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS advance_value INT;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS advance INT NOT NULL DEFAULT 0;
+
+-- Login security: devices per admin (new device approval) and last activity
+CREATE TABLE IF NOT EXISTS admin_devices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id int NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+  device_id VARCHAR(64) NOT NULL,
+  user_agent text,
+  ip VARCHAR(64),
+  approved BOOLEAN NOT NULL DEFAULT false,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  last_seen_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  UNIQUE KEY admin_device_uq (admin_id, device_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS last_seen_at DATETIME(3);
+
+-- Landing page: show other products under the order form
+ALTER TABLE landing_pages ADD COLUMN IF NOT EXISTS footer_products BOOLEAN NOT NULL DEFAULT false;

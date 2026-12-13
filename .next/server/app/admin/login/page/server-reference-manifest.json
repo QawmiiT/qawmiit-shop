@@ -5,14 +5,14 @@
         "app/admin/login/page": {
           "moduleId": 94392,
           "async": false,
-          "durability": "808968f9392a37fc15a14fe7127c5d94"
+          "durability": "c680b20108e48ae3590f290a1f558923"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "808968f9392a37fc15a14fe7127c5d94": {
-          "codeHash": "d0650a3f321be8e7ad9dccd5ee66f1f8",
+        "c680b20108e48ae3590f290a1f558923": {
+          "codeHash": "18ea1b7792fbebf7c0f0a9cbb33a0c18",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

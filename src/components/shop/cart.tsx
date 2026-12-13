@@ -14,6 +14,8 @@ export type CartItem = {
   kg?: number;
   /** Product ships free. */
   free?: boolean;
+  /** Advance to pay per unit (product-wise advance payment). */
+  adv?: number;
 };
 
 type Ctx = {

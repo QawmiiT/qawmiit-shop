@@ -40,7 +40,7 @@ async function Content({ params }: PageProps<"/order/[no]">) {
             .replaceAll("{MySite}", s.store.name)}
         </p>
         <p className="mt-4 text-sm">অর্ডার নম্বর: <b className="text-lg">#{o.order_no}</b></p>
-        <p className="text-sm">স্ট্যাটাস: {STATUS_LABEL[o.status]} · পেমেন্ট: {o.payment_status === "paid" ? "পরিশোধিত" : o.payment_method === "cod" ? "ক্যাশ অন ডেলিভারি" : "যাচাই চলছে"}</p>
+        <p className="text-sm">স্ট্যাটাস: {o.status.startsWith("custom") ? "Processing" : STATUS_LABEL[o.status]} · পেমেন্ট: {o.payment_status === "paid" ? "পরিশোধিত" : o.payment_method === "cod" ? "ক্যাশ অন ডেলিভারি" : "যাচাই চলছে"}</p>
       </div>
       <div className="card p-5 mt-4 text-sm">
         <ul className="divide-y">

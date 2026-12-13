@@ -5,6 +5,7 @@ import { Minus, Plus, ShoppingCart, Zap } from "lucide-react";
 import { useCart } from "./cart";
 import { track } from "./tracking";
 import { tk } from "@/lib/format";
+import { unitAdvance } from "@/lib/advance";
 
 type V = { id: number; name: string; price: number | null; sale_price: number | null; stock: number };
 
@@ -18,7 +19,7 @@ export function AddToCart({
   product: {
     id: number; name: string; slug: string; price: number; sale_price: number | null; stock: number; image?: string;
     /** kg per unit for "rate by weight" delivery; free = ships free. */
-    kg?: number; free?: boolean;
+    kg?: number; free?: boolean; advType?: string | null; advValue?: number | null;
     /** untracked = stock not counted; pre = pre-order; out = marked out of stock. */
     untracked?: boolean; pre?: boolean; out?: boolean; preNote?: string | null; unit?: string | null;
   };
@@ -48,7 +49,7 @@ export function AddToCart({
   const needPick = variants.length > 0 && !vid;
   const add = (open = true) => {
     if (needPick) return false;
-    cart.add({ productId: product.id, variantId: vid, name: product.name, variantName: v?.name, slug: product.slug, image: product.image, price, qty, kg: product.kg || undefined, free: product.free || undefined }, open);
+    cart.add({ productId: product.id, variantId: vid, name: product.name, variantName: v?.name, slug: product.slug, image: product.image, price, qty, kg: product.kg || undefined, free: product.free || undefined, adv: unitAdvance(product.advType, product.advValue, price) || undefined }, open);
     track("AddToCart", { ...payload, value: price * qty });
     return true;
   };
@@ -87,6 +88,7 @@ export function AddToCart({
         </div>
         <span className={`text-sm ${stock > 0 ? (product.pre ? "text-amber-700" : "text-emerald-700") : "text-rose-600"}`}>{product.pre ? "প্রি-অর্ডার" : stock > 0 ? "স্টকে আছে" : "স্টক শেষ"}{product.unit ? ` · প্রতি ${product.unit}` : ""}</span>
       </div>
+      {unitAdvance(product.advType, product.advValue, price) > 0 && <p className="text-sm text-sky-800 bg-sky-50 rounded-lg px-3 py-2">এই পণ্যে অর্ডারের সময় প্রতি পিস {tk(unitAdvance(product.advType, product.advValue, price))} অগ্রিম দিতে হবে।</p>}
       {product.pre && product.preNote && <p className="text-sm text-amber-800 bg-amber-50 rounded-lg px-3 py-2">{product.preNote}</p>}
       {needPick && <p className="text-sm text-amber-700">অর্ডার করতে একটি ভ্যারিয়েন্ট বাছাই করুন।</p>}
       <div className={`grid ${o?.full ? "grid-cols-1" : "grid-cols-2"} gap-3 ${o?.sticky ? "max-md:fixed max-md:bottom-[var(--bn,0px)] max-md:inset-x-0 max-md:z-40 max-md:bg-white max-md:p-3 max-md:border-t max-md:shadow-[0_-4px_12px_rgba(0,0,0,.06)]" : ""}`}>

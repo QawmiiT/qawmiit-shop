@@ -1,4 +1,44 @@
 {
-  "node": {},
+  "node": {
+    "805d2cb459ddc8cbd01ff2703578cb1a1324c4c610": {
+      "workers": {
+        "app/api/upload/route": {
+          "moduleId": 50845,
+          "async": false,
+          "durability": "c680b20108e48ae3590f290a1f558923"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts",
+      "durability": {
+        "c680b20108e48ae3590f290a1f558923": {
+          "codeHash": "18ea1b7792fbebf7c0f0a9cbb33a0c18",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    }
+  },
   "edge": {}
 }

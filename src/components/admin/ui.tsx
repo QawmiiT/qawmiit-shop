@@ -19,8 +19,8 @@ export function Panel({ title, children, className = "" }: { title?: string; chi
   );
 }
 
-export function StatusBadge({ status }: { status: string }) {
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_COLOR[status] ?? "bg-slate-100"}`}>{STATUS_LABEL[status] ?? status}</span>;
+export function StatusBadge({ status, label }: { status: string; label?: Record<string, string> }) {
+  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_COLOR[status] ?? "bg-slate-100"}`}>{label?.[status] ?? STATUS_LABEL[status] ?? status}</span>;
 }
 
 export function Stat({ label, value, sub, icon: Icon }: { label: string; value: React.ReactNode; sub?: React.ReactNode; icon?: React.ComponentType<{ size?: number; className?: string }> }) {

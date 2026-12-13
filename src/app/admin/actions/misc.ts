@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { q } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
 import { bool, done, dt, int, list, saveSectionFromForm, str, strOrNull, uniqueSlug } from "@/lib/admin";
-import { loadSettings, type Settings } from "@/lib/settings";
+import { loadSettings, saveSettingsSection, type Settings } from "@/lib/settings";
 import { normalizePhone, slugify } from "@/lib/format";
 import { sendSms } from "@/lib/integrations/messaging";
 
@@ -62,9 +62,10 @@ export async function saveOffer(form: FormData) {
     str(form, "type"), title, str(form, "type") === "combo" ? slugify(title) + "-" + Date.now().toString(36) : null,
     form.getAll("product_ids").map(Number).filter(Boolean), str(form, "discount_type") || "percent", int(form, "discount_value") ?? 0,
     int(form, "combo_price"), dt(form, "starts_at"), dt(form, "ends_at"), bool(form, "active"),
+    { banner: list(form, "banner")[0] ?? "", link: str(form, "link"), serial: int(form, "serial") ?? undefined },
   ];
-  if (id) await q("UPDATE offers SET type=$1, title=$2, product_ids=$4, discount_type=$5, discount_value=$6, combo_price=$7, starts_at=$8, ends_at=$9, active=$10 WHERE id=$11", [...args, id]);
-  else await q("INSERT INTO offers(type, title, slug, product_ids, discount_type, discount_value, combo_price, starts_at, ends_at, active) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)", args);
+  if (id) await q("UPDATE offers SET type=$1, title=$2, product_ids=$4, discount_type=$5, discount_value=$6, combo_price=$7, starts_at=$8, ends_at=$9, active=$10, config=$11 WHERE id=$12", [...args, id]);
+  else await q("INSERT INTO offers(type, title, slug, product_ids, discount_type, discount_value, combo_price, starts_at, ends_at, active, config) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)", args);
   done("offers", "products");
 }
 export async function deleteOffer(form: FormData) {
@@ -85,8 +86,8 @@ export async function saveLanding(form: FormData) {
   } catch {}
   const args = [title, slug, int(form, "product_id"), JSON.stringify(blocks), strOrNull(form, "theme_color"), bool(form, "active")];
   let lid = id;
-  if (id) await q("UPDATE landing_pages SET title=$1, slug=$2, product_id=$3, blocks=$4, theme_color=$5, active=$6 WHERE id=$7", [...args, id]);
-  else lid = (await q<{ id: number }>("INSERT INTO landing_pages(title, slug, product_id, blocks, theme_color, active) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", args))[0].id;
+  if (id) await q("UPDATE landing_pages SET title=$1, slug=$2, product_id=$3, blocks=$4, theme_color=$5, active=$6, footer_products=$7 WHERE id=$8", [...args, bool(form, "footer_products"), id]);
+  else lid = (await q<{ id: number }>("INSERT INTO landing_pages(title, slug, product_id, blocks, theme_color, active, footer_products) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id", [...args, bool(form, "footer_products")]))[0].id;
   done("landing", `landing-${slug}`);
   redirect(`/admin/landing/${lid}?saved=1`);
 }
@@ -143,7 +144,14 @@ export async function deleteZone(form: FormData) {
 export async function saveSettings(form: FormData) {
   const perm = str(form, "perm") || "settings";
   await requireAdmin(perm);
-  for (const s of list(form, "sections")) await saveSectionFromForm(s as keyof Settings, form);
+  // A non-settings permission may only save the sections its own pages use.
+  const allowed: Record<string, string[]> = {
+    orders: ["autocall"], employees: ["backend"], marketing: ["discounts", "marketing", "seo", "sms"], website: ["sf", "store", "theme", "seo", "popup"],
+  };
+  for (const s of list(form, "sections")) {
+    if (perm !== "settings" && !allowed[perm]?.includes(s)) await requireAdmin("settings");
+    await saveSectionFromForm(s as keyof Settings, form);
+  }
 }
 
 /* ---------- SMS campaign ---------- */
@@ -192,12 +200,13 @@ export async function saveEmployee(form: FormData) {
   const phone = normalizePhone(str(form, "phone")) || str(form, "phone");
   const perms = form.getAll("permissions").map(String);
   const pw = str(form, "password");
+  const extra = [strOrNull(form, "designation"), list(form, "photo")[0] ?? null, Math.max(0, int(form, "commission") ?? 0)];
   if (id) {
-    await q("UPDATE admins SET name=$1, phone=$2, email=$3, role=$4, permissions=$5, active=$6 WHERE id=$7", [str(form, "name"), phone, strOrNull(form, "email"), role, perms, bool(form, "active"), id]);
+    await q("UPDATE admins SET name=$1, phone=$2, email=$3, role=$4, permissions=$5, active=$6, designation=$7, photo=$8, commission=$9 WHERE id=$10", [str(form, "name"), phone, strOrNull(form, "email"), role, perms, bool(form, "active"), ...extra, id]);
     if (pw) await q("UPDATE admins SET password_hash=$1 WHERE id=$2", [await bcrypt.hash(pw, 10), id]);
   } else {
     if (pw.length < 6) throw new Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষর");
-    await q("INSERT INTO admins(name, phone, email, password_hash, role, permissions, active) VALUES ($1,$2,$3,$4,$5,$6,$7)", [str(form, "name"), phone, strOrNull(form, "email"), await bcrypt.hash(pw, 10), role, perms, bool(form, "active")]);
+    await q("INSERT INTO admins(name, phone, email, password_hash, role, permissions, active, designation, photo, commission) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)", [str(form, "name"), phone, strOrNull(form, "email"), await bcrypt.hash(pw, 10), role, perms, bool(form, "active"), ...extra]);
   }
   done();
 }
@@ -206,4 +215,12 @@ export async function deleteEmployee(form: FormData) {
   if (int(form, "id") === me.id) return;
   await q("UPDATE admins SET active=false WHERE id=$1 AND role <> 'owner'", [int(form, "id")]);
   done();
+}
+
+/** Landing page list: use a landing page as the site's home page (slug), or "" for the normal home page. */
+export async function setLandingHome(slug: string) {
+  await requireAdmin("marketing");
+  const sf = (await loadSettings()).sf as Record<string, Record<string, unknown>>;
+  await saveSettingsSection("sf", { ...sf, home: { ...sf.home, landingHome: slug } });
+  done("settings", "landing");
 }

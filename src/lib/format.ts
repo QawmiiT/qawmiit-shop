@@ -46,6 +46,11 @@ export const ORDER_STATUSES = [
   "returned",
   "lost",
   "fake",
+  "custom1",
+  "custom2",
+  "custom3",
+  "custom4",
+  "custom5",
   "trash",
 ] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -63,8 +68,23 @@ export const STATUS_LABEL: Record<string, string> = {
   returned: "Return",
   lost: "Lost",
   fake: "Fake",
+  custom1: "Custom 1",
+  custom2: "Custom 2",
+  custom3: "Custom 3",
+  custom4: "Custom 4",
+  custom5: "Custom 5",
   trash: "Delete",
 };
+
+export const CUSTOM_STATUSES = ["custom1", "custom2", "custom3", "custom4", "custom5"];
+
+/** Status list and labels with the shop's own custom statuses (Backend Customize). Unnamed custom statuses are hidden. */
+export function statusSet(custom: Record<string, string> | undefined) {
+  const label: Record<string, string> = { ...STATUS_LABEL };
+  for (const k of CUSTOM_STATUSES) if (custom?.[k]?.trim()) label[k] = custom[k].trim();
+  const list = ORDER_STATUSES.filter((s) => !CUSTOM_STATUSES.includes(s) || custom?.[s]?.trim());
+  return { list, label };
+}
 
 /** Statuses that put the items back in stock. */
 export const RESTOCK_STATUSES = ["cancelled", "returned", "fake", "trash"];
@@ -83,6 +103,11 @@ export const STATUS_COLOR: Record<string, string> = {
   lost: "bg-stone-200 text-stone-700",
   fake: "bg-red-200 text-red-800",
   trash: "bg-slate-300 text-slate-600",
+  custom1: "bg-teal-100 text-teal-800",
+  custom2: "bg-lime-100 text-lime-800",
+  custom3: "bg-pink-100 text-pink-800",
+  custom4: "bg-yellow-100 text-yellow-800",
+  custom5: "bg-blue-100 text-blue-800",
 };
 
 /** timestamptz → value for <input type="datetime-local"> in Dhaka time. */

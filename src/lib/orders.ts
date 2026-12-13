@@ -1,5 +1,6 @@
 import "server-only";
 import { zoneCharge, type ShipZone } from "./shipping";
+import { unitAdvance, isOutsideDhaka } from "./advance";
 import { randomUUID } from "crypto";
 import { after } from "next/server";
 import { z } from "zod";
@@ -86,8 +87,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
 
   // Load products & variants; prices are always computed on the server.
   const pids = [...new Set(input.items.map((i) => i.productId))];
-  const products = await q<{ id: number; name: string; price: number; sale_price: number | null; cost_price: number | null; stock: number; free_shipping: boolean; is_digital: boolean; track_inventory: boolean; availability: string; weight: number | null; delivery_type: string }>(
-    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital, track_inventory, availability, weight, delivery_type FROM products WHERE id IN ($1) AND active",
+  const products = await q<{ id: number; name: string; price: number; sale_price: number | null; cost_price: number | null; stock: number; free_shipping: boolean; is_digital: boolean; track_inventory: boolean; availability: string; weight: number | null; delivery_type: string; advance_type: string | null; advance_value: number | null }>(
+    "SELECT id, name, price, sale_price, cost_price, stock, free_shipping, is_digital, track_inventory, availability, weight, delivery_type, advance_type, advance_value FROM products WHERE id IN ($1) AND active",
     [pids],
   );
   const vids = input.items.map((i) => i.variantId).filter(Boolean) as number[];
@@ -110,7 +111,7 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     const base = v ? { price: v.price ?? p.price, sale_price: v.sale_price ?? (v.price ? null : p.sale_price) } : p;
     const price = flash(p.id, effectivePrice(base));
     return { productId: p.id, variantId: v?.id ?? null, name: p.name, variantName: v?.name ?? null, price, cost: p.cost_price, qty: i.qty, total: price * i.qty, freeShipping: p.free_shipping, tracked,
-      kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) * i.qty : 0 };
+      kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) * i.qty : 0, adv: unitAdvance(p.advance_type, p.advance_value, price) * i.qty };
   });
   // Bundle: the customer fills a box from the bundle's products and pays one fixed price.
   if (input.bundleId) {
@@ -161,6 +162,11 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   const freeShip = ctx.source === "pos" || couponFreeShip || allFree || (s.checkout.freeShippingOver > 0 && subtotal >= s.checkout.freeShippingOver);
   const shipping = freeShip ? 0 : zoneCharge(zone, lines.reduce((a, l) => a + l.kg, 0));
   const total = Math.max(0, subtotal + shipping - discount);
+  const advance = ctx.source === "pos" || ctx.adminId ? 0 : Math.min(
+    lines.reduce((a, l) => a + l.adv, 0) + (s.checkout.advanceForOutsideDhaka > 0 && isOutsideDhaka(zone?.name) ? s.checkout.advanceForOutsideDhaka : 0),
+    total,
+  );
+  if (advance > 0 && input.paymentMethod === "cod" && !input.trx?.trim()) throw new OrderError(`${advance} টাকা অগ্রিম পাঠিয়ে Transaction ID দিন`);
 
   const fraud = await fraudReport(phone, s.fraud.minSuccessRate);
   if (!ctx.skipFraud && s.fraud.enabled && s.fraud.blockOnHighRisk && fraud.risk === "high")
@@ -190,8 +196,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     const cust = await c.query<{ id: number }>("SELECT id FROM customers WHERE phone = $1", [phone]);
     await c.query(
       `INSERT INTO orders(id, order_no, customer_id, name, phone, address, district, zone_id, note, subtotal, shipping, discount, total, paid,
-         payment_method, payment_status, payment_trx, status, coupon_code, source, landing_id, ip, user_agent, fraud, duplicate_of, assigned_to)
-       VALUES ($1,$2,$3,$4,$5,$6,$26,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
+         payment_method, payment_status, payment_trx, status, coupon_code, source, landing_id, ip, user_agent, fraud, duplicate_of, assigned_to, advance)
+       VALUES ($1,$2,$3,$4,$5,$6,$26,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$27)`,
       [
         id, orderNo, cust.rows[0].id, input.name, phone, input.address, zone?.id ?? null, input.note || null, subtotal, shipping, discount, total,
         ctx.source === "pos" ? total : 0,
@@ -200,7 +206,7 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
         input.trx || null,
         ctx.status ?? (ctx.source === "pos" ? "delivered" : duplicateOf || holdForCall ? "hold" : defaultStatus),
         couponCode, ctx.source ?? (input.landingId ? "landing" : "web"), input.landingId ?? null, ip, ctx.ua ?? null,
-        JSON.stringify(fraud), duplicateOf, assignee, input.district || null,
+        JSON.stringify(fraud), duplicateOf, assignee, input.district || null, advance,
       ],
     );
     for (const l of lines) {
@@ -225,7 +231,7 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
       await sendSms(s, phone, fillTemplate(s.sms.templates.placed, { name: input.name, order: order.orderNo, total, store: s.store.name }));
     if (ctx.source !== "pos")
       await sendCapiEvent(s, { name: "Purchase", eventId, url: ctx.url, ip, ua: ctx.ua, phone, firstName: input.name, fbp: input.fbp, fbc: input.fbc, value: total, contentIds: pids.map(String) });
-    if (online && (s.autocall.onOrder || holdForCall)) await placeCall(s, { id: order.id, orderNo: order.orderNo, phone, total });
+    if (online && (s.autocall.onOrder || holdForCall)) await placeCall(s, { id: order.id, orderNo: order.orderNo, phone, total, name: input.name });
     await emailStore(
       s,
       `নতুন অর্ডার #${order.orderNo} - ${total} টাকা`,
