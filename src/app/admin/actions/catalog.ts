@@ -17,14 +17,14 @@ const PRODUCT_COLS = [
   "name", "slug", "sku", "category_id", "brand_id", "short_desc", "description", "price", "sale_price", "cost_price", "stock", "low_stock_alert",
   "images", "video_url", "tags", "is_digital", "featured", "active", "free_shipping", "seo_title", "seo_desc",
   "unit", "weight", "item_condition", "availability", "preorder_note", "extra_categories", "video_position", "discount_type", "discount_value",
-  "delivery_type", "offers", "hot_deal", "special_deal", "is_latest", "track_inventory",
+  "delivery_type", "offers", "hot_deal", "special_deal", "is_latest", "track_inventory", "advance_type", "advance_value",
 ];
 
 const pick = (v: string, ok: string[], d: string) => (ok.includes(v) ? v : d);
 
 export async function saveProduct(form: FormData) {
-  await requireAdmin("products");
   const id = int(form, "id");
+  await requireAdmin(id ? "products:edit" : "products:add");
   const name = str(form, "name");
   const slug = await uniqueSlug("products", slugify(str(form, "slug") || name), id);
   const price = int(form, "price") ?? 0;
@@ -42,6 +42,7 @@ export async function saveProduct(form: FormData) {
     pick(str(form, "discount_type"), ["flat", "percent"], "") || null, int(form, "discount_value"),
     delivery, [1, 2, 3].map((n) => str(form, `offer${n}`)).filter(Boolean), bool(form, "hot_deal"), bool(form, "special_deal"), bool(form, "is_latest"),
     !form.has("track_inventory:present") || bool(form, "track_inventory"),
+    pick(str(form, "advance_type"), ["flat", "percent"], "") || null, int(form, "advance_value"),
   ];
   const variants = str(form, "variants")
     .split("\n")
@@ -81,7 +82,7 @@ export async function saveProduct(form: FormData) {
 }
 
 export async function deleteProduct(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:delete");
   await q("DELETE FROM products WHERE id=$1", [int(form, "id")]);
   done("products");
   redirect("/admin/products");
@@ -94,7 +95,7 @@ export async function duplicateProduct(form: FormData) {
 }
 
 async function copyProduct(id: number | null) {
-  await requireAdmin("products");
+  await requireAdmin("products:add");
   const cols = PRODUCT_COLS.filter((c) => !["name", "slug", "active"].includes(c)).join(", ");
   const newId = await tx(async (c) => {
     const r = await c.query<{ id: number }>(
@@ -117,7 +118,7 @@ export async function duplicateFromList(id: number) {
 
 /** Product list: inline price / offer price edit. */
 export async function quickPrice(id: number, form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   const price = int(form, "price");
   if (price == null) return;
   const sale = int(form, "sale_price");
@@ -128,14 +129,14 @@ export async function quickPrice(id: number, form: FormData) {
 const FLAGS = ["hot_deal", "special_deal", "is_latest", "track_inventory", "active", "featured"];
 /** Product list: toggle a tag / switch. */
 export async function toggleProductFlag(id: number, flag: string) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   if (!FLAGS.includes(flag)) return;
   await q(`UPDATE products SET ${flag} = NOT ${flag}, updated_at=now() WHERE id=$1`, [id]);
   done("products");
 }
 
 export async function quickStock(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   const vid = int(form, "variant_id");
   if (vid) {
     await q("UPDATE product_variants SET stock=$1 WHERE id=$2", [int(form, "stock") ?? 0, vid]);
@@ -147,7 +148,7 @@ export async function quickStock(form: FormData) {
 }
 
 export async function saveCategory(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   const id = int(form, "id");
   const name = str(form, "name");
   const args = [name, await uniqueSlug("categories", slugify(str(form, "slug") || name), id), int(form, "parent_id"), strOrNull(form, "image"), int(form, "sort") ?? 0, bool(form, "active")];
@@ -157,13 +158,13 @@ export async function saveCategory(form: FormData) {
 }
 
 export async function deleteCategory(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:delete");
   await q("DELETE FROM categories WHERE id=$1", [int(form, "id")]);
   done("categories", "products");
 }
 
 export async function saveBrand(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   const id = int(form, "id");
   const name = str(form, "name");
   const args = [name, slugify(str(form, "slug") || name), strOrNull(form, "logo")];
@@ -173,13 +174,13 @@ export async function saveBrand(form: FormData) {
 }
 
 export async function deleteBrand(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:delete");
   await q("DELETE FROM brands WHERE id=$1", [int(form, "id")]);
   done("products");
 }
 
 export async function moderateReview(form: FormData) {
-  await requireAdmin("products");
+  await requireAdmin("products:edit");
   const id = int(form, "id");
   if (str(form, "op") === "delete") await q("DELETE FROM reviews WHERE id=$1", [id]);
   else await q("UPDATE reviews SET approved = NOT approved WHERE id=$1", [id]);

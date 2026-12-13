@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { q, one } from "@/lib/db";
 import { tk } from "@/lib/format";
 import { PageHead, Panel, Stat, StatusBadge } from "@/components/admin/ui";
+import { LiveRefresh } from "@/components/admin/live-refresh";
 
 export const metadata = { title: "ড্যাশবোর্ড" };
 
@@ -32,6 +33,24 @@ export default async function Dashboard() {
       WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status NOT IN ('cancelled','returned','fake','trash','lost') GROUP BY 1 ORDER BY v DESC LIMIT 6`),
     q<{ name: string; phone: string; total_spent: number; total_orders: number }>("SELECT name, phone, total_spent, total_orders FROM customers ORDER BY total_spent DESC LIMIT 5"),
   ]);
+  const [brk, districts, staff, calls, carts] = await Promise.all([
+    one<{ gross: number; discount: number; delivery: number; returns: number; cancelled: number }>(`SELECT
+        COALESCE(sum(CASE WHEN status NOT IN ('cancelled','fake','trash') THEN subtotal END),0) gross,
+        COALESCE(sum(CASE WHEN status NOT IN ('cancelled','fake','trash') THEN discount END),0) discount,
+        COALESCE(sum(CASE WHEN status NOT IN ('cancelled','fake','trash') THEN shipping END),0) delivery,
+        COALESCE(sum(CASE WHEN status IN ('returned','lost') THEN total END),0) returns,
+        COALESCE(sum(CASE WHEN status IN ('cancelled','fake') THEN total END),0) cancelled
+      FROM orders WHERE created_at > now() - INTERVAL 30 DAY`),
+    q<{ district: string; n: number; v: number }>(`SELECT district, count(*) n, sum(total) v FROM orders
+      WHERE district IS NOT NULL AND district <> '' AND status NOT IN ('cancelled','fake','trash') AND created_at > now() - INTERVAL 30 DAY GROUP BY district ORDER BY n DESC LIMIT 5`),
+    q<{ name: string; n: number; d: number }>(`SELECT a.name, count(o.id) n, COUNT(CASE WHEN o.status='delivered' THEN 1 END) d FROM orders o JOIN admins a ON a.id=o.assigned_to
+      WHERE o.created_at > now() - INTERVAL 30 DAY AND o.status <> 'trash' GROUP BY a.id, a.name ORDER BY d DESC, n DESC LIMIT 5`),
+    one<{ total: number; confirmed: number; service: number; no_answer: number }>(`SELECT count(*) total, COUNT(CASE WHEN status='confirmed' THEN 1 END) confirmed,
+      COUNT(CASE WHEN status='service' THEN 1 END) service, COUNT(CASE WHEN status='no_answer' THEN 1 END) no_answer FROM call_logs WHERE created_at > now() - INTERVAL 30 DAY`),
+    one<{ total: number; converted: number }>(`SELECT count(*) total, COUNT(CASE WHEN status='converted' THEN 1 END) converted FROM incomplete_orders WHERE created_at > now() - INTERVAL 30 DAY`),
+  ]);
+  const abandon = carts?.total ? Math.round(((carts.total - carts.converted) / carts.total) * 100) : 0;
+  const net = (brk?.gross ?? 0) - (brk?.discount ?? 0) - (brk?.returns ?? 0) + (brk?.delivery ?? 0);
   const recent = await q<{ id: number; order_no: string; name: string; total: number; status: string }>("SELECT id, order_no, name, total, status FROM orders ORDER BY id DESC LIMIT 8");
   const max = Math.max(1, ...days.map((d) => d.v));
   const pct = (a: number, b?: number) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
@@ -39,6 +58,7 @@ export default async function Dashboard() {
   return (
     <div className="space-y-5">
       <PageHead title="ড্যাশবোর্ড" icon={LayoutDashboard}>
+        <LiveRefresh />
         <Link href="/admin/orders/new" className="btn btn-brand">+ নতুন অর্ডার</Link>
       </PageHead>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -75,6 +95,37 @@ export default async function Dashboard() {
             <p className="flex justify-between"><span className="flex items-center gap-1"><TrendingUp size={14} /> গ্রস প্রফিট (ডেলিভারড)</span><b>{tk(profit?.p)}</b></p>
             <p className="flex justify-between"><span>খরচ</span><b className="text-rose-600">-{tk(expense?.e)}</b></p>
             <p className="flex justify-between text-base"><span>নেট প্রফিট</span><b>{tk((profit?.p ?? 0) - (expense?.e ?? 0))}</b></p>
+          </div>
+        </Panel>
+      </div>
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <Panel title="সেলস ব্রেকডাউন (৩০ দিন)">
+          <div className="text-sm space-y-1">
+            <p className="flex justify-between"><span>গ্রস সেল</span><b>{tk(brk?.gross)}</b></p>
+            <p className="flex justify-between"><span>ডিসকাউন্ট</span><b className="text-rose-600">-{tk(brk?.discount)}</b></p>
+            <p className="flex justify-between"><span>রিটার্ন / লস্ট</span><b className="text-rose-600">-{tk(brk?.returns)}</b></p>
+            <p className="flex justify-between"><span>ডেলিভারি চার্জ</span><b>+{tk(brk?.delivery)}</b></p>
+            <p className="flex justify-between border-t pt-1 text-base"><span>নেট সেল</span><b>{tk(net)}</b></p>
+            <p className="flex justify-between text-xs text-slate-500"><span>ক্যানসেল / ফেক</span><span>{tk(brk?.cancelled)}</span></p>
+          </div>
+        </Panel>
+        <Panel title="কাস্টমার ইনসাইট">
+          <div className="text-sm space-y-1">
+            <p className="flex justify-between"><span>রিটার্নিং কাস্টমার</span><b>{insight?.ret ?? 0}%</b></p>
+            <p className="flex justify-between"><span>গড় অর্ডার ভ্যালু</span><b>{tk(insight?.aov)}</b></p>
+            <p className="flex justify-between"><span>কার্ট অ্যাবানডনমেন্ট</span><b>{abandon}%</b></p>
+            <p className="flex justify-between text-xs text-slate-500"><span>ইনকমপ্লিট / কনভার্টেড</span><span>{carts?.total ?? 0} / {carts?.converted ?? 0}</span></p>
+          </div>
+        </Panel>
+        <Panel title="টপ জেলা (৩০ দিন)">
+          {districts.length ? <ul className="text-sm space-y-1">{districts.map((d) => <li key={d.district} className="flex justify-between gap-2"><span className="line-clamp-1">{d.district}</span><span className="shrink-0">{d.n} টি · {tk(d.v)}</span></li>)}</ul> : <p className="text-sm text-slate-500">ডাটা নেই</p>}
+        </Panel>
+        <Panel title="টপ এমপ্লয়ী (৩০ দিন)">
+          {staff.length ? <ul className="text-sm space-y-1">{staff.map((e) => <li key={e.name} className="flex justify-between gap-2"><span className="line-clamp-1">{e.name}</span><span className="shrink-0">{e.d} ডেলিভারড / {e.n}</span></li>)}</ul> : <p className="text-sm text-slate-500">অ্যাসাইন করা অর্ডার নেই</p>}
+          <div className="mt-3 pt-3 border-t text-sm space-y-1">
+            <p className="font-semibold">অটো কল রিপোর্ট</p>
+            <p className="flex justify-between"><span>মোট কল</span><b>{calls?.total ?? 0}</b></p>
+            <p className="flex justify-between"><span>কনফার্ম / সার্ভিস / ধরেনি</span><b>{calls?.confirmed ?? 0} / {calls?.service ?? 0} / {calls?.no_answer ?? 0}</b></p>
           </div>
         </Panel>
       </div>

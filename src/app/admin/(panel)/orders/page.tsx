@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ShoppingBag, Copy, RefreshCw, Search, Users, CalendarDays, Truck, Phone, MapPin } from "lucide-react";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, can } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { loadSettings } from "@/lib/settings";
 import { ENABLED_COURIERS } from "@/lib/integrations/couriers";
 import { courierCheckConfigured, type CourierReport } from "@/lib/integrations/courier-report";
-import { ORDER_STATUSES, STATUS_LABEL, fmtDate, tk } from "@/lib/format";
+import { statusSet, fmtDate, tk } from "@/lib/format";
 import { PageHead, Pager, Empty } from "@/components/admin/ui";
 import { SelectAll } from "@/components/admin/select-all";
 import { FraudBadge } from "@/components/admin/fraud-badge";
@@ -50,6 +50,8 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
   const emp = String(sp.emp || "");
   const page = Math.max(1, Number(sp.page) || 1);
   const s = await loadSettings();
+  const { list: ORDER_STATUSES, label: STATUS_LABEL } = statusSet(s.backend.customStatus);
+  const canEdit = can(admin, "orders:edit") && (admin.role !== "staff" || s.backend.staffOrderEdit);
 
   // filters shared by the list and the tab counts (everything except status)
   const base: string[] = [];
@@ -183,7 +185,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
                     </td>
                     <td className="text-xs max-w-64">{o.items}</td>
                     <td className="whitespace-nowrap font-semibold">{tk(o.total)}<p className="text-xs font-normal text-slate-500">{o.payment_method} · {o.payment_status}</p></td>
-                    <td><RowStatus key={o.status} id={o.id} status={o.status} /></td>
+                    <td><RowStatus key={o.status} id={o.id} status={o.status} list={ORDER_STATUSES} label={STATUS_LABEL} disabled={!canEdit} /></td>
                     <td className="text-xs">{o.courier ? <>{o.courier}<br />{o.courier_tracking}</> : "—"}</td>
                   </tr>
                 ))}

@@ -5,14 +5,15 @@ import { q } from "@/lib/db";
 import { toLocalInput } from "@/lib/format";
 import { PageHead, Panel } from "@/components/admin/ui";
 import { Submit } from "@/components/admin/submit";
+import { ImageInput } from "@/components/admin/image-input";
 import { saveOffer, deleteOffer } from "../../actions/misc";
 
 export const metadata = { title: "অফার" };
-type O = { id: number; type: string; title: string; product_ids: number[]; discount_type: string; discount_value: number; combo_price: number | null; starts_at: string | null; ends_at: string | null; active: boolean };
+type O = { id: number; type: string; title: string; product_ids: number[]; discount_type: string; discount_value: number; combo_price: number | null; starts_at: string | null; ends_at: string | null; active: boolean; config: { banner?: string; link?: string; serial?: number } };
 
 export default async function Page() {
   await requireAdmin("marketing");
-  const [rows, products] = await Promise.all([q<O>("SELECT * FROM offers ORDER BY id DESC"), q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000")]);
+  const [rows, products] = await Promise.all([q<O>("SELECT * FROM offers ORDER BY COALESCE(JSON_VALUE(config, '$.serial'), 999) + 0, id DESC"), q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000")]);
   return (
     <div className="space-y-4">
       <PageHead title="অফার ম্যানেজমেন্ট" icon={Zap} />
@@ -37,6 +38,9 @@ export default async function Page() {
             </div>
             <div><label className="label">শুরু</label><input name="starts_at" type="datetime-local" defaultValue={toLocalInput(o?.starts_at)} className="input" /></div>
             <div><label className="label">শেষ *</label><input name="ends_at" type="datetime-local" defaultValue={toLocalInput(o?.ends_at)} className="input" required /></div>
+            <div className="sm:col-span-3"><ImageInput name="banner" multiple={false} label="ব্যানার (1400 x 550)" defaultValue={o?.config?.banner ? [o.config.banner] : []} /></div>
+            <div className="sm:col-span-2"><label className="label">ব্যানার লিংক</label><input name="link" defaultValue={o?.config?.link ?? ""} className="input" placeholder="/products বা /category/..." /></div>
+            <div><label className="label">সিরিয়াল</label><input name="serial" type="number" defaultValue={o?.config?.serial ?? ""} className="input" /></div>
             <label className="flex items-center gap-2 pb-2"><input type="checkbox" name="active" defaultChecked={o?.active ?? true} /> চালু</label>
             <Submit className="btn btn-brand py-2">{o ? "আপডেট" : "তৈরি করুন"}</Submit>
           </form>

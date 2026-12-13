@@ -22,6 +22,7 @@ export default async function Page() {
             <span />
             <SText name="checkout.minOrder" label="সর্বনিম্ন অর্ডার (৳)" value={c.minOrder} type="number" />
             <SText name="checkout.freeShippingOver" label="এত টাকার বেশি হলে ফ্রি ডেলিভারি (০ = বন্ধ)" value={c.freeShippingOver} type="number" />
+            <SText name="checkout.advanceForOutsideDhaka" label="ঢাকার বাইরে অগ্রিম ডেলিভারি চার্জ ৳ (০ = বন্ধ)" value={c.advanceForOutsideDhaka} type="number" hint="প্রোডাক্ট অনুযায়ী অগ্রিম সেট করুন প্রোডাক্ট এডিট পেজে।" />
             <SText name="checkout.duplicateWindowHours" label="ডুপ্লিকেট অর্ডার চেক (ঘণ্টা)" value={c.duplicateWindowHours} type="number" />
             <div className="sm:col-span-2"><SText name="checkout.orderSuccessMessage" label="অর্ডার সফল মেসেজ" value={c.orderSuccessMessage} textarea /></div>
           </div>

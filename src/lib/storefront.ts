@@ -102,6 +102,7 @@ export const SF_TABS: SfTab[] = [
       {
         title: "Sticky Contact Bar",
         fields: [
+          { k: "landingHome", label: "হোমপেজে ল্যান্ডিং পেজ (স্লাগ)", t: "text", d: "", hint: "ল্যান্ডিং পেজ লিস্ট থেকে Set as Home চাপুন। খালি = সাধারণ হোমপেজ।" },
           { k: "contactBar", label: "Sticky Contact Bar চালু", t: "bool", d: true },
           { k: "contactBarOpen", label: "By default Open", t: "bool", d: false },
           { k: "contactWhatsapp", label: "WhatsApp Number", t: "text", d: "" },

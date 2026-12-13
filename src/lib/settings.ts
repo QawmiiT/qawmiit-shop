@@ -107,6 +107,10 @@ export type Settings = {
     staffSeeOwnOnly: boolean; // staff only see orders assigned to them
     autoAssign: boolean; // new orders are assigned round-robin to active staff
     defaultStatus: string; // status for new web orders
+    customStatus: { custom1: string; custom2: string; custom3: string; custom4: string; custom5: string }; // own status names (empty = hidden)
+    staffOrderView: boolean; // staff can open order details
+    staffOrderEdit: boolean; // staff can change orders (status, info)
+    deviceApproval: boolean; // staff/manager need the owner's OK to log in from a new device
   };
   autocall: {
     enabled: boolean;
@@ -118,6 +122,10 @@ export type Settings = {
     storeName: string;
     callUrl: string; // provider API, placeholders {phone} {order} {total} {store} {callback}
     secret: string; // shared secret for the provider callback
+    welcomeText: string; // voice message read to the customer, {name} {order} {total} {store}
+    serviceText: string; // voice message before connecting to customer service
+    smsOnConfirm: boolean; // send an SMS when the customer presses 1
+    smsText: string;
   };
   integrations: { webhookUrl: string; webhookSecret: string; webhookEvents: string };
   /** Storefront Builder options (see lib/storefront.ts). */
@@ -199,8 +207,12 @@ export const DEFAULT_SETTINGS: Settings = {
   discounts: { enabled: false, tiers: "2000 | 100 | fixed\n5000 | 5 | percent" },
   popup: { enabled: false, title: "", text: "", image: "", link: "", delaySeconds: 5 },
   seo: { title: "", description: "", keywords: "", ogImage: "" },
-  backend: { requireDistrict: false, emailNotify: false, notifyEmail: "", autoInCourier: true, staffSeeOwnOnly: false, autoAssign: false, defaultStatus: "pending" },
-  autocall: { enabled: false, onOrder: true, fakeOrderCheck: false, serviceNumber: "", confirmStatus: "confirmed", buttonMode: "1and2", storeName: "", callUrl: "", secret: "" },
+  backend: { requireDistrict: false, emailNotify: false, notifyEmail: "", autoInCourier: true, staffSeeOwnOnly: false, autoAssign: false, defaultStatus: "pending",
+    customStatus: { custom1: "", custom2: "", custom3: "", custom4: "", custom5: "" }, staffOrderView: true, staffOrderEdit: true, deviceApproval: false },
+  autocall: { enabled: false, onOrder: true, fakeOrderCheck: false, serviceNumber: "", confirmStatus: "confirmed", buttonMode: "1and2", storeName: "", callUrl: "", secret: "",
+    welcomeText: "আসসালামু আলাইকুম। {store} থেকে আপনার {total} টাকার অর্ডারটি কনফার্ম করতে ১ চাপুন, আমাদের প্রতিনিধির সাথে কথা বলতে ২ চাপুন।",
+    serviceText: "অনুগ্রহ করে অপেক্ষা করুন, আপনাকে আমাদের প্রতিনিধির সাথে সংযুক্ত করা হচ্ছে।",
+    smsOnConfirm: false, smsText: "প্রিয় {name}, আপনার অর্ডার #{order} কনফার্ম হয়েছে। ধন্যবাদ, {store}" },
   integrations: { webhookUrl: "", webhookSecret: "", webhookEvents: "order.created,order.status" },
   sf: SF_DEFAULTS,
   courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, bdcourierKey: "", smartposKey: "", steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },

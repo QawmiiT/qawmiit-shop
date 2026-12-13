@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { loadSettings } from "@/lib/settings";
-import { ORDER_STATUSES, STATUS_LABEL } from "@/lib/format";
+import { statusSet, CUSTOM_STATUSES } from "@/lib/format";
 import { PageHead, Panel } from "@/components/admin/ui";
 import { SettingsForm } from "@/components/admin/settings-form";
 import { SBool, SText, SSelect } from "@/components/admin/settings-fields";
@@ -12,6 +12,7 @@ export default async function Page() {
   await requireAdmin("settings");
   const s = await loadSettings();
   const b = s.backend;
+  const { list: ORDER_STATUSES, label: STATUS_LABEL } = statusSet(b.customStatus);
   return (
     <div>
       <PageHead title="Backend Customize" icon={SlidersHorizontal} />
@@ -24,6 +25,12 @@ export default async function Page() {
             <SSelect name="backend.defaultStatus" label="নতুন অর্ডারের স্ট্যাটাস" value={b.defaultStatus} options={ORDER_STATUSES.filter((x) => !["trash", "delivered", "lost", "fake"].includes(x)).map((x) => [x, STATUS_LABEL[x]])} />
           </div>
         </Panel>
+        <Panel title="Custom Order Status">
+          <p className="text-xs text-slate-500 mb-2">নিজের মতো ৫টি পর্যন্ত স্ট্যাটাস বানান। নাম দিলে অর্ডার পেজে ট্যাব ও ড্রপডাউনে দেখাবে, খালি রাখলে লুকানো থাকবে।</p>
+          <div className="grid sm:grid-cols-5 gap-3">
+            {CUSTOM_STATUSES.map((k, i) => <SText key={k} name={`backend.customStatus.${k}`} label={`Custom Status ${i + 1}`} value={b.customStatus[k as keyof typeof b.customStatus]} placeholder="যেমন: Call Not Received" />)}
+          </div>
+        </Panel>
         <Panel title="Order Notification (email)">
           <div className="grid sm:grid-cols-2 gap-3">
             <SBool name="backend.emailNotify" label="নতুন অর্ডারে ইমেইল পাঠান" value={b.emailNotify} />
@@ -34,6 +41,8 @@ export default async function Page() {
           <div className="grid sm:grid-cols-2 gap-3">
             <SBool name="backend.autoAssign" label="নতুন অর্ডার পালাক্রমে এমপ্লয়ীদের অটো অ্যাসাইন" value={b.autoAssign} />
             <SBool name="backend.staffSeeOwnOnly" label="স্টাফ শুধু নিজের অ্যাসাইন করা অর্ডার দেখবে" value={b.staffSeeOwnOnly} />
+            <SBool name="backend.staffOrderView" label="Allow Order View (স্টাফ অর্ডারের বিস্তারিত দেখতে পারবে)" value={b.staffOrderView} />
+            <SBool name="backend.staffOrderEdit" label="Allow Order Edit (স্টাফ অর্ডার এডিট/স্ট্যাটাস চেঞ্জ করতে পারবে)" value={b.staffOrderEdit} />
           </div>
         </Panel>
       </SettingsForm>

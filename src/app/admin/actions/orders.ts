@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { q, one, tx } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, requireOrderEdit } from "@/lib/auth";
 import { done, int, str } from "@/lib/admin";
 import { loadSettings } from "@/lib/settings";
 import { bookCourier, courierStatus } from "@/lib/integrations/couriers";
@@ -14,7 +14,7 @@ import { courierReport } from "@/lib/integrations/courier-report";
 const setStatus = (ids: number[], status: string, adminId: number | null) => setOrderStatus(ids, status, adminId);
 
 export async function changeStatus(form: FormData) {
-  const admin = await requireAdmin("orders");
+  const admin = await requireOrderEdit();
   await setStatus([int(form, "id")!], str(form, "status"), admin.id);
   done("products");
 }
@@ -31,7 +31,7 @@ export async function checkCourierPhone(phone: string) {
 }
 
 export async function bulkAction(form: FormData) {
-  const admin = await requireAdmin("orders");
+  const admin = await requireOrderEdit();
   const ids = form.getAll("ids").map(Number).filter(Boolean);
   const action = str(form, "action");
   if (!ids.length) return;
@@ -69,7 +69,7 @@ async function bookMany(ids: number[], courier: string, adminId: number) {
 }
 
 export async function sendToCourier(form: FormData) {
-  const admin = await requireAdmin("orders");
+  const admin = await requireOrderEdit();
   await bookMany([int(form, "id")!], str(form, "courier"), admin.id);
   done();
 }
@@ -91,7 +91,7 @@ export async function syncCourierStatus() {
 }
 
 export async function saveOrderInfo(form: FormData) {
-  const admin = await requireAdmin("orders");
+  const admin = await requireOrderEdit();
   const id = int(form, "id");
   await q(
     "UPDATE orders SET name=$1, phone=$2, address=$3, admin_note=$4, assigned_to=$5, shipping=$6, discount=$7, paid=$8, total=subtotal+$6-$7, updated_at=now() WHERE id=$9",
@@ -112,7 +112,7 @@ export type ManualOrderState = { error?: string; orderNo?: string } | null;
 /** Used by both "new manual order" and POS. */
 export async function adminCreateOrder(_: ManualOrderState, form: FormData): Promise<ManualOrderState> {
   const source = str(form, "source") === "pos" ? "pos" : "manual";
-  const admin = await requireAdmin(source === "pos" ? "pos" : "orders");
+  const admin = await requireAdmin(source === "pos" ? "pos" : "orders:add");
   try {
     const items = JSON.parse(str(form, "items") || "[]") as OrderInputT["items"];
     const r = await createOrder(

@@ -6,6 +6,7 @@ import type { Product } from "@/lib/catalog";
 import { getPublicSettings } from "@/lib/settings";
 import { sfReader, type SfReader } from "@/lib/storefront";
 import { CardButtons, type CardBtn } from "./card-buttons";
+import { unitAdvance } from "@/lib/advance";
 
 /** Stock the shopper can buy: unlimited for pre-order / untracked, 0 when marked out of stock. */
 function sellable(p: Product) {
@@ -87,7 +88,7 @@ export function ProductCard({ p, priority = false, o }: { p: Product; priority?:
       </Link>
       {o.btn.mode !== "none" && (
         <div className="px-3 pb-3">
-          <CardButtons p={{ id: p.id, name: p.name, slug: p.slug, price, image: p.images?.[0], hasVariants: !!Number(p.has_variants), stock: sellable(p), kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) : 0, free: !!p.free_shipping || p.delivery_type === "free" }} o={o.btn} />
+          <CardButtons p={{ id: p.id, name: p.name, slug: p.slug, price, image: p.images?.[0], hasVariants: !!Number(p.has_variants), stock: sellable(p), kg: p.delivery_type === "weight" ? Number(p.weight ?? 0) : 0, free: !!p.free_shipping || p.delivery_type === "free", adv: unitAdvance(p.advance_type, p.advance_value, price) }} o={o.btn} />
         </div>
       )}
     </div>

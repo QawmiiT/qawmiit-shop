@@ -6,7 +6,7 @@ import { q, one } from "@/lib/db";
 import { loadSettings } from "@/lib/settings";
 import { fraudReport } from "@/lib/fraud";
 import { ENABLED_COURIERS } from "@/lib/integrations/couriers";
-import { ORDER_STATUSES, STATUS_LABEL, fmtDate, tk } from "@/lib/format";
+import { statusSet, fmtDate, tk } from "@/lib/format";
 import { PageHead, Panel, StatusBadge, Field } from "@/components/admin/ui";
 import { FraudBadge } from "@/components/admin/fraud-badge";
 import { CourierReportBox } from "@/components/admin/courier-report";
@@ -16,15 +16,17 @@ import { changeStatus, checkCourier, saveOrderInfo, sendToCourier } from "../../
 import { addBlock } from "../../../actions/misc";
 
 export default async function OrderDetail({ params }: PageProps<"/admin/orders/[id]">) {
-  await requireAdmin("orders");
+  const admin = await requireAdmin("orders");
   const id = Number((await params).id);
   const o = await one<Record<string, never> & {
-    id: number; order_no: string; name: string; phone: string; address: string; note: string | null; admin_note: string | null; subtotal: number; shipping: number; discount: number; total: number; paid: number;
+    id: number; order_no: string; name: string; phone: string; address: string; note: string | null; admin_note: string | null; subtotal: number; shipping: number; discount: number; total: number; paid: number; advance: number;
     payment_method: string; payment_status: string; payment_trx: string | null; status: string; coupon_code: string | null; courier: string | null; courier_tracking: string | null; courier_status: string | null;
     assigned_to: number | null; source: string; ip: string | null; duplicate_of: number | null; created_at: string;
   }>("SELECT * FROM orders WHERE id=$1", [id]);
   if (!o) notFound();
   const s = await loadSettings();
+  const { list: ORDER_STATUSES, label: STATUS_LABEL } = statusSet(s.backend.customStatus);
+  if (admin.role === "staff" && !s.backend.staffOrderView) throw new Error("অর্ডারের বিস্তারিত দেখার অনুমতি বন্ধ আছে");
   const [items, logs, others, staff, fraud] = await Promise.all([
     q<{ name: string; variant_name: string | null; price: number; qty: number; total: number; product_id: number }>("SELECT * FROM order_items WHERE order_id=$1", [id]),
     q<{ action: string; note: string | null; created_at: string; admin: string | null }>("SELECT l.action, l.note, l.created_at, a.name admin FROM order_logs l LEFT JOIN admins a ON a.id=l.admin_id WHERE order_id=$1 ORDER BY l.id DESC", [id]),
@@ -38,7 +40,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
   return (
     <div className="space-y-4">
       <PageHead title={`অর্ডার #${o.order_no}`} icon={ShoppingBag}>
-        <StatusBadge status={o.status} />
+        <StatusBadge status={o.status} label={STATUS_LABEL} />
         <Link href={`/admin/invoices?ids=${o.id}`} className="btn btn-ghost"><Printer size={16} /> ইনভয়েস</Link>
       </PageHead>
       {o.duplicate_of && <p className="card p-3 bg-amber-50 border-amber-200 text-sm">⚠️ এটি সম্ভবত ডুপ্লিকেট অর্ডার। আগের অর্ডার: <Link className="text-brand font-semibold" href={`/admin/orders/${o.duplicate_of}`}>দেখুন</Link></p>}
@@ -64,6 +66,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
               <p className="flex justify-between"><span>ডেলিভারি</span><span>{tk(o.shipping)}</span></p>
               <p className="flex justify-between"><span>ডিসকাউন্ট {o.coupon_code && `(${o.coupon_code})`}</span><span>-{tk(o.discount)}</span></p>
               <p className="flex justify-between font-bold text-base border-t pt-1"><span>মোট</span><span>{tk(o.total)}</span></p>
+              {o.advance > 0 && <p className="flex justify-between text-sky-700"><span>অগ্রিম চাওয়া হয়েছে{o.payment_trx ? ` (TrxID ${o.payment_trx})` : ""}</span><span>{tk(o.advance)}</span></p>}
               <p className="flex justify-between"><span>পরিশোধিত</span><span>{tk(o.paid)}</span></p>
               <p className="flex justify-between font-semibold"><span>কালেক্ট করতে হবে</span><span>{tk(o.total - o.paid)}</span></p>
             </div>

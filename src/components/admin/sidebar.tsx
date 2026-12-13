@@ -15,7 +15,7 @@ export async function Sidebar() {
         <Link href="/" target="_blank" className="text-slate-400 hover:text-white" aria-label="সাইট দেখুন"><ExternalLink size={16} /></Link>
       </div>
       <nav className="flex-1 overflow-y-auto py-3 text-sm">
-        <NavTree allowed={admin.role === "owner" || admin.role === "manager" ? null : [...admin.permissions, "self"]} />
+        <NavTree allowed={admin.role === "owner" || admin.role === "manager" ? null : [...admin.permissions.filter((p) => !p.includes(":") || p.endsWith(":view")).map((p) => p.split(":")[0]), "self"]} />
       </nav>
       <form action={logout} className="border-t border-slate-800 p-3">
         <p className="text-xs text-slate-400 mb-2">{admin.name} · {admin.role}</p>

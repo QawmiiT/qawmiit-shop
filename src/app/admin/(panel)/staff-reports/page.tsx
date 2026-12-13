@@ -1,7 +1,8 @@
 import { ClipboardCheck } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/db";
-import { ORDER_STATUSES, STATUS_LABEL } from "@/lib/format";
+import { statusSet } from "@/lib/format";
+import { loadSettings } from "@/lib/settings";
 import { PageHead } from "@/components/admin/ui";
 import { PrintButton } from "@/components/admin/print-button";
 
@@ -14,13 +15,14 @@ export default async function Page({ searchParams }: PageProps<"/admin/staff-rep
   const from = String(sp.from || today);
   const to = String(sp.to || today);
   const type = String(sp.type || "");
-  const cols = ORDER_STATUSES.filter((s) => s !== "trash");
-  const rows = await q<Record<string, number> & { name: string; total: number }>(
-    `SELECT a.name, count(o.id) total, ${cols.map((s) => `COUNT(CASE WHEN o.status='${s}' THEN 1 END) \`${s}\``).join(", ")}
+  const { list, label: STATUS_LABEL } = statusSet((await loadSettings()).backend.customStatus);
+  const cols = list.filter((s) => s !== "trash");
+  const rows = await q<Record<string, number> & { name: string; total: number; commission: number }>(
+    `SELECT a.name, count(o.id) total, a.commission * COUNT(CASE WHEN o.status='delivered' THEN 1 END) commission, ${cols.map((s) => `COUNT(CASE WHEN o.status='${s}' THEN 1 END) \`${s}\``).join(", ")}
        FROM admins a JOIN orders o ON o.assigned_to = a.id
       WHERE DATE(CONVERT_TZ(o.created_at,'+00:00','+06:00')) BETWEEN $1 AND $2 AND o.status <> 'trash'
         AND ($3 = '' OR ($3 = 'admin' AND a.role IN ('owner','manager')) OR ($3 = 'employee' AND a.role = 'staff'))
-      GROUP BY a.id, a.name ORDER BY a.name`,
+      GROUP BY a.id, a.name, a.commission ORDER BY a.name`,
     [from, to, type],
   );
   const sum = (k: string) => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
@@ -37,10 +39,10 @@ export default async function Page({ searchParams }: PageProps<"/admin/staff-rep
       </form>
       <div className="card overflow-x-auto">
         <table className="admin">
-          <thead><tr><th>Name</th><th>Total Order</th>{cols.map((s) => <th key={s}>{STATUS_LABEL[s]}</th>)}</tr></thead>
+          <thead><tr><th>Name</th><th>Total Order</th>{cols.map((s) => <th key={s}>{STATUS_LABEL[s]}</th>)}<th>কমিশন ৳</th></tr></thead>
           <tbody>
-            {rows.map((r) => <tr key={r.name}><td className="font-semibold">{r.name}</td><td>{r.total}</td>{cols.map((s) => <td key={s}>{r[s]}</td>)}</tr>)}
-            <tr className="font-bold bg-slate-50"><td>Total</td><td>{sum("total")}</td>{cols.map((s) => <td key={s}>{sum(s)}</td>)}</tr>
+            {rows.map((r) => <tr key={r.name}><td className="font-semibold">{r.name}</td><td>{r.total}</td>{cols.map((s) => <td key={s}>{r[s]}</td>)}<td>{Number(r.commission)}</td></tr>)}
+            <tr className="font-bold bg-slate-50"><td>Total</td><td>{sum("total")}</td>{cols.map((s) => <td key={s}>{sum(s)}</td>)}<td>{sum("commission")}</td></tr>
           </tbody>
         </table>
       </div>

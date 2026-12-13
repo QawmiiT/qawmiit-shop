@@ -54,7 +54,7 @@ async function Tracker({ searchParams }: PageProps<"/track">) {
               ))}
             </ol>
           ) : (
-            <p className="mt-3 font-semibold">স্ট্যাটাস: {STATUS_LABEL[o.status]}</p>
+            <p className="mt-3 font-semibold">স্ট্যাটাস: {o.status.startsWith("custom") ? "Processing" : STATUS_LABEL[o.status]}</p>
           )}
           {o.courier_tracking && <p className="mt-4 text-sm">কুরিয়ার: {o.courier} · ট্র্যাকিং: <b>{o.courier_tracking}</b></p>}
           {dl && <Link href={`/track/invoice?no=${encodeURIComponent(o.order_no)}&phone=${phone}`} prefetch={false} className="btn btn-ghost border mt-4">ইনভয়েস ডাউনলোড</Link>}

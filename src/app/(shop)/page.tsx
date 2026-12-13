@@ -1,15 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Truck, ShieldCheck, RotateCcw, Zap } from "lucide-react";
-import { getHomeData, getCategories, getHomeExtras } from "@/lib/catalog";
+import { getHomeData, getCategories, getHomeExtras, getLanding } from "@/lib/catalog";
 import { getPublicSettings } from "@/lib/settings";
 import { sfReader } from "@/lib/storefront";
 import { ProductGrid } from "@/components/shop/product-card";
 import { Countdown } from "@/components/shop/countdown";
+import { LandingView } from "@/components/shop/landing-view";
 
 export default async function Home() {
   const s = await getPublicSettings();
   const sf = sfReader(s.sf);
+  const lpHome = sf.str("home", "landingHome");
+  if (lpHome && (await getLanding(lpHome))) return <LandingView slug={lpHome} />;
   const H = (k: string) => sf.str("home", k);
   const order = H("order").split(",").map((x) => x.trim()).filter(Boolean);
   const slugs = H("byCategorySlugs").split(",").map((x) => x.trim()).filter(Boolean);
@@ -85,13 +88,18 @@ export default async function Home() {
         </div>
       </section>
     ),
-    flash: flash && flash.products.length > 0 && (
+    flash: flash && (flash.products.length > 0 || flash.config?.banner) && (
       <section key="flash" className="card p-4 sm:p-6 border-rose-200 bg-rose-50/40">
+        {flash.config?.banner && (
+          <Link href={flash.config.link || "/products"} aria-label={flash.title} className="block relative aspect-[1400/550] rounded-[var(--radius)] overflow-hidden bg-slate-200 mb-4">
+            <Image src={flash.config.banner} alt={flash.title} fill sizes="(max-width:1280px) 100vw, 1280px" className="object-cover" />
+          </Link>
+        )}
         <div className="flex flex-wrap items-center gap-3 justify-between mb-4">
           <h2 className="text-xl font-bold flex items-center gap-2"><Zap className="text-rose-600 fill-rose-600" size={22} /> {flash.title}</h2>
           <Countdown to={flash.ends_at} />
         </div>
-        <ProductGrid items={flash.products} />
+        {flash.products.length > 0 && <ProductGrid items={flash.products} />}
       </section>
     ),
     offers: promo.length > 0 && (

@@ -9,6 +9,7 @@ import { tk, normalizePhone, tierDiscount } from "@/lib/format";
 import type { PublicSettings } from "@/lib/settings";
 
 import { zoneCharge, type ShipZone } from "@/lib/shipping";
+import { isOutsideDhaka } from "@/lib/advance";
 
 type Zone = ShipZone;
 
@@ -95,6 +96,10 @@ export function CheckoutForm({
   const kg = items.reduce((a, b) => a + (b.kg ?? 0) * b.qty, 0);
   const allFree = items.length > 0 && items.every((i) => i.free);
   const shipping = freeShip || allFree ? 0 : zoneCharge(zone, kg);
+  const advance = Math.min(
+    items.reduce((a, b) => a + (b.adv ?? 0) * b.qty, 0) + (checkout.advanceForOutsideDhaka > 0 && isOutsideDhaka(zone?.name) ? checkout.advanceForOutsideDhaka : 0),
+    subtotal + shipping,
+  );
   const autoDiscount = discounts ? tierDiscount(discounts, subtotal) : 0;
   const total = Math.max(0, subtotal + shipping - (discount?.amount ?? 0) - autoDiscount);
 
@@ -147,6 +152,7 @@ export function CheckoutForm({
     if (!items.length) return setError("কার্টে কোনো পণ্য নেই");
     if (checkout.minOrder && subtotal < checkout.minOrder) return setError(`সর্বনিম্ন অর্ডার ${tk(checkout.minOrder)}`);
     if (zones.length && !zoneId) return setError(`${L("areaLabel", "ডেলিভারি এলাকা")} বাছাই করুন`);
+    if (advance > 0 && method === "cod" && !form.trx.trim()) return setError(`${tk(advance)} অগ্রিম পাঠিয়ে Transaction ID দিন`);
     const missing = customs.find((c) => c.req && !extra[c.n]?.trim());
     if (missing) return setError(`${missing.label} দিন`);
     const extraNote = customs.filter((c) => extra[c.n]?.trim()).map((c) => `${c.label}: ${extra[c.n].trim()}`).join("\n");
@@ -251,6 +257,15 @@ export function CheckoutForm({
               </label>
             ))}
           </div>
+          {advance > 0 && method === "cod" && (
+            <div className="mt-3 rounded-lg bg-sky-50 border border-sky-200 p-3 text-sm space-y-2">
+              <p className="font-semibold">অর্ডার কনফার্ম করতে {tk(advance)} অগ্রিম দিতে হবে।</p>
+              <p>
+                {[payments.manual.bkashNumber && `বিকাশ: ${payments.manual.bkashNumber}`, payments.manual.nagadNumber && `নগদ: ${payments.manual.nagadNumber}`, payments.manual.rocketNumber && `রকেট: ${payments.manual.rocketNumber}`].filter(Boolean).join(" · ") || "আমাদের নম্বরে"} সেন্ড মানি করে Transaction ID দিন। বাকি {tk(total - advance)} ডেলিভারির সময় দিবেন।
+              </p>
+              <input className="input" required placeholder="Transaction ID" value={form.trx} onChange={set("trx")} aria-label="অগ্রিমের Transaction ID" />
+            </div>
+          )}
           {isManual && (
             <div className="mt-3 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm space-y-2">
               <p>{payments.manual.instructions} মোট {tk(total)} টাকা পাঠিয়ে Transaction ID দিন।</p>

@@ -13,6 +13,7 @@ type P = {
   cost_price: number | null; stock: number; low_stock_alert: number; images: string[]; video_url: string | null; tags: string[]; is_digital: boolean; featured: boolean; active: boolean; free_shipping: boolean; seo_title: string | null; seo_desc: string | null;
   unit: string | null; weight: string | null; item_condition: string; availability: string; preorder_note: string | null; extra_categories: number[]; video_position: string;
   discount_type: string | null; discount_value: number | null; delivery_type: string; offers: string[]; hot_deal: boolean; special_deal: boolean; is_latest: boolean; track_inventory: boolean;
+  advance_type: string | null; advance_value: number | null;
 };
 
 function Sel({ label, name, value, options }: { label: string; name: string; value?: string | null; options: [string, string][] }) {
@@ -100,6 +101,10 @@ export default async function EditProduct({ params, searchParams }: PageProps<"/
             <div className="grid grid-cols-2 gap-3">
               <Sel label="ডেলিভারি টাইপ" name="delivery_type" value={p?.delivery_type === "zone" && p?.free_shipping ? "free" : p?.delivery_type ?? "zone"} options={[["zone", "এরিয়া চার্জ"], ["free", "ফ্রি ডেলিভারি"], ["weight", "ওজন অনুযায়ী"]]} />
               <Field label="ওজন (কেজি)" name="weight" type="number" step="0.001" defaultValue={p?.weight ? Number(p.weight) : null} />
+            </div>
+            <div className="grid grid-cols-2 gap-3 mt-3">
+              <Sel label="অগ্রিম পেমেন্ট" name="advance_type" value={p?.advance_type ?? ""} options={[["", "লাগবে না"], ["flat", "ফ্ল্যাট (৳)"], ["percent", "পার্সেন্ট (%)"]]} />
+              <Field label="অগ্রিম পরিমাণ (প্রতি পিস)" name="advance_value" type="number" defaultValue={p?.advance_value} />
             </div>
             <p className="text-xs text-slate-500 mt-2">ওজন অনুযায়ী চার্জ সেট করুন <Link href="/admin/shipping" className="text-brand underline">ডেলিভারি চার্জ</Link> পেজে।</p>
           </Panel>
