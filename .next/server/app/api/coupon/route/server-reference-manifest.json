@@ -5,14 +5,14 @@
         "app/api/coupon/route": {
           "moduleId": 84724,
           "async": false,
-          "durability": "9db1972c02cdd3df58f556026ee44f40"
+          "durability": "6a50cdc948e375163c54f289271bfa40"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "9db1972c02cdd3df58f556026ee44f40": {
-          "codeHash": "320179bef1b566e1fa7d36a25cd4bdde",
+        "6a50cdc948e375163c54f289271bfa40": {
+          "codeHash": "1e309fa3c128d5b41f7973b1c598c40c",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

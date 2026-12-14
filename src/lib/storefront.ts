@@ -118,6 +118,7 @@ export const SF_TABS: SfTab[] = [
       {
         title: "Others Settings",
         fields: [
+          { k: "menu", label: "Main Menu (কাস্টম মেনু)", t: "textarea", d: "", hint: "প্রতি লাইনে: নাম | লিংক। সাব-মেনুর লাইনের শুরুতে - দিন। যেমন: Shirt | /category/shirt তারপর - Denim Shirt | /category/denim-shirt। খালি রাখলে ক্যাটাগরি দেখাবে।" },
           { k: "homeButton", label: "Home Button", t: "bool", d: false },
           { k: "topBar", label: "Top Bar (নোটিশ বার)", t: "bool", d: true },
           { k: "pagesMenu", label: "Related Pages Menu", t: "bool", d: true },
