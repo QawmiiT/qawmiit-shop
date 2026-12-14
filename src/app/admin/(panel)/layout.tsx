@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Menu, Globe } from "lucide-react";
-import { SiteDomain } from "@/components/admin/site-domain";
+import { SiteBrand } from "@/components/admin/site-domain";
 import { Sidebar } from "@/components/admin/sidebar";
 
 /** Admin pages read the session on every request; instant (prefetched) navigation is not expected here. */
@@ -22,8 +22,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         <header className="h-14 bg-white border-b flex items-center px-3 sm:px-6 gap-3 sticky top-0 z-20 no-print">
           <label htmlFor="nav-toggle" className="p-2 cursor-pointer lg:hidden" aria-label="মেনু"><Menu size={22} /></label>
           <a href="/" target="_blank" className="ml-auto flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 max-w-[70vw]">
-            <Globe size={16} className="text-brand shrink-0" />
-            <Suspense fallback={<span className="w-24" />}><SiteDomain className="truncate" /></Suspense>
+            <Suspense fallback={<span className="w-24" />}><SiteBrand fallbackIcon={<Globe size={16} className="text-brand shrink-0" />} /></Suspense>
           </a>
         </header>
         <main className="p-3 sm:p-6">

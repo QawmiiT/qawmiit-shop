@@ -3,31 +3,31 @@
 4:I[39756,["$3"],"default"]
 5:I[37457,["$3"],"default"]
 c:"$Sreact.suspense"
-e:I[97367,["$3"],"OutletBoundary"]
-12:"ViewportBoundary"
-13:I[97367,["$3"],"$12"]
-14:"MetadataBoundary"
-15:I[97367,["$3"],"$14"]
-16:I[27201,["$3"],"IconMark"]
+f:I[97367,["$3"],"OutletBoundary"]
+13:"ViewportBoundary"
+14:I[97367,["$3"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3"],"$15"]
+17:I[27201,["$3"],"IconMark"]
 7:X
 7:C
 8:X
 8:300
 8:300
 8:C
-11:X
-11:C
-b:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"min-h-screen grid place-items-center bg-slate-900 p-4","children":["$","div",null,{"className":"card w-full max-w-sm p-6","children":[["$","p",null,{"className":"text-xl font-extrabold","children":["Qawmi iT ",["$","span",null,{"className":"text-brand","children":"Admin"}]]}],["$","p",null,{"className":"text-sm text-slate-500 mb-5","children":"আপনার একাউন্টে লগইন করুন"}],["$","$c",null,{"fallback":["$","div",null,{"className":"h-48"}],"children":"$Ld"}]]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/2qf-lawstfd5t.js","async":true}]],["$","$Le",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":"$11","s":"$8"}}]]
-9:[["children",{"s":"login","h":114786,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
-1:[["children",{"s":"admin","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
-18:X
-18:C
-1b:X
-1b:C
-0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Admin Login | Ikroy Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"name":"robots","content":"noindex"}],["$","meta","4",{"property":"og:title","content":"Admin Login | Ikroy Shop"}],["$","meta","5",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","6",{"property":"og:site_name","content":"Ikroy Shop"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Admin Login | Ikroy Shop"}],["$","meta","10",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":"$18","s":"$8"}},"u":"$@19","a":"$@1a","b":"MqvhkfnFL1BdEhvJ7Etg-","r":"$1b"}
-f:null
-19:false
-1a:[]
+12:X
+12:C
+b:[["children",{"s":"__PAGE__","h":162,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"min-h-screen grid place-items-center bg-slate-900 p-4","children":["$","div",null,{"className":"card w-full max-w-sm p-6","children":[["$","div",null,{"className":"text-xl font-extrabold flex items-center gap-2","children":[["$","$c",null,{"fallback":null,"children":"$Ld"}]," ",["$","span",null,{"className":"text-brand","children":"Admin"}]]}],["$","p",null,{"className":"text-sm text-slate-500 mb-5","children":"আপনার একাউন্টে লগইন করুন"}],["$","$c",null,{"fallback":["$","div",null,{"className":"h-48"}],"children":"$Le"}]]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/2qf-lawstfd5t.js","async":true}]],["$","$Lf",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$8"}}]]
+9:[["children",{"s":"login","h":98,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"admin","h":66,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+19:X
+19:C
+1c:X
+1c:C
+0:{"t":{"t":{"s":"","h":18,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Admin Login | Ikroy Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"name":"robots","content":"noindex"}],["$","meta","4",{"property":"og:title","content":"Admin Login | Ikroy Shop"}],["$","meta","5",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","6",{"property":"og:site_name","content":"Ikroy Shop"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"Admin Login | Ikroy Shop"}],["$","meta","10",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L17","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":"$19","s":"$8"}},"u":"$@1a","a":"$@1b","b":"uaXcrJUhw8SqAQv71o6cv","r":"$1c"}
+10:null
+1a:true
+1b:[]
 a:"$undefined"
 6:"$undefined"
-17:"$undefined"
+18:"$undefined"
