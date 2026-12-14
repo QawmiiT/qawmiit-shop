@@ -5,6 +5,7 @@ import { getCategories, getFooterPages } from "@/lib/catalog";
 import type { PublicSettings } from "@/lib/settings";
 import { sfReader } from "@/lib/storefront";
 import { CartCount } from "./cart";
+import { parseMenu } from "@/lib/menu";
 
 export async function Header({ s }: { s: PublicSettings }) {
   const sf = sfReader(s.sf);
@@ -118,18 +119,3 @@ export async function Header({ s }: { s: PublicSettings }) {
   );
 }
 
-type MenuItem = { label: string; href: string; children: { label: string; href: string }[] };
-
-/** "Label | /link" per line; lines starting with "-" are sub-items of the previous top item. */
-function parseMenu(text: string): MenuItem[] | null {
-  const out: MenuItem[] = [];
-  for (const raw of (text || "").split("\n")) {
-    const sub = /^\s*[-–]/.test(raw);
-    const [label, href] = raw.replace(/^\s*[-–]\s*/, "").split("|").map((x) => x.trim());
-    if (!label) continue;
-    const item = { label, href: href || "#" };
-    if (sub && out.length) out[out.length - 1].children.push(item);
-    else out.push({ ...item, children: [] });
-  }
-  return out.length ? out : null;
-}
