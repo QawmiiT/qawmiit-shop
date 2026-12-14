@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Search, ShoppingCart, ShoppingBag, ShoppingBasket, Phone, Menu, PackageSearch, House } from "lucide-react";
+import { Search, ShoppingCart, ShoppingBag, ShoppingBasket, Phone, Menu, PackageSearch, House, ChevronDown } from "lucide-react";
 import { getCategories, getFooterPages } from "@/lib/catalog";
 import type { PublicSettings } from "@/lib/settings";
 import { sfReader } from "@/lib/storefront";
@@ -10,6 +10,7 @@ export async function Header({ s }: { s: PublicSettings }) {
   const sf = sfReader(s.sf);
   const [allCats, pages] = await Promise.all([getCategories(), sf.bool("header", "pagesMenu") ? getFooterPages() : Promise.resolve([])]);
   const cats = allCats.filter((c) => !c.parent_id);
+  const custom = parseMenu(sf.str("header", "menu"));
   const layout = sf.str("header", "layout");
   const number = sf.str("header", "number") || s.store.phone;
   const callLayout = sf.str("header", "callLayout");
@@ -44,8 +45,13 @@ export async function Header({ s }: { s: PublicSettings }) {
   const menu = (
     <details className="md:hidden relative">
       <summary className="list-none p-2 -ml-2 cursor-pointer" aria-label="মেনু"><Menu size={22} /></summary>
-      <nav className="absolute left-0 top-11 w-64 card p-2 shadow-lg text-slate-900">
-        {cats.map((c) => (
+      <nav className="absolute left-0 top-11 w-64 max-h-[75vh] overflow-y-auto card p-2 shadow-lg text-slate-900">
+        {custom ? custom.map((m) => (
+          <div key={m.label + m.href}>
+            <Link href={m.href} prefetch={false} className="block px-3 py-2 rounded hover:bg-slate-50 font-medium">{m.label}</Link>
+            {m.children.map((c) => <Link key={c.label + c.href} href={c.href} prefetch={false} className="block pl-7 pr-3 py-1.5 rounded text-sm text-slate-600 hover:bg-slate-50">{c.label}</Link>)}
+          </div>
+        )) : cats.map((c) => (
           <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className="block px-3 py-2 rounded hover:bg-slate-50">{c.name}</Link>
         ))}
         {pages.map((p) => (
@@ -84,12 +90,25 @@ export async function Header({ s }: { s: PublicSettings }) {
         </div>
       )}
       <nav className="hidden md:block border-t border-slate-100">
-        <div className="mx-auto max-w-7xl px-4 flex gap-6 h-11 items-center text-sm font-medium overflow-x-auto scrollbar-none">
+        <div className={`mx-auto max-w-7xl px-4 flex gap-6 h-11 items-center text-sm font-medium ${custom ? "" : "overflow-x-auto scrollbar-none"}`}>
           {sf.bool("header", "homeButton") && <Link href="/" className="hover:text-brand whitespace-nowrap flex items-center gap-1"><House size={15} /> হোম</Link>}
-          <Link href="/products" prefetch={false} className="hover:text-brand whitespace-nowrap">সব পণ্য</Link>
-          {cats.slice(0, 10).map((c) => (
-            <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className="hover:text-brand whitespace-nowrap">{c.name}</Link>
-          ))}
+          {custom ? custom.map((m) => m.children.length ? (
+            <div key={m.label + m.href} className="relative group h-full flex items-center">
+              <Link href={m.href} prefetch={false} className="hover:text-brand whitespace-nowrap flex items-center gap-1">{m.label} <ChevronDown size={14} /></Link>
+              <div className="absolute left-0 top-full z-50 hidden group-hover:block group-focus-within:block min-w-52 card p-2 shadow-lg text-slate-900 font-normal">
+                {m.children.map((c) => <Link key={c.label + c.href} href={c.href} prefetch={false} className="block px-3 py-1.5 rounded hover:bg-slate-50 hover:text-brand whitespace-nowrap">{c.label}</Link>)}
+              </div>
+            </div>
+          ) : (
+            <Link key={m.label + m.href} href={m.href} prefetch={false} className="hover:text-brand whitespace-nowrap">{m.label}</Link>
+          )) : (
+            <>
+              <Link href="/products" prefetch={false} className="hover:text-brand whitespace-nowrap">সব পণ্য</Link>
+              {cats.slice(0, 10).map((c) => (
+                <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className="hover:text-brand whitespace-nowrap">{c.name}</Link>
+              ))}
+            </>
+          )}
           {pages.slice(0, 4).map((p) => (
             <Link key={p.slug} href={`/page/${p.slug}`} prefetch={false} className="hover:text-brand whitespace-nowrap">{p.title}</Link>
           ))}
@@ -97,4 +116,20 @@ export async function Header({ s }: { s: PublicSettings }) {
       </nav>
     </header>
   );
+}
+
+type MenuItem = { label: string; href: string; children: { label: string; href: string }[] };
+
+/** "Label | /link" per line; lines starting with "-" are sub-items of the previous top item. */
+function parseMenu(text: string): MenuItem[] | null {
+  const out: MenuItem[] = [];
+  for (const raw of (text || "").split("\n")) {
+    const sub = /^\s*[-–]/.test(raw);
+    const [label, href] = raw.replace(/^\s*[-–]\s*/, "").split("|").map((x) => x.trim());
+    if (!label) continue;
+    const item = { label, href: href || "#" };
+    if (sub && out.length) out[out.length - 1].children.push(item);
+    else out.push({ ...item, children: [] });
+  }
+  return out.length ? out : null;
 }

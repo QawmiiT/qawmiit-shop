@@ -79,6 +79,16 @@ export async function POST(req: Request) {
         if (batch.length < 100) break;
       }
       cats = await fetchJson<WooTerm[]>(`${api}/products/categories?per_page=100`);
+      // All categories incl. empty ones (so the menu can link to them), when the site allows it.
+      try {
+        const all: WooTerm[] = [];
+        for (let page = 1; page <= 10; page++) {
+          const batch = await fetchJson<WooTerm[]>(`${base.origin}/wp-json/wp/v2/product_cat?per_page=100&hide_empty=false&page=${page}`);
+          all.push(...batch);
+          if (batch.length < 100) break;
+        }
+        if (all.length) cats = all;
+      } catch { /* keep store categories */ }
     } catch (e) {
       return jsonError(`ওই সাইট থেকে প্রোডাক্ট আনা যায়নি (${(e as Error).message})`, 502);
     }
@@ -138,6 +148,7 @@ export async function POST(req: Request) {
     });
     added++;
   }
+  for (const c of cats) if (c.slug !== "uncategorized") await ensureCat(c);
   for (const tag of ["products", "categories"]) revalidateTag(tag, { expire: 0 });
   return Response.json({ ok: true, added, skipped, images, remote, categories: catId.size });
 }
