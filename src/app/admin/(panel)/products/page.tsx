@@ -1,3 +1,4 @@
+import { ImportWoo } from "@/components/admin/import-woo";
 import Link from "next/link";
 import { Package, Copy, Check as CheckIcon } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
@@ -51,7 +52,7 @@ export default async function Products({ searchParams }: PageProps<"/admin/produ
   const qs = (o: Record<string, string | number>) => "?" + new URLSearchParams(Object.entries({ q: term, cat, tag, per, ...o }).map(([k, v]) => [k, String(v)])).toString();
   return (
     <div>
-      <PageHead title="প্রোডাক্ট" icon={Package}><Link href="/admin/products/new" className="btn btn-brand">+ নতুন প্রোডাক্ট</Link></PageHead>
+      <PageHead title="প্রোডাক্ট" icon={Package}><ImportWoo /><Link href="/admin/products/new" className="btn btn-brand">+ নতুন প্রোডাক্ট</Link></PageHead>
       <form className="card p-3 mb-3 flex flex-wrap gap-2">
         <input name="q" defaultValue={term} className="input flex-1 min-w-48" placeholder="নাম বা SKU" aria-label="খুঁজুন" />
         <select name="cat" defaultValue={cat} className="input w-auto!" aria-label="ক্যাটাগরি"><option value={0}>সব ক্যাটাগরি</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
