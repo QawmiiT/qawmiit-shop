@@ -1916,16 +1916,16 @@
     }
   },
   "/admin/login": {
-    "hints": 114688,
+    "hints": 0,
     "slots": {
       "children": {
-        "hints": 114752,
+        "hints": 64,
         "slots": {
           "children": {
-            "hints": 114784,
+            "hints": 96,
             "slots": {
               "children": {
-                "hints": 114848,
+                "hints": 160,
                 "slots": null
               }
             }

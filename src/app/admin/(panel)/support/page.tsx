@@ -34,7 +34,6 @@ export default async function Page() {
           ))}
         </ul>
       </Panel>
-      <p className="text-xs text-slate-500">Theme by Qawmi iT</p>
     </div>
   );
 }
