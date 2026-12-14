@@ -1,3 +1,5 @@
+import { CatSlider } from "@/components/shop/cat-slider";
+import { menuCategorySlugs } from "@/lib/menu";
 import Link from "next/link";
 import Image from "next/image";
 import { Truck, ShieldCheck, RotateCcw, Zap } from "lucide-react";
@@ -23,7 +25,10 @@ export default async function Home() {
   ]);
   const hero = banners.filter((b) => b.position === "hero");
   const promo = banners.filter((b) => b.position === "promo");
-  const top = cats.filter((c) => !c.parent_id);
+  const menuSlugs = menuCategorySlugs(sf.str("header", "menu"));
+  const top = menuSlugs.length
+    ? menuSlugs.map((slug) => cats.find((c) => c.slug === slug)).filter((c): c is (typeof cats)[number] => !!c)
+    : cats.filter((c) => !c.parent_id);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
@@ -76,16 +81,16 @@ export default async function Home() {
     categories: top.length > 0 && (
       <section key="categories">
         <h2 className="text-xl font-bold mb-4">{H("catTitle") || "ক্যাটাগরি"}</h2>
-        <div className={catLayout.startsWith("slider") ? "flex gap-3 overflow-x-auto scrollbar-none snap-x" : "grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3"}>
+        <CatSlider slider={catLayout.startsWith("slider") || top.length > 8}>
           {top.map((c) => (
-            <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className={`p-2 hover:text-brand ${align} ${catLayout.startsWith("slider") ? "w-24 sm:w-28 shrink-0 snap-start" : ""}`}>
+            <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className={`p-2 hover:text-brand ${align} ${catLayout.startsWith("slider") || top.length > 8 ? "w-24 sm:w-28 shrink-0 snap-start" : ""}`}>
               <div className={`relative aspect-square ${round} bg-slate-100 overflow-hidden border`}>
                 {c.image && <Image src={c.image} alt="" fill sizes="120px" className="object-cover" />}
               </div>
               <p className="text-xs sm:text-sm font-medium mt-2 line-clamp-1">{c.name}</p>
             </Link>
           ))}
-        </div>
+        </CatSlider>
       </section>
     ),
     flash: flash && (flash.products.length > 0 || flash.config?.banner) && (

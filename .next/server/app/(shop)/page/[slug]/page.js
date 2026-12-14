@@ -24,7 +24,7 @@ R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthor
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_global-error_0q-w892nagajq.js")
 R.c("server/chunks/ssr/src_components_shop_0k7xhi69ju2xh._.js")
 R.c("server/chunks/ssr/node_modules_0u8nfcp98t0qs._.js")
-R.c("server/chunks/ssr/node_modules_lucide-react_dist_esm_icons_0dnkqb8ap19be._.js")
+R.c("server/chunks/ssr/_02h2jr_c1simx._.js")
 R.c("server/chunks/ssr/src_1h9k4lg35mi9i._.js")
 R.c("server/chunks/ssr/node_modules_0kzwpq3siqgb9._.js")
 R.c("server/chunks/ssr/src_lib_catalog_ts_0z3id6mpma39e._.js")
