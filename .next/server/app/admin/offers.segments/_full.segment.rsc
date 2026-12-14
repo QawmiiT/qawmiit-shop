@@ -19,7 +19,7 @@ c:[["children",{"s":"offers","h":514,"d":{"r":"$Ld","p":true,"v":"$8"},"c":"$Qe"
 12:X
 16:X
 17:X
-0:{"P":null,"c":["","admin","offers"],"q":"","i":false,"t":{"t":{"s":"","h":8730,"d":{"r":["$","$1","c",{"children":[[["$","style","0",{"nonce":"$undefined","precedence":"next","href":"/_next/static/chunks/31_hduxla1g9e.css","children":"$2"}],"$L3"],"$L4"]}],"p":true,"v":"$5"},"c":"$Q6"},"h":{"r":"$L11","p":true,"v":"$12"}},"m":"$undefined","G":["$14",["$L15"]],"S":true,"r":"$16","s":"$17","a":"$@18","p":"$undefined","d":"$undefined","b":"-jCV1ktDCwErokcUk8tYk","u":"$@19"}
+0:{"P":null,"c":["","admin","offers"],"q":"","i":false,"t":{"t":{"s":"","h":8730,"d":{"r":["$","$1","c",{"children":[[["$","style","0",{"nonce":"$undefined","precedence":"next","href":"/_next/static/chunks/31_hduxla1g9e.css","children":"$2"}],"$L3"],"$L4"]}],"p":true,"v":"$5"},"c":"$Q6"},"h":{"r":"$L11","p":true,"v":"$12"}},"m":"$undefined","G":["$14",["$L15"]],"S":true,"r":"$16","s":"$17","a":"$@18","p":"$undefined","d":"$undefined","b":"pABoYx0JfexVjqPWHrL7Q","u":"$@19"}
 1a:I[39756,["$13"],"default"]
 1b:I[37457,["$13"],"default"]
 1c:"LoadingBoundaryProvider"

@@ -44,14 +44,14 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "3323e00cca807f1046598b892926dafa"
+          "durability": "2bf9269d8d33bd5a9f54c0f7898fd359"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/app/(landing)/lp/[slug]/page.tsx",
       "durability": {
-        "3323e00cca807f1046598b892926dafa": {
-          "codeHash": "5ef7f6b88f4d116ea57729653e0aa69a",
+        "2bf9269d8d33bd5a9f54c0f7898fd359": {
+          "codeHash": "c54a64d6fdc1a4dafb96ed7b57f2fbf9",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

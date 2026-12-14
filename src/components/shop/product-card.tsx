@@ -72,9 +72,9 @@ export function ProductCard({ p, priority = false, o }: { p: Product; priority?:
           {sellable(p) <= 0 && <span className="absolute inset-x-0 bottom-0 bg-black/60 text-white text-xs text-center py-1">স্টক শেষ</span>}
         </div>
         <div className="p-3 pb-2 flex flex-col gap-1 flex-1">
-          <p className="text-sm font-medium line-clamp-2 min-h-10">{p.name}</p>
-          {o.sku && p.sku && <p className="text-[11px] text-slate-500">SKU: {p.sku}</p>}
-          <div className="mt-auto flex items-baseline gap-2">
+          <p className="text-sm font-medium line-clamp-2 min-h-10 text-center">{p.name}</p>
+          {o.sku && p.sku && <p className="text-[11px] text-slate-500 text-center">SKU: {p.sku}</p>}
+          <div className="mt-auto flex items-baseline justify-center gap-2">
             <span className="text-brand font-bold">{tk(price)}</span>
             {o.maxPrice && off > 0 && <span className="text-xs text-slate-500 line-through">{tk(p.price)}</span>}
           </div>
