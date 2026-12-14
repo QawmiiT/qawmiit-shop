@@ -146,7 +146,7 @@ export async function saveSettings(form: FormData) {
   await requireAdmin(perm);
   // A non-settings permission may only save the sections its own pages use.
   const allowed: Record<string, string[]> = {
-    orders: ["autocall"], employees: ["backend"], marketing: ["discounts", "marketing", "seo", "sms"], website: ["sf", "store", "theme", "seo", "popup"],
+    orders: ["autocall"], employees: ["backend"], accounts: ["vat"], marketing: ["discounts", "marketing", "seo", "sms"], website: ["sf", "store", "theme", "seo", "popup"],
   };
   for (const s of list(form, "sections")) {
     if (perm !== "settings" && !allowed[perm]?.includes(s)) await requireAdmin("settings");

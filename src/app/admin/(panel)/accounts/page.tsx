@@ -5,6 +5,9 @@ import { tk } from "@/lib/format";
 import { PageHead, Panel, Stat } from "@/components/admin/ui";
 import { Submit } from "@/components/admin/submit";
 import { addTransaction, deleteTransaction } from "../../actions/misc";
+import { AccNav } from "@/components/admin/acc-nav";
+import { balances, isSetUp, natural } from "@/lib/accounting";
+import { accSetup, accSyncOrders } from "../../actions/accounting";
 
 export const metadata = { title: "একাউন্টস" };
 
@@ -24,6 +27,14 @@ export default async function Page({ searchParams }: PageProps<"/admin/accounts"
     ),
     q<{ category: string; type: string; v: number }>("SELECT category, type, sum(amount) v FROM transactions WHERE DATE_FORMAT(date,'%Y-%m')=$1 GROUP BY 1,2 ORDER BY v DESC", [month]),
   ]);
+  const ready = await isSetUp();
+  const bal = ready ? await balances() : [];
+  const [mb, pending] = await Promise.all([
+    ready ? balances(`${month}-${new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate()}`, `${month}-01`) : Promise.resolve([]),
+    one<{ n: number }>("SELECT count(*) n FROM orders o WHERE o.status='delivered' AND NOT EXISTS (SELECT 1 FROM acc_journals j WHERE j.source='order' AND j.source_id=o.id)"),
+  ]);
+  const sumType = (rows: typeof bal, t: string) => rows.filter((a) => a.type === t).reduce((x, a) => x + natural(a, false), 0);
+  const banks = bal.filter((a) => a.is_bank);
   const inc = tx.filter((t) => t.type === "income").reduce((a, b) => a + b.amount, 0);
   const exp = tx.filter((t) => t.type === "expense").reduce((a, b) => a + b.amount, 0);
   const s = sales ?? { revenue: 0, cogs: 0, shipping: 0, n: 0 };
@@ -33,6 +44,31 @@ export default async function Page({ searchParams }: PageProps<"/admin/accounts"
       <PageHead title="একাউন্টস (আয়-ব্যয়)" icon={Landmark}>
         <form className="flex gap-2"><input type="month" name="month" defaultValue={month} className="input" aria-label="মাস" /><button className="btn btn-ghost">দেখুন</button></form>
       </PageHead>
+      <AccNav active="" />
+      {!ready ? (
+        <Panel title="Setup">
+          <p className="text-sm text-slate-600 mb-3">শুরু করতে ডিফল্ট Chart of Accounts তৈরি করুন (Cash, bKash, Nagad, Bank, Sales, COGS, VAT Payable, খরচের খাত ইত্যাদি)। পরে নিজের মতো বদলাতে পারবেন।</p>
+          <form action={accSetup}><Submit className="btn btn-brand">Chart of Accounts তৈরি করুন</Submit></form>
+        </Panel>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <Stat label="এই মাসের আয় (জার্নাল)" value={tk(sumType(mb, "income"))} />
+            <Stat label="এই মাসের খরচ (জার্নাল)" value={tk(sumType(mb, "expense"))} />
+            <Stat label="এই মাসের নেট লাভ" value={<span className={sumType(mb, "income") - sumType(mb, "expense") < 0 ? "text-rose-600" : "text-emerald-700"}>{tk(sumType(mb, "income") - sumType(mb, "expense"))}</span>} />
+            <Stat label="মোট ক্যাশ ও ব্যাংক" value={tk(banks.reduce((x, a) => x + natural(a), 0))} sub={banks.map((a) => `${a.name.split(" (")[0]}: ${tk(natural(a))}`).slice(0, 3).join(" · ")} />
+          </div>
+          {(pending?.n ?? 0) > 0 && (
+            <Panel>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <p><b>{pending?.n}</b> টি ডেলিভারড (Paid) অর্ডারের হিসাব এখনো জার্নালে ওঠেনি।</p>
+                <form action={accSyncOrders}><Submit className="btn btn-brand py-1.5">অর্ডার থেকে অটো জার্নাল</Submit></form>
+              </div>
+            </Panel>
+          )}
+        </>
+      )}
+      <h2 className="font-semibold pt-2">দ্রুত আয়-ব্যয় খাতা</h2>
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <Stat label="ডেলিভারড সেল" value={tk(s.revenue)} sub={`${s.n} অর্ডার`} />
         <Stat label="পণ্যের ক্রয় মূল্য" value={tk(s.cogs)} />

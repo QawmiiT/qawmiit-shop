@@ -454,3 +454,39 @@ ALTER TABLE admins ADD COLUMN IF NOT EXISTS last_seen_at DATETIME(3);
 
 -- Landing page: show other products under the order form
 ALTER TABLE landing_pages ADD COLUMN IF NOT EXISTS footer_products BOOLEAN NOT NULL DEFAULT false;
+
+-- Accounting (double entry): chart of accounts, journals and their lines
+CREATE TABLE IF NOT EXISTS acc_accounts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(20) UNIQUE NOT NULL,
+  name VARCHAR(191) NOT NULL,
+  type VARCHAR(16) NOT NULL,                     -- asset | liability | equity | income | expense
+  is_bank BOOLEAN NOT NULL DEFAULT false,        -- shows under Bank/Cash
+  opening INT NOT NULL DEFAULT 0,                -- opening balance (debit +, credit -)
+  active BOOLEAN NOT NULL DEFAULT true,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS acc_journals (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  date DATE NOT NULL,
+  ref VARCHAR(64),
+  memo text,
+  source VARCHAR(16) NOT NULL DEFAULT 'manual',  -- manual | expense | order
+  source_id VARCHAR(64),
+  vat INT NOT NULL DEFAULT 0,                    -- input VAT on expenses (for Mushak 9.1)
+  created_by int REFERENCES admins(id) ON DELETE SET NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  UNIQUE KEY acc_journal_source_uq (source, source_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS acc_journals_date_idx ON acc_journals(date);
+
+CREATE TABLE IF NOT EXISTS acc_lines (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  journal_id int NOT NULL REFERENCES acc_journals(id) ON DELETE CASCADE,
+  account_id int NOT NULL REFERENCES acc_accounts(id),
+  debit INT NOT NULL DEFAULT 0,
+  credit INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS acc_lines_journal_idx ON acc_lines(journal_id);
+CREATE INDEX IF NOT EXISTS acc_lines_account_idx ON acc_lines(account_id);
