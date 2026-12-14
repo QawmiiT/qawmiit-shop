@@ -642,6 +642,12 @@
       "namedRegex": "^/api/coupon(?:/)?$"
     },
     {
+      "page": "/api/import/woo",
+      "regex": "^/api/import/woo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/import/woo(?:/)?$"
+    },
+    {
       "page": "/api/incomplete",
       "regex": "^/api/incomplete(?:/)?$",
       "routeKeys": {},

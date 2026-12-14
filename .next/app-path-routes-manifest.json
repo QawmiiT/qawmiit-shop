@@ -82,6 +82,7 @@
   "/admin/login/page": "/admin/login",
   "/api/cache/refresh/route": "/api/cache/refresh",
   "/api/coupon/route": "/api/coupon",
+  "/api/import/woo/route": "/api/import/woo",
   "/api/incomplete/route": "/api/incomplete",
   "/api/ivr/route": "/api/ivr",
   "/api/orders/route": "/api/orders",

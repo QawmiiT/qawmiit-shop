@@ -2644,6 +2644,11 @@
           "async": false,
           "durability": "9db1972c02cdd3df58f556026ee44f40"
         },
+        "app/api/import/woo/route": {
+          "moduleId": 1802,
+          "async": false,
+          "durability": "9db1972c02cdd3df58f556026ee44f40"
+        },
         "app/api/ivr/route": {
           "moduleId": 23405,
           "async": false,
