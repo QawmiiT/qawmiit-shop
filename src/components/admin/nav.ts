@@ -4,6 +4,7 @@ import {
   MessageSquare, Landmark, BarChart3, Target, UserCog, Settings, PlusCircle, Printer, Factory, ClipboardList, Newspaper, UserCircle,
   Gift, Globe, Music2, Tags, LineChart, Search, Percent, MessagesSquare, Puzzle, PhoneCall, Ban, FolderOpen, PanelsTopLeft,
   ClipboardCheck, Link2, SlidersHorizontal, ShieldCheck, KeyRound, LifeBuoy, Lock, Calculator, ThumbsUp,
+  BookOpen, NotebookPen, Receipt, FileBarChart,
 } from "lucide-react";
 
 export type Icon = typeof LayoutDashboard;
@@ -71,7 +72,13 @@ export const NAV: NavGroup[] = [
     icon: Calculator,
     badge: "NEW",
     items: [
-      { key: "accounts", label: "Accounting", href: "/admin/accounts", icon: Landmark, desc: "আয়-ব্যয়, লাভ-ক্ষতি" },
+      { key: "accounts", label: "Dashboard (সারাংশ)", href: "/admin/accounts", icon: Landmark, desc: "আয়-ব্যয়, লাভ-ক্ষতি, সেটআপ" },
+      { key: "accounts", label: "Account List", href: "/admin/accounts/chart", icon: BookOpen, desc: "Chart of Accounts" },
+      { key: "accounts", label: "Journal", href: "/admin/accounts/journal", icon: NotebookPen, desc: "ডেবিট-ক্রেডিট হিসাব এন্ট্রি" },
+      { key: "accounts", label: "Expenses", href: "/admin/accounts/expenses", icon: Receipt, desc: "খরচ ও ইনপুট VAT" },
+      { key: "accounts", label: "Bank / Cash", href: "/admin/accounts/bank", icon: Wallet, desc: "ক্যাশ, বিকাশ, নগদ, ব্যাংক ব্যালেন্স ও লেজার" },
+      { key: "accounts", label: "VAT & Mushak", href: "/admin/accounts/vat", icon: Percent, desc: "VAT সেটিংস, মূসক-৬.৩ চালান, মূসক-৯.১ রিটার্ন" },
+      { key: "accounts", label: "Reports (P&L)", href: "/admin/accounts/reports", icon: FileBarChart, desc: "লাভ-ক্ষতি, ট্রায়াল ব্যালেন্স" },
       { key: "reports", label: "Sales Report", href: "/admin/reports", icon: BarChart3, desc: "সেল, প্রোডাক্ট, সোর্স রিপোর্ট" },
       { key: "reports", label: "Targets", href: "/admin/targets", icon: Target, desc: "মাসিক সেল ও অর্ডার টার্গেট" },
     ],

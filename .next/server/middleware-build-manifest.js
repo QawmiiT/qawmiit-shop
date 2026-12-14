@@ -7,9 +7,9 @@ globalThis.__BUILD_MANIFEST = {
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/YW2LQ-5_5w9H3VqHC-QoA/_buildManifest.js",
-    "static/YW2LQ-5_5w9H3VqHC-QoA/_ssgManifest.js",
-    "static/YW2LQ-5_5w9H3VqHC-QoA/_clientMiddlewareManifest.js"
+    "static/MqvhkfnFL1BdEhvJ7Etg-/_buildManifest.js",
+    "static/MqvhkfnFL1BdEhvJ7Etg-/_ssgManifest.js",
+    "static/MqvhkfnFL1BdEhvJ7Etg-/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/1khool47qy662.js",
@@ -219,6 +219,83 @@ globalThis.__BUILD_MANIFEST = {
       ]
     },
     "/admin/(panel)/accounts/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/bank/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/chart/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/expenses/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/journal/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/mushak/[id]/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/reports/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/accounts/vat/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",

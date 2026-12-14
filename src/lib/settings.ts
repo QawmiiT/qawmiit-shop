@@ -130,6 +130,8 @@ export type Settings = {
   integrations: { webhookUrl: string; webhookSecret: string; webhookEvents: string };
   /** Storefront Builder options (see lib/storefront.ts). */
   sf: Storefront;
+  /** VAT & Tax (Accounting): Mushak 6.3 invoices and the 9.1 return. */
+  vat: { enabled: boolean; rate: number; inclusive: boolean; bin: string; company: string; address: string; deliveryVat: boolean };
   /** Merchant-panel logins used only to read a phone's delivery history (courier report). */
   courierCheck: {
     enabled: boolean;
@@ -215,6 +217,7 @@ export const DEFAULT_SETTINGS: Settings = {
     smsOnConfirm: false, smsText: "প্রিয় {name}, আপনার অর্ডার #{order} কনফার্ম হয়েছে। ধন্যবাদ, {store}" },
   integrations: { webhookUrl: "", webhookSecret: "", webhookEvents: "order.created,order.status" },
   sf: SF_DEFAULTS,
+  vat: { enabled: false, rate: 5, inclusive: true, bin: "", company: "", address: "", deliveryVat: false },
   courierCheck: { enabled: true, autoOnOrder: true, cacheHours: 24, bdcourierKey: "", smartposKey: "", steadfastEmail: "", steadfastPassword: "", pathaoUser: "", pathaoPassword: "", redxPhone: "", redxPassword: "" },
 };
 

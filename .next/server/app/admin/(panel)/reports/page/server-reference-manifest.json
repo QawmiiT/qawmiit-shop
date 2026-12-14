@@ -5,14 +5,14 @@
         "app/admin/(panel)/reports/page": {
           "moduleId": 48614,
           "async": false,
-          "durability": "c680b20108e48ae3590f290a1f558923"
+          "durability": "9db1972c02cdd3df58f556026ee44f40"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "c680b20108e48ae3590f290a1f558923": {
-          "codeHash": "18ea1b7792fbebf7c0f0a9cbb33a0c18",
+        "9db1972c02cdd3df58f556026ee44f40": {
+          "codeHash": "320179bef1b566e1fa7d36a25cd4bdde",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

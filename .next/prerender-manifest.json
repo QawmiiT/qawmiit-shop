@@ -6,7 +6,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 246246,
+      "htmlSize": 247153,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -80,7 +80,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 214209,
+      "htmlSize": 215116,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -117,7 +117,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71102,
+      "htmlSize": 71403,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -153,7 +153,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71098,
+      "htmlSize": 71399,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -184,12 +184,228 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/admin/accounts/bank": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71377,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/bank",
+      "dataRoute": "/admin/accounts/bank.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/admin/accounts/chart": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71395,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/chart",
+      "dataRoute": "/admin/accounts/chart.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/admin/accounts/expenses": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71368,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/expenses",
+      "dataRoute": "/admin/accounts/expenses.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/admin/accounts/journal": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71365,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/journal",
+      "dataRoute": "/admin/accounts/journal.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/admin/accounts/reports": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71398,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/reports",
+      "dataRoute": "/admin/accounts/reports.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/admin/accounts/vat": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71392,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 2592000,
+      "initialExpireSeconds": 31536000,
+      "srcRoute": "/admin/accounts/vat",
+      "dataRoute": "/admin/accounts/vat.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/admin/auto-call": {
       "renderingMode": "PARTIALLY_STATIC",
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71053,
+      "htmlSize": 71354,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -225,7 +441,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71077,
+      "htmlSize": 71378,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -261,7 +477,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71089,
+      "htmlSize": 71390,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -297,7 +513,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71056,
+      "htmlSize": 71357,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -333,7 +549,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 70992,
+      "htmlSize": 71293,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -369,7 +585,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71146,
+      "htmlSize": 71447,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -405,7 +621,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71107,
+      "htmlSize": 71408,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -441,7 +657,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71047,
+      "htmlSize": 71348,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -477,7 +693,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71107,
+      "htmlSize": 71408,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -513,7 +729,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71062,
+      "htmlSize": 71363,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -549,7 +765,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71092,
+      "htmlSize": 71393,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -585,7 +801,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71098,
+      "htmlSize": 71399,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -621,7 +837,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71053,
+      "htmlSize": 71354,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -657,7 +873,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 70992,
+      "htmlSize": 71293,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -693,7 +909,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71098,
+      "htmlSize": 71399,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -729,7 +945,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71065,
+      "htmlSize": 71366,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -765,7 +981,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71164,
+      "htmlSize": 71465,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -801,7 +1017,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71074,
+      "htmlSize": 71375,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -837,7 +1053,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71152,
+      "htmlSize": 71453,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -873,7 +1089,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71155,
+      "htmlSize": 71456,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -909,7 +1125,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71137,
+      "htmlSize": 71438,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -945,7 +1161,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71089,
+      "htmlSize": 71390,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -981,7 +1197,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 69912,
+      "htmlSize": 70213,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1017,7 +1233,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71068,
+      "htmlSize": 71369,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1053,7 +1269,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71109,
+      "htmlSize": 71410,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1089,7 +1305,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71127,
+      "htmlSize": 71428,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1125,7 +1341,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71097,
+      "htmlSize": 71398,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1161,7 +1377,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71103,
+      "htmlSize": 71404,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1197,7 +1413,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71079,
+      "htmlSize": 71380,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1233,7 +1449,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71062,
+      "htmlSize": 71363,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1269,7 +1485,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71044,
+      "htmlSize": 71345,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1305,7 +1521,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71235,
+      "htmlSize": 71536,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1341,7 +1557,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71053,
+      "htmlSize": 71354,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1377,7 +1593,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71089,
+      "htmlSize": 71390,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1413,7 +1629,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71155,
+      "htmlSize": 71456,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1449,7 +1665,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71107,
+      "htmlSize": 71408,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1485,7 +1701,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71098,
+      "htmlSize": 71399,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1521,7 +1737,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71146,
+      "htmlSize": 71447,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1557,7 +1773,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71019,
+      "htmlSize": 71320,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1593,7 +1809,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71071,
+      "htmlSize": 71372,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1629,7 +1845,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71068,
+      "htmlSize": 71369,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1665,7 +1881,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71059,
+      "htmlSize": 71360,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1701,7 +1917,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71146,
+      "htmlSize": 71447,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1737,7 +1953,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71035,
+      "htmlSize": 71336,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1773,7 +1989,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71065,
+      "htmlSize": 71366,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1809,7 +2025,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71116,
+      "htmlSize": 71417,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1845,7 +2061,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 70977,
+      "htmlSize": 71278,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1881,7 +2097,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71089,
+      "htmlSize": 71390,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1917,7 +2133,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71080,
+      "htmlSize": 71381,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1953,7 +2169,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71089,
+      "htmlSize": 71390,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1989,7 +2205,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 240843,
+      "htmlSize": 241750,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2026,7 +2242,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 239803,
+      "htmlSize": 240710,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2063,7 +2279,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 240303,
+      "htmlSize": 241210,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2100,7 +2316,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 240533,
+      "htmlSize": 241440,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2137,7 +2353,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 243114,
+      "htmlSize": 244021,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2174,7 +2390,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 247295,
+      "htmlSize": 248202,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2310,7 +2526,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 215448,
+      "htmlSize": 216355,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2347,7 +2563,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 241590,
+      "htmlSize": 242497,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2384,7 +2600,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 241642,
+      "htmlSize": 242549,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2421,7 +2637,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 241904,
+      "htmlSize": 242811,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2458,7 +2674,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 241400,
+      "htmlSize": 242307,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2495,7 +2711,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 242114,
+      "htmlSize": 243021,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2532,7 +2748,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 241090,
+      "htmlSize": 241997,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2602,7 +2818,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 82913,
+      "htmlSize": 83214,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2672,7 +2888,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 81686,
+      "htmlSize": 81987,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2708,7 +2924,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 81622,
+      "htmlSize": 81923,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -2741,6 +2957,54 @@
     }
   },
   "dynamicRoutes": {
+    "/admin/accounts/mushak/[id]": {
+      "experimentalPPR": true,
+      "throwOnEmptyStaticShell": true,
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "shell",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 71391,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "routeRegex": "^/admin/accounts/mushak/([^/]+?)(?:/)?$",
+      "dataRoute": "/admin/accounts/mushak/[id].rsc",
+      "fallback": "/admin/accounts/mushak/[id]",
+      "fallbackRevalidate": 2592000,
+      "fallbackExpire": 31536000,
+      "fallbackRootParams": [],
+      "fallbackSourceRoute": "/admin/accounts/mushak/[id]",
+      "fallbackRouteParams": [
+        {
+          "paramName": "id",
+          "paramType": "dynamic"
+        }
+      ],
+      "dataRouteRegex": "^/admin/accounts/mushak/([^/]+?)\\.rsc$",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/admin/blog/[id]": {
       "experimentalPPR": true,
       "throwOnEmptyStaticShell": true,
@@ -2748,7 +3012,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71061,
+      "htmlSize": 71362,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2796,7 +3060,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71061,
+      "htmlSize": 71362,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2844,7 +3108,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71061,
+      "htmlSize": 71362,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2892,7 +3156,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 71061,
+      "htmlSize": 71362,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -2946,7 +3210,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 80814,
+      "htmlSize": 81115,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3000,7 +3264,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 80884,
+      "htmlSize": 81185,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3054,7 +3318,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 81535,
+      "htmlSize": 81836,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3108,7 +3372,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 69263,
+      "htmlSize": 69564,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3156,7 +3420,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 81594,
+      "htmlSize": 81895,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3210,7 +3474,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 80782,
+      "htmlSize": 81083,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -3264,7 +3528,7 @@
       "routeType": "fallback",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 81125,
+      "htmlSize": 81426,
       "experimentalBypassFor": [
         {
           "type": "header",

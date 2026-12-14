@@ -1,0 +1,53 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</>; rel=preconnect; crossorigin=\"\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/(panel)/layout,_N_T_/admin/(panel)/accounts/layout,_N_T_/admin/(panel)/accounts/reports/layout,_N_T_/admin/(panel)/accounts/reports/page,_N_T_/admin/accounts/reports,settings"
+  },
+  "postponed": "3633:[1,{\"nextSegmentId\":3,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"instructions\":96,\"hasBody\":true,\"hasHtml\":true,\"unknownResources\":{},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{\"/\":null},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{\"/_next/static/chunks/09qt2dghni86x.css\":null},\"scriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null,\"/_next/static/chunks/2od1x_ho1np80.js\":null,\"/_next/static/chunks/3b3oldynzcdga.js\":null,\"/_next/static/chunks/1cd8prl_6f9kz.js\":null,\"/_next/static/chunks/turbopack-2lihmh2pdnr2x.js\":null,\"/_next/static/chunks/3-tnfsmfboyis.js\":null,\"/_next/static/chunks/2qrky_51740rl.js\":null,\"/_next/static/chunks/3d9lxooshnrml.js\":null,\"/_next/static/chunks/34l1ubjozmxl3.js\":null},\"moduleUnknownResources\":{},\"moduleScriptResources\":{\"/_next/static/chunks/1khool47qy662.js\":null}},\"replayNodes\":[[\"sc\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"id\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"ic\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"aK\",0,[[\"aX\",0,[[\"aG\",0,[[\"au\",0,[[\"al\",0,[[\"__next_root_layout_boundary__\",1,[[\"Fragment\",\"c\",[[\"html\",1,[[\"body\",1,[[null,0,[[\"Activity\",\"admin\",[[\"Context\",\"admin\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"m\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"(panel)\",[[\"Context\",\"(panel)\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[null,0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"div\",1,[[\"aside\",1,[[\"Suspense\",0,[],0,[\"Suspense Fallback\",0,[],null],0]],null],[\"div\",3,[[\"main\",1,[[\"Suspense\",0,[[null,0,[[\"Activity\",\"accounts\",[[\"Context\",\"accounts\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Suspense\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"reports\",[[\"Context\",\"reports\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[[null,1,[[\"Activity\",\"__PAGE__\",[[\"Context\",\"__PAGE__\",[[null,2,[[\"Fragment\",0,[[\"E\",0,[[\"D\",0,[[\"Fragment\",0,[[\"n\",0,[[\"Fragment\",0,[[\"G\",0,[[\"Fragment\",0,[[null,0,[[\"Fragment\",0,[[\"x\",0,[[\"w\",0,[[\"F\",0,[[\"Context\",0,[[\"Fragment\",\"c\",[],{\"0\":2}]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null,[\"Suspense Fallback\",0,[],null],1]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":null}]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",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/admin/!KHBhbmVsKQ/accounts/reports/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 96,
+                    "slots": {
+                      "children": {
+                        "hints": 160,
+                        "slots": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c66765c31a5696d86c647fd6be37d695978decbf0884822b66058a0044a26f94/$/admin/accounts/reports",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/admin/(panel)/accounts/reports/page"
+    },
+    "isFallback": false
+  }
+}

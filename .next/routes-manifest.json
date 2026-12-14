@@ -34,6 +34,23 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/admin/accounts/mushak/[id]",
+      "regex": "^/admin/accounts/mushak/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/accounts/mushak/(?<nxtPid>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/admin/accounts/mushak/[id].segments/admin/!KHBhbmVsKQ/accounts/mushak/$d$id$segment",
+          "source": "^/admin/accounts/mushak/(?<nxtPid>[^/]+?)\\.segments/admin/!KHBhbmVsKQ/accounts/mushak/\\$d\\$id(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPid": "nxtPid"
+          }
+        }
+      ]
+    },
+    {
       "page": "/admin/blog/[id]",
       "regex": "^/admin/blog/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -275,6 +292,42 @@
       "regex": "^/admin/accounts(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/accounts(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/bank",
+      "regex": "^/admin/accounts/bank(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/bank(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/chart",
+      "regex": "^/admin/accounts/chart(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/chart(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/expenses",
+      "regex": "^/admin/accounts/expenses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/expenses(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/journal",
+      "regex": "^/admin/accounts/journal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/journal(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/reports",
+      "regex": "^/admin/accounts/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/reports(?:/)?$"
+    },
+    {
+      "page": "/admin/accounts/vat",
+      "regex": "^/admin/accounts/vat(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/accounts/vat(?:/)?$"
     },
     {
       "page": "/admin/auto-call",
