@@ -1,3 +1,4 @@
+import { ThemeCredit } from "./theme-credit";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Headset } from "lucide-react";
@@ -28,6 +29,7 @@ export async function Footer({ s }: { s: PublicSettings }) {
   const methods = ["Cash on Delivery", s.payments.bkash || s.payments.manual.bkashNumber ? "bKash" : "", s.payments.nagad || s.payments.manual.nagadNumber ? "Nagad" : "", s.payments.sslcommerz ? "Card" : ""].filter(Boolean);
 
   return (
+    <>
     <footer className="mt-12 print:hidden" style={style}>
       {!sf.bool("footer", "onlyCopyright") && (
         <div className={`mx-auto max-w-7xl px-4 py-10 grid gap-8 text-sm ${center ? "text-center justify-items-center" : `sm:grid-cols-2 ${cols}`}`}>
@@ -81,11 +83,10 @@ export async function Footer({ s }: { s: PublicSettings }) {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-4 text-xs flex flex-col sm:flex-row gap-2 justify-between">
           {copyright ? <p className="whitespace-pre-line">{copyright}</p> : <p>© {s.store.name}. সর্বস্বত্ব সংরক্ষিত।</p>}
-          <p>
-            Theme: {s.theme.name || "Qawmi iT"} · Developed by <span className="font-semibold underline-offset-2">Qawmi iT</span>
-          </p>
         </div>
       </div>
     </footer>
+    <ThemeCredit />
+    </>
   );
 }
