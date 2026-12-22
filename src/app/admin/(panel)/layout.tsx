@@ -4,6 +4,7 @@ import { SiteBrand } from "@/components/admin/site-domain";
 import { Sidebar } from "@/components/admin/sidebar";
 import { NewOrderAlert } from "@/components/admin/new-order-alert";
 import { AdminSearch } from "@/components/admin/admin-search";
+import { HeaderUser } from "@/components/admin/header-user";
 
 /** Admin pages read the session on every request; instant (prefetched) navigation is not expected here. */
 export const instant = false;
@@ -27,6 +28,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <a href="/" target="_blank" className="ml-auto shrink-0 flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 max-w-[40vw] sm:max-w-[70vw]">
             <Suspense fallback={<span className="w-24" />}><SiteBrand fallbackIcon={<Globe size={16} className="text-brand shrink-0" />} /></Suspense>
           </a>
+          <Suspense fallback={null}><HeaderUser /></Suspense>
         </header>
         <main className="p-3 sm:p-6">
           <Suspense fallback={<div className="animate-pulse space-y-3"><div className="h-8 w-48 bg-slate-200 rounded" /><div className="h-64 bg-white rounded-xl" /></div>}>
