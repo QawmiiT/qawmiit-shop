@@ -5,11 +5,14 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Star, Truck, Phone, MessageCircle, Share2, Gift } from "lucide-react";
 import { sfReader } from "@/lib/storefront";
-import { getProduct, getPopularSlugs } from "@/lib/catalog";
+import { getProduct, getPopularSlugs, getSmartOffers, getQuestions } from "@/lib/catalog";
+import { offerBadge } from "@/lib/offers";
 import { getPublicSettings } from "@/lib/settings";
 import { AddToCart } from "@/components/shop/add-to-cart";
 import { ProductGrid } from "@/components/shop/product-card";
 import { ReviewForm } from "@/components/shop/review-form";
+import { QuestionForm } from "@/components/shop/question-form";
+import { ScrollTop } from "@/components/shop/scroll-top";
 import { effectivePrice, tk } from "@/lib/format";
 
 export async function generateStaticParams() {
@@ -39,9 +42,10 @@ export default function ProductPage(props: PageProps<"/product/[slug]">) {
 
 async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   const { slug } = await params;
-  const [d, s] = await Promise.all([getProduct(decodeURIComponent(slug)), getPublicSettings()]);
+  const [d, s, smartOffers] = await Promise.all([getProduct(decodeURIComponent(slug)), getPublicSettings(), getSmartOffers()]);
   if (!d) notFound();
   const { product: p, variants, reviews, related } = d;
+  const questions = await getQuestions(p.id);
   const price = effectivePrice(p);
   const sf = sfReader(s.sf);
   const D = (k: string) => sf.str("details", k);
@@ -61,7 +65,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   const untracked = !p.track_inventory || p.is_digital || p.availability === "in_stock";
   const avail = pre ? "PreOrder" : out ? "OutOfStock" : p.availability === "in_stock" || untracked || p.stock > 0 ? "InStock" : "OutOfStock";
   const vpos = p.video_position || "last";
-  const offers = (p.offers ?? []).filter(Boolean);
+  const offers = [...smartOffers.filter((o) => !o.product_ids?.length || o.product_ids.includes(p.id)).map(offerBadge), ...(p.offers ?? [])].filter(Boolean);
   const relatedLimit = sf.num("details", "relatedLimit") || 10;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -83,6 +87,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
 
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-4 py-6">
+      <ScrollTop k={p.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav className={sf.bool("basic", "breadcrumbs") ? "text-sm text-slate-500 mb-4" : "sr-only"} aria-label="Breadcrumb">
         <Link href="/">হোম</Link>
@@ -176,6 +181,20 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
           ))}
         </ul>
         <ReviewForm productId={p.id} />
+      </section>
+
+      <section className="card p-5 mt-6">
+        <h2 className="text-lg font-bold mb-3">প্রশ্ন ও উত্তর ({questions.length})</h2>
+        {questions.length === 0 && <p className="text-slate-500 text-sm">এখনো কোনো প্রশ্ন নেই। প্রথম প্রশ্নটি আপনি করুন।</p>}
+        <ul className="divide-y divide-slate-100">
+          {questions.map((x) => (
+            <li key={x.id} className="py-3 text-sm">
+              <p><b>প্রশ্ন:</b> {x.question} <span className="text-xs text-slate-400">— {x.name}</span></p>
+              {x.answer && <p className="mt-1 text-slate-700"><b className="text-brand">উত্তর:</b> {x.answer}</p>}
+            </li>
+          ))}
+        </ul>
+        <QuestionForm productId={p.id} />
       </section>
 
       {sf.bool("details", "related") && related.length > 0 && (

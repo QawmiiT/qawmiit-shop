@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { getPublicSettings } from "@/lib/settings";
 import { sfReader } from "@/lib/storefront";
 import { Header } from "@/components/shop/header";
 import { Footer } from "@/components/shop/footer";
 import { CartProvider, CartCount } from "@/components/shop/cart";
-import { Tracking } from "@/components/shop/tracking";
+import { Tracking, VisitBeacon } from "@/components/shop/tracking";
 import { OfferPopup } from "@/components/shop/popup";
 import { BackToTop, CartDrawer, ContactBar } from "@/components/shop/extras";
 import { MessageCircle, House, LayoutGrid, ShoppingCart, PackageSearch, Phone } from "lucide-react";
@@ -64,6 +65,7 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
       )}
       {s.popup.enabled && <OfferPopup title={s.popup.title} text={s.popup.text} image={s.popup.image} link={s.popup.link} delay={s.popup.delaySeconds} />}
       {tracking}
+      <Suspense fallback={null}><VisitBeacon /></Suspense>
     </CartProvider>
   );
 }

@@ -7,9 +7,9 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/2bTQ5eKTwNqz4DK6cILCH/_buildManifest.js",
-    "static/2bTQ5eKTwNqz4DK6cILCH/_ssgManifest.js",
-    "static/2bTQ5eKTwNqz4DK6cILCH/_clientMiddlewareManifest.js"
+    "static/uApOuFtVMC8Ersy_SxBvM/_buildManifest.js",
+    "static/uApOuFtVMC8Ersy_SxBvM/_ssgManifest.js",
+    "static/uApOuFtVMC8Ersy_SxBvM/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/1khool47qy662.js",
@@ -120,6 +120,17 @@
       ]
     },
     "/(shop)/checkout/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/(shop)/contact/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
@@ -394,6 +405,28 @@
         13086
       ]
     },
+    "/admin/(panel)/bulk-descriptions/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/bulk-edit/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
     "/admin/(panel)/bundles/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
@@ -428,6 +461,17 @@
       ]
     },
     "/admin/(panel)/couriers/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/crm/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
@@ -482,6 +526,17 @@
         13086
       ]
     },
+    "/admin/(panel)/form-messages/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
     "/admin/(panel)/fraud/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
@@ -494,6 +549,17 @@
       ]
     },
     "/admin/(panel)/incomplete/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/insights/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",
@@ -636,6 +702,17 @@
         13086
       ]
     },
+    "/admin/(panel)/media/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
     "/admin/(panel)/offers/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
@@ -757,6 +834,17 @@
         13086
       ]
     },
+    "/admin/(panel)/questions/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
     "/admin/(panel)/reports/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
@@ -802,6 +890,17 @@
       ]
     },
     "/admin/(panel)/shipping/page": {
+      "otherChunks": [
+        "static/chunks/1khool47qy662.js",
+        "static/chunks/2od1x_ho1np80.js",
+        "static/chunks/3b3oldynzcdga.js",
+        "static/chunks/1cd8prl_6f9kz.js"
+      ],
+      "runtimeModuleIds": [
+        13086
+      ]
+    },
+    "/admin/(panel)/smart-offers/page": {
       "otherChunks": [
         "static/chunks/1khool47qy662.js",
         "static/chunks/2od1x_ho1np80.js",

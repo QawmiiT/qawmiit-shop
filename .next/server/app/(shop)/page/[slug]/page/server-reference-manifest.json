@@ -44,14 +44,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_2",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -83,14 +83,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_10",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -122,14 +122,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_5",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -161,14 +161,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_12",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -200,14 +200,53 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_16",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "808dee3cd828bc754f4e2e9182b5d34a785eb5294c": {
+      "workers": {
+        "app/(shop)/page/[slug]/page": {
+          "moduleId": 92556,
+          "async": false,
+          "durability": "80495a2cae491295613141bd9de949e4"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_18",
+      "filename": "src/lib/catalog.ts",
+      "durability": {
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -239,14 +278,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -278,14 +317,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_8",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -317,14 +356,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_13",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -356,14 +395,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_6",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -395,14 +434,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_14",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -434,14 +473,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_7",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -473,14 +512,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_4",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -512,14 +551,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_1",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -551,14 +590,53 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_11",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
+          "runtimeEnvVarsRead": [
+            "DATABASE_URL",
+            "DB_HOST",
+            "DB_NAME",
+            "DB_PASSWORD",
+            "DB_POOL_MAX",
+            "DB_PORT",
+            "DB_USER",
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
+            "TZ"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "NODE_DEBUG",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "c062dd198b73762596ca6be6172f19eaca41921796": {
+      "workers": {
+        "app/(shop)/page/[slug]/page": {
+          "moduleId": 92556,
+          "async": false,
+          "durability": "80495a2cae491295613141bd9de949e4"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_19",
+      "filename": "src/lib/catalog.ts",
+      "durability": {
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -590,14 +668,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_9",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -629,14 +707,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_3",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -668,14 +746,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_15",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -707,14 +785,14 @@
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b049b2d5aa1eb3b79a1a5172990d44f7"
+          "durability": "80495a2cae491295613141bd9de949e4"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_17",
       "filename": "src/lib/catalog.ts",
       "durability": {
-        "b049b2d5aa1eb3b79a1a5172990d44f7": {
-          "codeHash": "1597272291b18ed9892b559f2851dd98",
+        "80495a2cae491295613141bd9de949e4": {
+          "codeHash": "e26e1887abe6041a41df4f78931fecc1",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

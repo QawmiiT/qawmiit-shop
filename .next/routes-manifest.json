@@ -372,6 +372,18 @@
       "namedRegex": "^/admin/brands(?:/)?$"
     },
     {
+      "page": "/admin/bulk-descriptions",
+      "regex": "^/admin/bulk\\-descriptions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/bulk\\-descriptions(?:/)?$"
+    },
+    {
+      "page": "/admin/bulk-edit",
+      "regex": "^/admin/bulk\\-edit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/bulk\\-edit(?:/)?$"
+    },
+    {
       "page": "/admin/bundles",
       "regex": "^/admin/bundles(?:/)?$",
       "routeKeys": {},
@@ -394,6 +406,12 @@
       "regex": "^/admin/couriers(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/couriers(?:/)?$"
+    },
+    {
+      "page": "/admin/crm",
+      "regex": "^/admin/crm(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/crm(?:/)?$"
     },
     {
       "page": "/admin/customers",
@@ -420,6 +438,12 @@
       "namedRegex": "^/admin/employees(?:/)?$"
     },
     {
+      "page": "/admin/form-messages",
+      "regex": "^/admin/form\\-messages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/form\\-messages(?:/)?$"
+    },
+    {
       "page": "/admin/fraud",
       "regex": "^/admin/fraud(?:/)?$",
       "routeKeys": {},
@@ -430,6 +454,12 @@
       "regex": "^/admin/incomplete(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/incomplete(?:/)?$"
+    },
+    {
+      "page": "/admin/insights",
+      "regex": "^/admin/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/insights(?:/)?$"
     },
     {
       "page": "/admin/integrations",
@@ -504,6 +534,12 @@
       "namedRegex": "^/admin/marketing/tiktok(?:/)?$"
     },
     {
+      "page": "/admin/media",
+      "regex": "^/admin/media(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/media(?:/)?$"
+    },
+    {
       "page": "/admin/offers",
       "regex": "^/admin/offers(?:/)?$",
       "routeKeys": {},
@@ -558,6 +594,12 @@
       "namedRegex": "^/admin/purchases(?:/)?$"
     },
     {
+      "page": "/admin/questions",
+      "regex": "^/admin/questions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/questions(?:/)?$"
+    },
+    {
       "page": "/admin/reports",
       "regex": "^/admin/reports(?:/)?$",
       "routeKeys": {},
@@ -586,6 +628,12 @@
       "regex": "^/admin/shipping(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/shipping(?:/)?$"
+    },
+    {
+      "page": "/admin/smart-offers",
+      "regex": "^/admin/smart\\-offers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/smart\\-offers(?:/)?$"
     },
     {
       "page": "/admin/sms",
@@ -642,6 +690,12 @@
       "namedRegex": "^/api/coupon(?:/)?$"
     },
     {
+      "page": "/api/forms",
+      "regex": "^/api/forms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/forms(?:/)?$"
+    },
+    {
       "page": "/api/import/woo",
       "regex": "^/api/import/woo(?:/)?$",
       "routeKeys": {},
@@ -658,6 +712,12 @@
       "regex": "^/api/ivr(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/ivr(?:/)?$"
+    },
+    {
+      "page": "/api/offers",
+      "regex": "^/api/offers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/offers(?:/)?$"
     },
     {
       "page": "/api/orders",
@@ -678,10 +738,22 @@
       "namedRegex": "^/api/payments/sslcommerz/callback(?:/)?$"
     },
     {
+      "page": "/api/questions",
+      "regex": "^/api/questions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/questions(?:/)?$"
+    },
+    {
       "page": "/api/reviews",
       "regex": "^/api/reviews(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/reviews(?:/)?$"
+    },
+    {
+      "page": "/api/t",
+      "regex": "^/api/t(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/t(?:/)?$"
     },
     {
       "page": "/api/upload",
@@ -718,6 +790,12 @@
       "regex": "^/checkout(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/checkout(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
     },
     {
       "page": "/favicon.ico",

@@ -1,0 +1,37 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/_next/static/chunks/15fvab7f1p7rm.js"
+c:"/_next/static/chunks/0q2q33upfx6t9.js"
+d:I[5014,["$4","$b","$c"],"default"]
+e:I[80771,["$4","$b","$c"],"ContactForm"]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+18:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:300
+9:C
+13:X
+13:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"mx-auto max-w-4xl px-4 py-8 grid md:grid-cols-[1fr_1.4fr] gap-6","children":[["$","div",null,{"className":"space-y-3","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"যোগাযোগ"}],["$","p",null,{"className":"flex items-center gap-2","children":[["$","$Ld",null,{"icon":{"name":"phone","size":24,"node":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384","key":"9njp5v"}]]},"className":"text-brand","size":18}]," ",["$","a",null,{"href":"tel:01XXXXXXXXX","children":"01XXXXXXXXX"}]]}],"",["$","p",null,{"className":"flex items-start gap-2","children":[["$","$Ld",null,{"icon":{"name":"map-pin","size":24,"node":[["path",{"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0","key":"1r0f0z"}],["circle",{"cx":"12","cy":"10","r":"3","key":"ilqhr7"}]]},"className":"text-brand shrink-0 mt-0.5","size":18}]," ","Dhaka, Bangladesh"]}]]}],["$","div",null,{"className":"space-y-4","children":[["$","$Le",null,{}],["$","$Le",null,{"kind":"phone","title":"ফোন নম্বর দিন, আমরা কল করব"}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/0q2q33upfx6t9.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":"$13","s":"$9"}}]]
+2:[["children",{"s":"contact","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(shop)","h":114690,"c":"$Q2"}]]
+1a:X
+1a:C
+1d:X
+1d:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f766e"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"যোগাযোগ | My Shop"}],["$","meta","1",{"name":"description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","2",{"name":"generator","content":"Qawmi iT"}],["$","meta","3",{"property":"og:title","content":"যোগাযোগ | My Shop"}],["$","meta","4",{"property":"og:description","content":"সেরা পণ্য, সেরা দামে"}],["$","meta","5",{"property":"og:site_name","content":"My Shop"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"যোগাযোগ | My Shop"}],["$","meta","9",{"name":"twitter:description","content":"সেরা পণ্য, সেরা দামে"}],["$","link","10",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":"$1a","s":"$9"}},"u":"$@1b","a":"$@1c","b":"uApOuFtVMC8Ersy_SxBvM","r":"$1d"}
+11:null
+1b:false
+1c:[]
+7:"$undefined"
+19:"$undefined"
+12:"$undefined"

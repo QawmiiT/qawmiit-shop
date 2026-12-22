@@ -4,7 +4,7 @@ import {
   MessageSquare, Landmark, BarChart3, Target, UserCog, Settings, PlusCircle, Printer, Factory, ClipboardList, Newspaper, UserCircle,
   Gift, Globe, Music2, Tags, LineChart, Search, Percent, MessagesSquare, Puzzle, PhoneCall, Ban, FolderOpen, PanelsTopLeft,
   ClipboardCheck, Link2, SlidersHorizontal, ShieldCheck, KeyRound, LifeBuoy, Lock, Calculator, ThumbsUp,
-  BookOpen, NotebookPen, Receipt, FileBarChart,
+  BookOpen, NotebookPen, Receipt, FileBarChart, Headset, HelpCircle, Images, Table2, FileStack, Activity, Inbox,
 } from "lucide-react";
 
 export type Icon = typeof LayoutDashboard;
@@ -27,6 +27,7 @@ export const NAV: NavGroup[] = [
       { key: "incomplete", label: "Incomplete Orders", href: "/admin/incomplete", icon: ShoppingCart, desc: "চেকআউটে থেমে যাওয়া কাস্টমার, কল করে কনভার্ট" },
       { key: "pos", label: "POS", href: "/admin/pos", icon: Store, desc: "দোকানে সরাসরি বিক্রি, স্টক অটো আপডেট" },
       { key: "orders", label: "Bulk Invoice", href: "/admin/invoices", icon: Printer, desc: "এক ক্লিকে একাধিক ইনভয়েস/লেবেল প্রিন্ট" },
+      { key: "orders", label: "CRM", href: "/admin/crm", icon: Headset, badge: "NEW", desc: "কল কিউ: লিড ভাগ, ফলো-আপ রিমাইন্ডার, কল রেজাল্ট" },
     ],
   },
   {
@@ -34,6 +35,7 @@ export const NAV: NavGroup[] = [
     icon: Package,
     items: [
       { key: "products", label: "Products", href: "/admin/products", icon: Package, desc: "ছবি, দাম, ভ্যারিয়েন্ট, SEO, ভিডিও" },
+      { key: "products", label: "Bulk Edit (দাম/স্টক)", href: "/admin/bulk-edit", icon: Table2, badge: "NEW", desc: "এক পেজে সব প্রোডাক্টের দাম, অফার দাম ও স্টক এডিট" },
       { key: "products", label: "Bundles", href: "/admin/bundles", icon: Gift, desc: "কাস্টমার নির্দিষ্ট পণ্য থেকে বক্স ভরে এক দামে কিনবে" },
       { key: "products", label: "Categories", href: "/admin/categories", icon: FolderTree, desc: "ক্যাটাগরি ও সাব-ক্যাটাগরি" },
       { key: "products", label: "Brands", href: "/admin/brands", icon: BadgeCheck, desc: "ব্র্যান্ড ম্যানেজমেন্ট" },
@@ -41,6 +43,8 @@ export const NAV: NavGroup[] = [
       { key: "products", label: "Purchases", href: "/admin/purchases", icon: ClipboardList, desc: "মাল কেনা, স্টক অটো বাড়ে, ক্রয় মূল্য আপডেট" },
       { key: "products", label: "Inventory", href: "/admin/inventory", icon: Boxes, desc: "লো-স্টক অ্যালার্ট, দ্রুত স্টক আপডেট" },
       { key: "products", label: "Reviews", href: "/admin/reviews", icon: Star, desc: "কাস্টমার রিভিউ অ্যাপ্রুভ/ডিলিট" },
+      { key: "products", label: "Questions", href: "/admin/questions", icon: HelpCircle, badge: "NEW", desc: "প্রোডাক্ট পেজে কাস্টমারের প্রশ্নের উত্তর দিন" },
+      { key: "products", label: "Bulk Descriptions", href: "/admin/bulk-descriptions", icon: FileStack, badge: "NEW", desc: "একটা বিবরণ অনেক প্রোডাক্টে একসাথে বসান" },
     ],
   },
   {
@@ -57,6 +61,7 @@ export const NAV: NavGroup[] = [
       { heading: "SEO", icon: Search },
       { key: "marketing", label: "Technical", href: "/admin/marketing/seo", icon: Search, desc: "হোমপেজ টাইটেল, মেটা ডেসক্রিপশন, কিওয়ার্ড" },
       { heading: "Offers", icon: Zap },
+      { key: "marketing", label: "Smart Offers", href: "/admin/smart-offers", icon: Gift, badge: "NEW", desc: "Quantity, Buy X Get Y, ফ্রি গিফট, প্রথম অর্ডার, ফ্রি ডেলিভারি, অনলাইন পেমেন্টে ছাড়" },
       { key: "marketing", label: "Flash Sale", href: "/admin/offers", icon: Zap, desc: "ফ্ল্যাশ সেল কাউন্টডাউন, কম্বো, পপআপ অফার" },
       { key: "marketing", label: "Coupons", href: "/admin/coupons", icon: TicketPercent, desc: "পার্সেন্ট/ফিক্সড, মিনিমাম অর্ডার, লিমিট, ফ্রি শিপিং" },
       { key: "marketing", label: "Discounts", href: "/admin/discounts", icon: Percent, desc: "কার্টের দাম অনুযায়ী অটো ছাড় (কন্ডিশনাল ডিসকাউন্ট)" },
@@ -67,6 +72,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   { title: "Auto Call", icon: PhoneCall, href: "/admin/auto-call", key: "orders", badge: "NEW", desc: "অর্ডারের পর অটো IVR কল, ১ চাপলে কনফার্ম", items: [] },
+  { title: "Insights", icon: Activity, href: "/admin/insights", key: "reports", badge: "NEW", desc: "লাইভ ভিজিটর, কোন সোর্স থেকে সেল, প্রোডাক্ট ভিউ বনাম অর্ডার", items: [] },
   {
     title: "Accounting (হিসাব)",
     icon: Calculator,
@@ -90,6 +96,7 @@ export const NAV: NavGroup[] = [
       { key: "customers", label: "All Customers", href: "/admin/customers", icon: Users, desc: "অর্ডার হিস্টোরি, মোট খরচ, ব্লক" },
       { key: "fraud", label: "Block List", href: "/admin/blocklist", icon: Ban, desc: "ফোন/IP ব্লক লিস্ট" },
       { key: "fraud", label: "Fraud Checker", href: "/admin/fraud", icon: ShieldAlert, desc: "ফোন চেক, কুরিয়ার সাকসেস রেট" },
+      { key: "customers", label: "Form messages", href: "/admin/form-messages", icon: Inbox, badge: "NEW", desc: "কন্টাক্ট, নিউজলেটার ও কল-ব্যাক ফর্মের মেসেজ" },
     ],
   },
   {
@@ -108,6 +115,7 @@ export const NAV: NavGroup[] = [
       { key: "website", label: "Storefront Builder", href: "/admin/theme", icon: Palette, desc: "লোগো, কালার, নোটিশ বার, হোমপেজ" },
       { key: "website", label: "Banners / Slider", href: "/admin/banners", icon: ImageIcon, desc: "হোমপেজ স্লাইডার ও প্রোমো ব্যানার" },
       { key: "marketing", label: "Landing Page Builder", href: "/admin/landing", icon: LayoutTemplate, desc: "ব্লক বিল্ডার দিয়ে আনলিমিটেড ল্যান্ডিং পেজ" },
+      { key: "website", label: "Media Library", href: "/admin/media", icon: Images, badge: "NEW", desc: "আপলোড করা সব ছবি এক জায়গায়, আপলোড, লিংক কপি, ডিলিট" },
       { key: "website", label: "General Pages", href: "/admin/pages", icon: FileText, desc: "About, Privacy, Return Policy ইত্যাদি" },
     ],
   },

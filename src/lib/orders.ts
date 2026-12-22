@@ -13,6 +13,8 @@ import { courierReport } from "./integrations/courier-report";
 import { sendSms, fillTemplate } from "./integrations/messaging";
 import { sendCapiEvent } from "./integrations/capi";
 import { bkashCreate, sslInit } from "./integrations/payments";
+import { loadSmartOffers } from "./catalog";
+import { applyOffers } from "./offers";
 
 export const OrderInput = z.object({
   name: z.string().trim().min(2, "নাম দিন").max(100),
@@ -148,7 +150,18 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   }
   if (s.checkout.minOrder && subtotal < s.checkout.minOrder && ctx.source !== "pos") throw new OrderError(`সর্বনিম্ন অর্ডার ${s.checkout.minOrder} টাকা`);
 
-  let discount = tierDiscount(s.discounts, subtotal);
+  // Smart offers (quantity packs, buy X get Y, gifts, first order, free delivery, pay online). Not for fixed-price bundles.
+  const smartList = input.bundleId || ctx.source === "pos" ? [] : await loadSmartOffers();
+  const isFirst = smartList.some((o) => o.type === "first_order") ? !(await one("SELECT 1 x FROM orders WHERE phone = $1 AND status <> 'cancelled' LIMIT 1", [phone])) : false;
+  const smart = applyOffers(smartList, lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.price })), { isFirst, payOnline: input.paymentMethod !== "cod" });
+  if (smart.gifts.length) {
+    const gp = await q<{ id: number; name: string; cost_price: number | null }>("SELECT id, name, cost_price FROM products WHERE id IN ($1) AND active AND availability <> 'out_of_stock'", [smart.gifts.map((g) => g.productId)]);
+    for (const g of smart.gifts) {
+      const p = gp.find((x) => x.id === g.productId);
+      if (p) lines.push({ productId: p.id, variantId: null, name: p.name, variantName: "উপহার", price: 0, cost: p.cost_price, qty: g.qty, total: 0, freeShipping: true, tracked: false, kg: 0, adv: 0 });
+    }
+  }
+  let discount = Math.min(subtotal, tierDiscount(s.discounts, subtotal) + smart.discount);
   let couponCode: string | null = null;
   let couponFreeShip = false;
   if (input.coupon) {
@@ -158,8 +171,8 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
     couponFreeShip = c.freeShipping;
   }
   const zone = input.zoneId ? await one<ShipZone>("SELECT id, name, charge, w_half, w_one, w_two, w_extra FROM shipping_zones WHERE id = $1", [input.zoneId]) : null;
-  const allFree = lines.every((l) => l.freeShipping);
-  const freeShip = ctx.source === "pos" || couponFreeShip || allFree || (s.checkout.freeShippingOver > 0 && subtotal >= s.checkout.freeShippingOver);
+  const allFree = lines.filter((l) => l.price > 0).every((l) => l.freeShipping);
+  const freeShip = ctx.source === "pos" || couponFreeShip || smart.freeShipping || allFree || (s.checkout.freeShippingOver > 0 && subtotal >= s.checkout.freeShippingOver);
   const shipping = freeShip ? 0 : zoneCharge(zone, lines.reduce((a, l) => a + l.kg, 0));
   const total = Math.max(0, subtotal + shipping - discount);
   const advance = ctx.source === "pos" || ctx.adminId ? 0 : Math.min(
