@@ -276,3 +276,30 @@ export async function getHomeExtras(slugs: string[], limit: number) {
   ]);
   return { byCategory: byCategory.filter((c) => c.products.length), brands, posts };
 }
+
+/** Active smart offers (qty, buy X get Y, gift, first order, free delivery, pay online). */
+export async function getSmartOffers() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("offers");
+  return loadSmartOffers();
+}
+
+export async function loadSmartOffers() {
+  return q<import("./offers").SmartOffer>(
+    `SELECT id, type, title, product_ids, config FROM offers
+     WHERE type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online') AND active
+       AND (starts_at IS NULL OR starts_at <= now()) AND (ends_at IS NULL OR ends_at > now())
+     ORDER BY id`,
+  );
+}
+
+export async function getQuestions(productId: number) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products");
+  return q<{ id: number; name: string; question: string; answer: string | null }>(
+    "SELECT id, name, question, answer FROM product_questions WHERE product_id = $1 AND status = 'approved' ORDER BY id DESC LIMIT 30",
+    [productId],
+  );
+}

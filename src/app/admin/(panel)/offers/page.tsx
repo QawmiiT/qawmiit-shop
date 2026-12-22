@@ -13,7 +13,7 @@ type O = { id: number; type: string; title: string; product_ids: number[]; disco
 
 export default async function Page() {
   await requireAdmin("marketing");
-  const [rows, products] = await Promise.all([q<O>("SELECT * FROM offers ORDER BY COALESCE(JSON_VALUE(config, '$.serial'), 999) + 0, id DESC"), q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000")]);
+  const [rows, products] = await Promise.all([q<O>("SELECT * FROM offers WHERE type IN ('flash', 'combo') ORDER BY COALESCE(JSON_VALUE(config, '$.serial'), 999) + 0, id DESC"), q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000")]);
   return (
     <div className="space-y-4">
       <PageHead title="অফার ম্যানেজমেন্ট" icon={Zap} />

@@ -10,6 +10,8 @@ import type { PublicSettings } from "@/lib/settings";
 
 import { zoneCharge, type ShipZone } from "@/lib/shipping";
 import { isOutsideDhaka } from "@/lib/advance";
+import { applyOffers, type SmartOffer } from "@/lib/offers";
+import { Gift } from "lucide-react";
 
 type Zone = ShipZone;
 
@@ -93,8 +95,26 @@ export function CheckoutForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  // Smart offers preview (the server recomputes on order).
+  const [smartOffers, setSmartOffers] = useState<SmartOffer[]>([]);
+  const [isFirst, setIsFirst] = useState(false);
+  const offerPhone = normalizePhone(form.phone);
+  useEffect(() => {
+    if (bundle) return;
+    let live = true;
+    fetch(`/api/offers${offerPhone ? `?phone=${offerPhone}` : ""}`).then((r) => r.json()).then((d) => {
+      if (!live) return;
+      setSmartOffers(d.offers ?? []);
+      setIsFirst(!!d.isFirst);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [offerPhone, bundle]);
+  const smart = useMemo(
+    () => applyOffers(smartOffers, items.map((i) => ({ productId: i.productId, qty: i.qty, price: i.price })), { isFirst, payOnline: method !== "cod" }),
+    [smartOffers, items, isFirst, method],
+  );
   const zone = zones.find((z) => z.id === zoneId);
-  const freeShip = discount?.freeShipping || (checkout.freeShippingOver > 0 && subtotal >= checkout.freeShippingOver);
+  const freeShip = smart.freeShipping || discount?.freeShipping || (checkout.freeShippingOver > 0 && subtotal >= checkout.freeShippingOver);
   const kg = items.reduce((a, b) => a + (b.kg ?? 0) * b.qty, 0);
   const allFree = items.length > 0 && items.every((i) => i.free);
   const shipping = freeShip || allFree ? 0 : zoneCharge(zone, kg);
@@ -102,7 +122,7 @@ export function CheckoutForm({
     items.reduce((a, b) => a + (b.adv ?? 0) * b.qty, 0) + (checkout.advanceForOutsideDhaka > 0 && isOutsideDhaka(zone?.name) ? checkout.advanceForOutsideDhaka : 0),
     subtotal + shipping,
   );
-  const autoDiscount = discounts ? tierDiscount(discounts, subtotal) : 0;
+  const autoDiscount = Math.min(subtotal, (discounts ? tierDiscount(discounts, subtotal) : 0) + smart.discount);
   const total = Math.max(0, subtotal + shipping - (discount?.amount ?? 0) - autoDiscount);
 
   const started = useRef(false);
@@ -311,6 +331,12 @@ export function CheckoutForm({
             </li>
           ))}
         </ul>
+        {smart.applied.length > 0 && (
+          <ul className="rounded-lg bg-emerald-50 border border-emerald-200 p-2 text-xs text-emerald-800 space-y-1">
+            {smart.applied.map((a) => <li key={a.id} className="flex justify-between gap-2"><span className="flex items-center gap-1"><Gift size={12} /> {a.title}</span>{a.amount > 0 && <span>-{tk(a.amount)}</span>}</li>)}
+            {smart.gifts.map((g) => <li key={`g${g.productId}`}>🎁 উপহার: {g.name} x{g.qty}</li>)}
+          </ul>
+        )}
         {on("coupon", true) && <div className="flex gap-2">
           <input className="input" placeholder="কুপন কোড" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} aria-label="কুপন কোড" />
           <button type="button" className="btn btn-ghost" onClick={applyCoupon} disabled={!coupon}><TicketPercent size={16} /> প্রয়োগ</button>

@@ -490,3 +490,73 @@ CREATE TABLE IF NOT EXISTS acc_lines (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX IF NOT EXISTS acc_lines_journal_idx ON acc_lines(journal_id);
 CREATE INDEX IF NOT EXISTS acc_lines_account_idx ON acc_lines(account_id);
+
+-- ===== V6 features (2026-12-22) =====
+CREATE TABLE IF NOT EXISTS product_questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id int NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20),
+  question text NOT NULL,
+  answer text,
+  status VARCHAR(16) NOT NULL DEFAULT 'pending',   -- pending | approved | rejected | spam
+  source VARCHAR(16) NOT NULL DEFAULT 'shopper',   -- shopper | admin
+  answered_by int REFERENCES admins(id) ON DELETE SET NULL,
+  answered_at DATETIME(3),
+  ip VARCHAR(64),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS pq_product_idx ON product_questions(product_id, status);
+
+CREATE TABLE IF NOT EXISTS crm_leads (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120),
+  phone VARCHAR(20) NOT NULL,
+  source VARCHAR(24) NOT NULL DEFAULT 'manual',    -- manual | incomplete | customer | form
+  note text,
+  status VARCHAR(16) NOT NULL DEFAULT 'new',       -- new | called | follow_up | won | lost
+  last_outcome VARCHAR(24),
+  calls INT NOT NULL DEFAULT 0,
+  assigned_to int REFERENCES admins(id) ON DELETE SET NULL,
+  next_at DATETIME(3),
+  last_called_at DATETIME(3),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS crm_leads_assigned_idx ON crm_leads(assigned_to, status);
+CREATE INDEX IF NOT EXISTS crm_leads_phone_idx ON crm_leads(phone);
+
+CREATE TABLE IF NOT EXISTS crm_activity (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  lead_id int NOT NULL REFERENCES crm_leads(id) ON DELETE CASCADE,
+  admin_id int REFERENCES admins(id) ON DELETE SET NULL,
+  outcome VARCHAR(24) NOT NULL,
+  note text,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS form_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(16) NOT NULL DEFAULT 'contact',     -- contact | newsletter | phone
+  name VARCHAR(120),
+  phone VARCHAR(20),
+  email VARCHAR(191),
+  message text,
+  page VARCHAR(191),
+  status VARCHAR(16) NOT NULL DEFAULT 'new',       -- new | read | archived
+  ip VARCHAR(64),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS page_views (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  sid VARCHAR(40) NOT NULL,                        -- anonymous visitor id (random, per browser)
+  path VARCHAR(191) NOT NULL,
+  product_id int,
+  source VARCHAR(32),                              -- facebook | google | tiktok | direct | other
+  utm_campaign VARCHAR(120),
+  device VARCHAR(10),                              -- mobile | desktop
+  event VARCHAR(16) NOT NULL DEFAULT 'view',       -- view | cart | checkout
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX IF NOT EXISTS pv_created_idx ON page_views(created_at);
+CREATE INDEX IF NOT EXISTS pv_product_idx ON page_views(product_id, created_at);

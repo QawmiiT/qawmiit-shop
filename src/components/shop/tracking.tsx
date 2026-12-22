@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 type W = Window & {
   dataLayer?: unknown[];
@@ -89,10 +90,53 @@ function fire(event: string, data: Record<string, unknown>, eventId?: string) {
 /** Track a standard ecommerce event (ViewContent, AddToCart, InitiateCheckout, Purchase). */
 export function track(event: string, data: Record<string, unknown> = {}, eventId?: string) {
   if (typeof window === "undefined") return;
+  const own = ({ AddToCart: "cart", InitiateCheckout: "checkout", Purchase: "purchase" } as Record<string, string>)[event];
+  if (own) beacon(own, Number((data.content_ids as string[] | undefined)?.[0]) || undefined);
   const w = window as W;
   if (!w.__qitLoaded) {
     (w.__qitQueue ||= []).push([event, data, eventId]);
     return;
   }
   fire(event, data, eventId);
+}
+
+/* ---------- first-party visit counter for Admin › Insights (no cookies, no third party) ---------- */
+function visitorId() {
+  try {
+    let v = localStorage.getItem("qit_vid");
+    if (!v) {
+      v = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("qit_vid", v);
+    }
+    return v;
+  } catch {
+    return "anon";
+  }
+}
+
+function beacon(event: string, productId?: number) {
+  try {
+    const u = new URL(location.href);
+    const body = JSON.stringify({
+      sid: visitorId(), path: u.pathname, event, productId,
+      ref: document.referrer, utm: u.searchParams.get("utm_source") || (u.searchParams.has("fbclid") ? "facebook" : u.searchParams.has("gclid") ? "google" : u.searchParams.has("ttclid") ? "tiktok" : ""),
+      campaign: u.searchParams.get("utm_campaign") || "",
+      mobile: matchMedia("(max-width: 768px)").matches,
+    });
+    if (!navigator.sendBeacon?.("/api/t", new Blob([body], { type: "application/json" }))) fetch("/api/t", { method: "POST", body, keepalive: true }).catch(() => {});
+  } catch {}
+}
+
+/** Counts a page view on every route change, after the page is idle (keeps PageSpeed unaffected). */
+export function VisitBeacon({ productId }: { productId?: number }) {
+  const path = usePathname();
+  useEffect(() => {
+    const go = () => beacon("view", productId);
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const t = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 4000 }) : window.setTimeout(go, 2000);
+    return () => {
+      if (!w.requestIdleCallback) clearTimeout(t);
+    };
+  }, [path, productId]);
+  return null;
 }
