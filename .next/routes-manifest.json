@@ -110,6 +110,23 @@
       ]
     },
     {
+      "page": "/admin/print-templates/[id]",
+      "regex": "^/admin/print\\-templates/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/print\\-templates/(?<nxtPid>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/admin/print-templates/[id].segments/admin/!KHBhbmVsKQ/print-templates/$d$id$segment",
+          "source": "^/admin/print\\-templates/(?<nxtPid>[^/]+?)\\.segments/admin/!KHBhbmVsKQ/print\\-templates/\\$d\\$id(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPid": "nxtPid"
+          }
+        }
+      ]
+    },
+    {
       "page": "/admin/products/[id]",
       "regex": "^/admin/products/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -576,6 +593,12 @@
       "namedRegex": "^/admin/pos(?:/)?$"
     },
     {
+      "page": "/admin/print-templates",
+      "regex": "^/admin/print\\-templates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/print\\-templates(?:/)?$"
+    },
+    {
       "page": "/admin/products",
       "regex": "^/admin/products(?:/)?$",
       "routeKeys": {},
@@ -592,6 +615,12 @@
       "regex": "^/admin/purchases(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/purchases(?:/)?$"
+    },
+    {
+      "page": "/admin/purchases/print",
+      "regex": "^/admin/purchases/print(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/purchases/print(?:/)?$"
     },
     {
       "page": "/admin/questions",

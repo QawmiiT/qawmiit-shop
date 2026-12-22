@@ -43,6 +43,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
       <PageHead title={`অর্ডার #${o.order_no}`} icon={ShoppingBag}>
         <StatusBadge status={o.status} label={STATUS_LABEL} />
         <Link href={`/admin/invoices?ids=${o.id}`} className="btn btn-ghost"><Printer size={16} /> ইনভয়েস</Link>
+        <Link href={`/admin/invoices?kind=sticker&ids=${o.id}`} className="btn btn-ghost"><Printer size={16} /> স্টিকার</Link>
       </PageHead>
       {o.duplicate_of && <p className="card p-3 bg-amber-50 border-amber-200 text-sm">⚠️ এটি সম্ভবত ডুপ্লিকেট অর্ডার। আগের অর্ডার: <Link className="text-brand font-semibold" href={`/admin/orders/${o.duplicate_of}`}>দেখুন</Link></p>}
       <Panel>

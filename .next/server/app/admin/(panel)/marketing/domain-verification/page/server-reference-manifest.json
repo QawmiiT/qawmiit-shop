@@ -5,14 +5,14 @@
         "app/admin/(panel)/marketing/domain-verification/page": {
           "moduleId": 96927,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "b635449cc6d14c42013c180aa41c6c71": {
-          "codeHash": "1cc5d2e70779f9a2a60af799b41bddba",
+        "2714051971b4c0dd12dcc94add20e875": {
+          "codeHash": "56de66ff39d388774b3202fade42eb38",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",

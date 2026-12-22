@@ -36,6 +36,7 @@ export async function bulkAction(form: FormData) {
   const action = str(form, "action");
   if (!ids.length) return;
   if (action === "print") redirect(`/admin/invoices?ids=${ids.join(",")}`);
+  if (action === "sticker") redirect(`/admin/invoices?kind=sticker&ids=${ids.join(",")}`);
   if (action.startsWith("courier:")) {
     await bookMany(ids, action.slice(8), admin.id);
   } else if (action.startsWith("assign:")) {

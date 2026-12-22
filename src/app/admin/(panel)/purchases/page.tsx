@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Printer } from "lucide-react";
 import { Truck as TruckIcon, ClipboardList } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/db";
@@ -45,7 +47,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/purchases
         <table className="admin"><thead><tr><th>#</th><th>তারিখ</th><th>সাপ্লায়ার</th><th>পণ্য</th><th>মোট</th><th>বাকি</th><th></th></tr></thead><tbody>
           {rows.map((r) => (
             <tr key={r.id}><td>{r.id}{r.ref && <p className="text-xs text-slate-500">{r.ref}</p>}</td><td className="text-xs">{r.date}</td><td>{r.supplier ?? "—"}</td><td className="text-xs max-w-64">{r.items}</td><td>{tk(r.total)}</td><td className={r.total > r.paid ? "text-rose-600" : ""}>{tk(r.total - r.paid)}</td>
-              <td>{r.total > r.paid && <form action={payPurchase} className="flex gap-1"><input type="hidden" name="id" value={r.id} /><input name="amount" type="number" className="input py-1 w-24 text-xs" placeholder="৳" aria-label="পরিশোধ" /><Submit className="btn btn-ghost py-1 text-xs">পরিশোধ</Submit></form>}</td></tr>
+              <td className="flex gap-1"><Link href={`/admin/purchases/print?id=${r.id}`} className="btn btn-ghost py-1 text-xs" title="ভাউচার প্রিন্ট"><Printer size={14} /> ভাউচার</Link>{r.total > r.paid && <form action={payPurchase} className="flex gap-1"><input type="hidden" name="id" value={r.id} /><input name="amount" type="number" className="input py-1 w-24 text-xs" placeholder="৳" aria-label="পরিশোধ" /><Submit className="btn btn-ghost py-1 text-xs">পরিশোধ</Submit></form>}</td></tr>
           ))}
         </tbody></table>
       </Panel>

@@ -4,7 +4,7 @@ import {
   MessageSquare, Landmark, BarChart3, Target, UserCog, Settings, PlusCircle, Printer, Factory, ClipboardList, Newspaper, UserCircle,
   Gift, Globe, Music2, Tags, LineChart, Search, Percent, MessagesSquare, Puzzle, PhoneCall, Ban, FolderOpen, PanelsTopLeft,
   ClipboardCheck, Link2, SlidersHorizontal, ShieldCheck, KeyRound, LifeBuoy, Lock, Calculator, ThumbsUp,
-  BookOpen, NotebookPen, Receipt, FileBarChart, Headset, HelpCircle, Images, Table2, FileStack, Activity, Inbox, LayoutPanelTop, House, PartyPopper,
+  BookOpen, NotebookPen, Receipt, FileBarChart, Headset, HelpCircle, Images, Table2, FileStack, Activity, Inbox, LayoutPanelTop, House, PartyPopper, ReceiptText,
 } from "lucide-react";
 
 export type Icon = typeof LayoutDashboard;
@@ -27,6 +27,7 @@ export const NAV: NavGroup[] = [
       { key: "incomplete", label: "Incomplete Orders", href: "/admin/incomplete", icon: ShoppingCart, desc: "চেকআউটে থেমে যাওয়া কাস্টমার, কল করে কনভার্ট" },
       { key: "pos", label: "POS", href: "/admin/pos", icon: Store, desc: "দোকানে সরাসরি বিক্রি, স্টক অটো আপডেট" },
       { key: "orders", label: "Bulk Invoice", href: "/admin/invoices", icon: Printer, desc: "এক ক্লিকে একাধিক ইনভয়েস/লেবেল প্রিন্ট" },
+      { key: "settings", label: "Print Templates", href: "/admin/print-templates", icon: ReceiptText, badge: "NEW", desc: "ইনভয়েস, স্টিকার ও পারচেজ ভাউচারের ডিজাইন বাছাই ও কাস্টমাইজ" },
       { key: "orders", label: "CRM", href: "/admin/crm", icon: Headset, badge: "NEW", desc: "কল কিউ: লিড ভাগ, ফলো-আপ রিমাইন্ডার, কল রেজাল্ট" },
     ],
   },

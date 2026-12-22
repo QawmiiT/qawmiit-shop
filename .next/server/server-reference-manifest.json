@@ -3833,544 +3833,559 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/blog/[slug]/page": {
           "moduleId": 38522,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/blog/page": {
           "moduleId": 50208,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/bundle/[slug]/page": {
           "moduleId": 9572,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/cart/page": {
           "moduleId": 6598,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/category/[slug]/page": {
           "moduleId": 54105,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/checkout/page": {
           "moduleId": 24058,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/contact/page": {
           "moduleId": 22899,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/order/[no]/page": {
           "moduleId": 28086,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/page": {
           "moduleId": 93291,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/page/[slug]/page": {
           "moduleId": 92556,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/product/[slug]/page": {
           "moduleId": 11903,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/products/page": {
           "moduleId": 39701,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/search/page": {
           "moduleId": 58014,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/track/invoice/page": {
           "moduleId": 27962,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/(shop)/track/page": {
           "moduleId": 12949,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/_not-found/page": {
           "moduleId": 2013,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/bank/page": {
           "moduleId": 53529,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/chart/page": {
           "moduleId": 72162,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/expenses/page": {
           "moduleId": 2549,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/journal/page": {
           "moduleId": 22759,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/mushak/[id]/page": {
           "moduleId": 50735,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/page": {
           "moduleId": 62265,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/reports/page": {
           "moduleId": 67170,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/accounts/vat/page": {
           "moduleId": 80283,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/auto-call/page": {
           "moduleId": 37711,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/backend/page": {
           "moduleId": 33012,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/banners/page": {
           "moduleId": 58497,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/blocklist/page": {
           "moduleId": 96493,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/blog-categories/page": {
           "moduleId": 13329,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/blog/[id]/page": {
           "moduleId": 12901,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/blog/page": {
           "moduleId": 72018,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/brands/page": {
           "moduleId": 81063,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/bulk-descriptions/page": {
           "moduleId": 77507,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/bulk-edit/page": {
           "moduleId": 23807,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/bundles/page": {
           "moduleId": 76067,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/categories/page": {
           "moduleId": 96546,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/coupons/page": {
           "moduleId": 84473,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/couriers/page": {
           "moduleId": 2878,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/crm/page": {
           "moduleId": 9406,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/customers/page": {
           "moduleId": 21903,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/discounts/page": {
           "moduleId": 26687,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/domain/page": {
           "moduleId": 78805,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/employees/page": {
           "moduleId": 92231,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/form-messages/page": {
           "moduleId": 61757,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/fraud/page": {
           "moduleId": 56147,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/incomplete/page": {
           "moduleId": 56050,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/insights/page": {
           "moduleId": 77936,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/integrations/page": {
           "moduleId": 4756,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/inventory/page": {
           "moduleId": 93148,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/invoices/page": {
           "moduleId": 4811,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/landing/[id]/page": {
           "moduleId": 75478,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/landing/page": {
           "moduleId": 85652,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/livechat/page": {
           "moduleId": 71107,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/analytics/page": {
           "moduleId": 63236,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/domain-verification/page": {
           "moduleId": 96927,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/google/page": {
           "moduleId": 84687,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/page": {
           "moduleId": 41809,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/seo/page": {
           "moduleId": 30918,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/marketing/tiktok/page": {
           "moduleId": 64304,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/media/page": {
           "moduleId": 30934,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/offers/page": {
           "moduleId": 1680,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 53693,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/orders/new/page": {
           "moduleId": 52045,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/orders/page": {
           "moduleId": 37766,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/page": {
           "moduleId": 68491,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/pages/page": {
           "moduleId": 57576,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/payments/page": {
           "moduleId": 46740,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/pos/page": {
           "moduleId": 56268,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
+        },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false,
+          "durability": "2714051971b4c0dd12dcc94add20e875"
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false,
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/products/page": {
           "moduleId": 11312,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/profile/page": {
           "moduleId": 44546,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
+          "async": false,
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/questions/page": {
           "moduleId": 44767,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/reports/page": {
           "moduleId": 38875,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/reviews/page": {
           "moduleId": 17285,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/security/page": {
           "moduleId": 72263,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/settings/page": {
           "moduleId": 31809,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/shipping/page": {
           "moduleId": 89700,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/site/home/page": {
           "moduleId": 23134,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/site/page": {
           "moduleId": 52240,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/site/popups/page": {
           "moduleId": 35538,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/site/preview/page": {
           "moduleId": 43841,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/site/theme/page": {
           "moduleId": 30636,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/smart-offers/page": {
           "moduleId": 43917,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/sms/page": {
           "moduleId": 83240,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/staff-reports/page": {
           "moduleId": 69787,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/suppliers/page": {
           "moduleId": 99644,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/support/page": {
           "moduleId": 77947,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/targets/page": {
           "moduleId": 63859,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/theme/page": {
           "moduleId": 37330,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/(panel)/third-party/page": {
           "moduleId": 2260,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/export/[kind]/route": {
           "moduleId": 98390,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/admin/login/page": {
           "moduleId": 94392,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/admin/new-orders/route": {
           "moduleId": 52638,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/cache/refresh/route": {
           "moduleId": 14811,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/coupon/route": {
           "moduleId": 57563,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/import/woo/route": {
           "moduleId": 1802,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/ivr/route": {
           "moduleId": 64367,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/orders/route": {
           "moduleId": 92202,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/payments/bkash/callback/route": {
           "moduleId": 35037,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/payments/sslcommerz/callback/route": {
           "moduleId": 73459,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/upload/route": {
           "moduleId": 50845,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/v1/orders/[id]/route": {
           "moduleId": 52902,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/api/v1/orders/route": {
           "moduleId": 30354,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/feeds/facebook/route": {
           "moduleId": 6689,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         },
         "app/feeds/google/route": {
           "moduleId": 4375,
           "async": false,
-          "durability": "b635449cc6d14c42013c180aa41c6c71"
+          "durability": "2714051971b4c0dd12dcc94add20e875"
         }
       },
       "filename": "src/lib/settings.ts",
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "durability": {
-        "b635449cc6d14c42013c180aa41c6c71": {
-          "codeHash": "1cc5d2e70779f9a2a60af799b41bddba",
+        "2714051971b4c0dd12dcc94add20e875": {
+          "codeHash": "56de66ff39d388774b3202fade42eb38",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -4402,14 +4417,14 @@
         "app/(landing)/lp/[slug]/page": {
           "moduleId": 25181,
           "async": false,
-          "durability": "75491ba847e81b7383a02f75fe37c6cf"
+          "durability": "16eeb5cfc5a247c5ef63d88d528b8edf"
         }
       },
       "filename": "src/app/(landing)/lp/[slug]/page.tsx",
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "durability": {
-        "75491ba847e81b7383a02f75fe37c6cf": {
-          "codeHash": "9450cbf0d10902d1d476ea391e15c069",
+        "16eeb5cfc5a247c5ef63d88d528b8edf": {
+          "codeHash": "e9e3bd597c30a197e7991d8e128ddbda",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
@@ -4646,6 +4661,14 @@
           "moduleId": 56268,
           "async": false
         },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false
@@ -4660,6 +4683,10 @@
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
+          "async": false
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
           "async": false
         },
         "app/admin/(panel)/questions/page": {
@@ -4952,6 +4979,14 @@
           "moduleId": 56268,
           "async": false
         },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false
@@ -4966,6 +5001,10 @@
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
+          "async": false
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
           "async": false
         },
         "app/admin/(panel)/questions/page": {
@@ -5262,6 +5301,14 @@
           "moduleId": 56268,
           "async": false
         },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false
@@ -5276,6 +5323,10 @@
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
+          "async": false
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
           "async": false
         },
         "app/admin/(panel)/questions/page": {
@@ -5568,6 +5619,14 @@
           "moduleId": 56268,
           "async": false
         },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false
@@ -5582,6 +5641,10 @@
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
+          "async": false
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
           "async": false
         },
         "app/admin/(panel)/questions/page": {
@@ -5878,6 +5941,14 @@
           "moduleId": 56268,
           "async": false
         },
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        },
         "app/admin/(panel)/products/[id]/page": {
           "moduleId": 30325,
           "async": false
@@ -5892,6 +5963,10 @@
         },
         "app/admin/(panel)/purchases/page": {
           "moduleId": 91549,
+          "async": false
+        },
+        "app/admin/(panel)/purchases/print/page": {
+          "moduleId": 89113,
           "async": false
         },
         "app/admin/(panel)/questions/page": {
@@ -10783,6 +10858,48 @@
       },
       "filename": "src/app/admin/actions/orders.ts",
       "exportedName": "adminCreateOrder"
+    },
+    "40736d0f5a6f7ab6bea0437d74f830321e389ff9ec": {
+      "workers": {
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/print.ts",
+      "exportedName": "resetPrintCustom"
+    },
+    "408d463112e77056b731667fb369de955d14082dff": {
+      "workers": {
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/print.ts",
+      "exportedName": "setPrintDefault"
+    },
+    "70a5677a9cba074673281095ac30b8c146d974abcb": {
+      "workers": {
+        "app/admin/(panel)/print-templates/[id]/page": {
+          "moduleId": 47960,
+          "async": false
+        },
+        "app/admin/(panel)/print-templates/page": {
+          "moduleId": 73235,
+          "async": false
+        }
+      },
+      "filename": "src/app/admin/actions/print.ts",
+      "exportedName": "savePrintCustom"
     },
     "00b67303a89caad933670085530c5cf777f5538f4c": {
       "workers": {
