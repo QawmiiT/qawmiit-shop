@@ -33,7 +33,8 @@ export function AddToCart({
   const [added, setAdded] = useState(false);
   const v = variants.find((x) => x.id === vid);
   const base = v?.price ?? product.price;
-  const sale = v ? v.sale_price : product.sale_price;
+  // A variant without its own price uses the product's offer price (same rule as the server).
+  const sale = v ? v.sale_price ?? (v.price ? null : product.sale_price) : product.sale_price;
   const price = sale && sale > 0 && sale < base ? sale : base;
   const rawStock = v ? v.stock : product.stock;
   const stock = product.out ? 0 : product.untracked || product.pre ? Math.max(rawStock, 9999) : rawStock;

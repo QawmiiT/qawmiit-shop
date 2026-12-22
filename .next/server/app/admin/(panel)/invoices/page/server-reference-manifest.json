@@ -5,14 +5,14 @@
         "app/admin/(panel)/invoices/page": {
           "moduleId": 57187,
           "async": false,
-          "durability": "6a50cdc948e375163c54f289271bfa40"
+          "durability": "0a149abc5832853c8420a0af9be0902a"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "src/lib/settings.ts",
       "durability": {
-        "6a50cdc948e375163c54f289271bfa40": {
-          "codeHash": "1e309fa3c128d5b41f7973b1c598c40c",
+        "0a149abc5832853c8420a0af9be0902a": {
+          "codeHash": "00e61193d9cdfca023f8b8319dc7d247",
           "runtimeEnvVarsRead": [
             "DATABASE_URL",
             "DB_HOST",
