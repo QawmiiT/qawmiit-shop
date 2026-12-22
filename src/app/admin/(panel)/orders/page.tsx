@@ -151,6 +151,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
             <optgroup label="কুরিয়ারে পাঠান">{couriers.map((c) => <option key={c} value={`courier:${c}`}>{c}</option>)}</optgroup>
             <optgroup label="এমপ্লয়ীকে দিন">{staff.map((a) => <option key={a.id} value={`assign:${a.id}`}>{a.name}</option>)}</optgroup>
             <option value="print">ইনভয়েস প্রিন্ট</option>
+            <option value="sticker">স্টিকার প্রিন্ট</option>
           </select>
           <Submit className="btn btn-brand py-2">প্রয়োগ করুন</Submit>
           {!canCheck && <Link href="/admin/couriers#courier-check" className="ml-auto text-xs text-amber-700 underline">কুরিয়ার রিপোর্ট (সব কুরিয়ারের সাকসেস রেট) চালু করতে ফ্রি API Key দিন</Link>}
