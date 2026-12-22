@@ -287,7 +287,7 @@ export const SF_TABS: SfTab[] = [
           { k: "emailField", label: "Email Field", t: "bool", d: false },
           { k: "emailRequired", label: "Email Required", t: "bool", d: false },
           { k: "noteField", label: "Note Field", t: "bool", d: true },
-          { k: "defaultInsideDhaka", label: "Default Inside Dhaka Select", t: "bool", d: true },
+          { k: "defaultZone", label: "Default Delivery Area", t: "select", d: "outside", o: [["outside", "ঢাকা সিটির বাইরে"], ["inside", "ঢাকা সিটির ভিতরে"], ["none", "কোনোটা না (কাস্টমার বাছাই করবে)"]] },
           { k: "radioArea", label: "Radio Layout for Area Select", t: "bool", d: true },
           { k: "coupon", label: "View Coupon Code", t: "bool", d: true },
           { k: "stickySubmit", label: "Sticky Submit button (mobile)", t: "bool", d: false },

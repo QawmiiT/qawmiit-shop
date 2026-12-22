@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Loader2, TicketPercent, Minus, Plus } from "lucide-react";
+import { Loader2, TicketPercent, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart, type CartItem } from "./cart";
 import { track } from "./tracking";
 import { tk, normalizePhone, tierDiscount } from "@/lib/format";
@@ -60,8 +60,10 @@ export function CheckoutForm({
 
   const [form, setForm] = useState({ name: "", phone: "", address: "", district: "", note: "", email: "", trx: "" });
   const [zoneId, setZoneId] = useState<number | null>(() => {
-    if (!on("defaultInsideDhaka", true)) return zones.length === 1 ? zones[0].id : null;
-    return (zones.find((z) => /ভিতরে|inside/i.test(z.name)) ?? zones[0])?.id ?? null;
+    const pick = L("defaultZone", "outside");
+    if (pick === "none") return zones.length === 1 ? zones[0].id : null;
+    const re = pick === "inside" ? /ভিতরে|inside/i : /বাইরে|outside/i;
+    return (zones.find((z) => re.test(z.name)) ?? zones[0])?.id ?? null;
   });
   // Billing prefill: remember the last name/phone/address on this device.
   useEffect(() => {
@@ -292,14 +294,17 @@ export function CheckoutForm({
               <div className="flex-1 min-w-0 text-sm">
                 <p className="line-clamp-1">{i.name}</p>
                 {i.variantName && <p className="text-xs text-slate-500">{i.variantName}</p>}
-                {fixedItems && !bundle ? (
-                  <div className="flex items-center gap-1 mt-1">
-                    <button type="button" className="border rounded p-0.5" aria-label="কমান" onClick={() => setLandingItems((l) => l.map((x) => (x === i ? { ...x, qty: Math.max(1, x.qty - 1) } : x)))}><Minus size={12} /></button>
-                    <span className="w-6 text-center">{i.qty}</span>
-                    <button type="button" className="border rounded p-0.5" aria-label="বাড়ান" onClick={() => setLandingItems((l) => l.map((x) => (x === i ? { ...x, qty: qtyLimit ? Math.min(qtyLimit, x.qty + 1) : x.qty + 1 } : x)))}><Plus size={12} /></button>
-                  </div>
-                ) : (
+                {bundle ? (
                   <p className="text-xs text-slate-500">x {i.qty}</p>
+                ) : (
+                  <div className="flex items-center gap-1 mt-1">
+                    <button type="button" className="border rounded p-0.5" aria-label="কমান" onClick={() => fixedItems ? setLandingItems((l) => l.map((x) => (x === i ? { ...x, qty: Math.max(1, x.qty - 1) } : x))) : cart.setQty(i.productId, i.variantId, Math.max(1, i.qty - 1))}><Minus size={12} /></button>
+                    <span className="w-6 text-center">{i.qty}</span>
+                    <button type="button" className="border rounded p-0.5" aria-label="বাড়ান" onClick={() => fixedItems ? setLandingItems((l) => l.map((x) => (x === i ? { ...x, qty: qtyLimit ? Math.min(qtyLimit, x.qty + 1) : x.qty + 1 } : x))) : cart.setQty(i.productId, i.variantId, qtyLimit ? Math.min(qtyLimit, i.qty + 1) : i.qty + 1)}><Plus size={12} /></button>
+                    {(!fixedItems || items.length > 1) && (
+                      <button type="button" className="ml-2 p-0.5 text-rose-600 hover:text-rose-700" aria-label="প্রোডাক্ট বাদ দিন" title="বাদ দিন" onClick={() => fixedItems ? setLandingItems((l) => l.filter((x) => x !== i)) : cart.remove(i.productId, i.variantId)}><Trash2 size={14} /></button>
+                    )}
+                  </div>
                 )}
               </div>
               {!bundle && <span className="text-sm font-semibold">{tk(i.price * i.qty)}</span>}
