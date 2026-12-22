@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { LayoutDashboard, ShoppingBag, Banknote, Clock, ShoppingCart, TrendingUp, AlertTriangle } from "lucide-react";
+import { Suspense } from "react";
+import { LayoutDashboard, ShoppingBag, Banknote, Clock, ShoppingCart, TrendingUp, AlertTriangle, DollarSign, Users, Box, ArrowUp, ArrowDown, ArrowRight, Eye, BarChart3, Package } from "lucide-react";
+import { overview, resolveRange, rangeLabel, type Gran } from "@/lib/dashboard";
+import { AreaChart, RangePicker, GranPicker } from "@/components/admin/dash-charts";
 import { requireAdmin } from "@/lib/auth";
 import { q, one } from "@/lib/db";
 import { tk } from "@/lib/format";
@@ -8,8 +11,72 @@ import { LiveRefresh } from "@/components/admin/live-refresh";
 
 export const metadata = { title: "ড্যাশবোর্ড" };
 
-export default async function Dashboard() {
+const SRC: Record<string, { label: string; color: string }> = {
+  direct: { label: "Direct", color: "#3b82f6" }, google: { label: "Organic Search (Google)", color: "#8b5cf6" }, facebook: { label: "Facebook", color: "#f59e0b" },
+  tiktok: { label: "TikTok", color: "#0f172a" }, instagram: { label: "Instagram", color: "#ec4899" }, paid: { label: "Paid Ads", color: "#f43f5e" }, other: { label: "অন্যান্য", color: "#22c55e" },
+};
+const FUNNEL = [
+  { key: "visitors", label: "Site Visitors", icon: Users, tone: "bg-blue-50 text-blue-600" },
+  { key: "views", label: "Product Views", icon: Eye, tone: "bg-violet-50 text-violet-600" },
+  { key: "cart", label: "Add to Cart", icon: ShoppingCart, tone: "bg-sky-50 text-sky-600" },
+  { key: "purchases", label: "Purchases", icon: Package, tone: "bg-emerald-50 text-emerald-600" },
+];
+const ago = (iso: string) => {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return m < 1 ? "এইমাত্র" : m < 60 ? `${m} মিনিট আগে` : m < 1440 ? `${Math.round(m / 60)} ঘণ্টা আগে` : `${Math.round(m / 1440)} দিন আগে`;
+};
+const initials = (n: string) => n.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+const AVATAR = ["bg-blue-100 text-blue-700", "bg-violet-100 text-violet-700", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700", "bg-rose-100 text-rose-700"];
+
+function Spark({ values, color }: { values: number[]; color: string }) {
+  const W = 90, H = 32, max = Math.max(1, ...values), n = values.length;
+  const pts = values.map((v, i) => [n <= 1 ? W / 2 : (i * W) / (n - 1), H - 3 - (v / max) * (H - 6)]);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">
+      {n > 0 && <path d={`${line} L${W},${H} L0,${H} Z`} fill={color} opacity="0.12" />}
+      {n > 0 && <path d={line} fill="none" stroke={color} strokeWidth="1.8" strokeLinejoin="round" />}
+    </svg>
+  );
+}
+
+function Change({ v }: { v: number }) {
+  const up = v >= 0;
+  return <span className={`inline-flex items-center gap-0.5 font-semibold ${up ? "text-emerald-600" : "text-rose-600"}`}>{up ? <ArrowUp size={14} /> : <ArrowDown size={14} />}{Math.abs(v)}%</span>;
+}
+
+function Donut({ parts, total }: { parts: { label: string; n: number; color: string }[]; total: number }) {
+  const R = 52, C = 2 * Math.PI * R;
+  let off = 0;
+  return (
+    <div className="relative w-40 h-40 shrink-0">
+      <svg viewBox="0 0 140 140" className="w-full h-full -rotate-90" aria-hidden="true">
+        <circle cx="70" cy="70" r={R} fill="none" stroke="#f1f5f9" strokeWidth="18" />
+        {total > 0 && parts.map((p) => {
+          const len = (p.n / total) * C;
+          const el = <circle key={p.label} cx="70" cy="70" r={R} fill="none" stroke={p.color} strokeWidth="18" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-off} />;
+          off += len;
+          return el;
+        })}
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center"><div><p className="text-2xl font-bold">{total.toLocaleString("en-IN")}</p><p className="text-xs text-slate-500">মোট অর্ডার</p></div></div>
+    </div>
+  );
+}
+
+export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
   await requireAdmin("dashboard");
+  const sp = await searchParams;
+  const range = resolveRange(sp);
+  const gran = (["daily", "weekly", "monthly"].includes(String(sp.g)) ? String(sp.g) : "daily") as Gran;
+  const ov = await overview(range, gran);
+  const statusTotal = ov.status.reduce((a, x) => a + x.n, 0);
+  const KPIS = [
+    { label: "Total Revenue", value: tk(ov.now.revenue), ch: ov.change.revenue, icon: DollarSign, tile: "bg-blue-600", color: "#3b82f6", spark: ov.spark.map((p) => p.revenue), href: "/admin/reports" },
+    { label: "Total Orders", value: ov.now.orders.toLocaleString("en-IN"), ch: ov.change.orders, icon: ShoppingCart, tile: "bg-violet-500", color: "#8b5cf6", spark: ov.spark.map((p) => p.orders), href: "/admin/orders" },
+    { label: "Customers", value: ov.now.customers.toLocaleString("en-IN"), ch: ov.change.customers, icon: Users, tile: "bg-amber-500", color: "#f59e0b", spark: ov.spark.map((p) => p.customers), href: "/admin/customers" },
+    { label: "Avg. Order Value", value: tk(ov.now.aov), ch: ov.change.aov, icon: Box, tile: "bg-sky-500", color: "#0ea5e9", spark: ov.spark.map((p) => p.aov), href: "/admin/reports" },
+  ];
   const month = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).slice(0, 7);
   const [today, mon, pending, incomplete, statuses, days, top, low, target, profit, expense] = await Promise.all([
     one<{ n: number; v: number }>(`SELECT count(*) n, COALESCE(sum(total),0) v FROM orders WHERE status NOT IN ('cancelled','fake','trash') AND DATE(CONVERT_TZ(created_at,'+00:00','+06:00')) = DATE(CONVERT_TZ(now(),'+00:00','+06:00'))`),
@@ -58,9 +125,124 @@ export default async function Dashboard() {
   return (
     <div className="space-y-5">
       <PageHead title="ড্যাশবোর্ড" icon={LayoutDashboard}>
+        <Suspense fallback={null}><RangePicker label={rangeLabel(range)} from={range.from} to={range.to} preset={range.preset} /></Suspense>
         <LiveRefresh />
         <Link href="/admin/orders/new" className="btn btn-brand">+ নতুন অর্ডার</Link>
       </PageHead>
+      <p className="-mt-4 text-sm text-slate-500">আপনার স্টোরে এই সময়ে যা হয়েছে ({rangeLabel(range)}, আগের {ov.days} দিনের সাথে তুলনা)</p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {KPIS.map((k) => (
+          <Link key={k.label} href={k.href} className="card p-4 hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3">
+              <span className={`w-12 h-12 rounded-xl grid place-items-center text-white ${k.tile}`}><k.icon size={24} /></span>
+              <div className="min-w-0"><p className="text-sm text-slate-500">{k.label}</p><p className="text-2xl font-bold truncate">{k.value}</p></div>
+            </div>
+            <div className="flex items-end justify-between mt-3">
+              <div className="text-sm"><Change v={k.ch} /><p className="text-xs text-slate-500">আগের সময়ের তুলনায়</p></div>
+              <Spark values={k.spark} color={k.color} />
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-4">
+        <section className="card p-4 sm:p-5 lg:col-span-2">
+          <div className="flex items-center justify-between gap-2 mb-2"><h2 className="font-semibold text-lg whitespace-nowrap">Sales Revenue</h2><Suspense fallback={null}><GranPicker value={gran} /></Suspense></div>
+          <AreaChart points={ov.chart.map((p) => ({ label: p.label, revenue: p.revenue, orders: p.orders }))} />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t">
+            {[[tk(ov.now.revenue), "Total Revenue"], [ov.now.orders.toLocaleString("en-IN"), "Total Orders"], [ov.now.newCustomers.toLocaleString("en-IN"), "New Customers"], [`${ov.now.returning}%`, "Returning Rate"]].map(([v, l]) => (
+              <div key={l} className="sm:border-r last:border-0"><p className="text-xl font-bold">{v}</p><p className="text-xs text-slate-500">{l}</p></div>
+            ))}
+          </div>
+        </section>
+        <section className="card p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3"><h2 className="font-semibold text-lg">Orders Overview</h2><Link href="/admin/orders" className="text-sm text-brand font-semibold inline-flex items-center gap-1">View All <ArrowRight size={14} /></Link></div>
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4">
+            <Donut parts={ov.status} total={statusTotal} />
+            <ul className="w-full text-sm space-y-2.5">
+              {ov.status.map((x) => (
+                <li key={x.key}><Link href={`/admin/orders?status=${x.statuses[0]}`} className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: x.color }} /><span className="flex-1 text-slate-600">{x.label}</span><b>{x.n}</b><span className="w-10 text-right text-slate-500">{statusTotal ? Math.round((x.n / statusTotal) * 100) : 0}%</span></Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-4">
+        <section className="card p-4 sm:p-5 lg:col-span-2">
+          <h2 className="font-semibold text-lg mb-4">Conversion Funnel</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {FUNNEL.map((f, i) => {
+              const v = ov.funnel[i];
+              return (
+                <div key={f.key} className="text-center relative">
+                  <span className={`mx-auto w-14 h-14 rounded-xl grid place-items-center ${f.tone}`}><f.icon size={24} /></span>
+                  {i < 3 && <ArrowRight size={16} className="hidden sm:block absolute top-5 -right-3 text-slate-300" />}
+                  <p className="text-xl font-bold mt-2">{v.n.toLocaleString("en-IN")}</p>
+                  <p className="text-xs text-slate-500">{f.label}</p>
+                  <p className="text-xs mt-0.5"><Change v={v.ch} /></p>
+                  {i > 0 && ov.funnel[i - 1].n > 0 && v.n <= ov.funnel[i - 1].n && <p className="text-[11px] text-slate-400">আগের ধাপের {Math.round((v.n / ov.funnel[i - 1].n) * 100)}%</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        <section className="card p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3"><h2 className="font-semibold text-lg">Traffic Sources</h2><Link href="/admin/insights" className="text-sm text-brand font-semibold inline-flex items-center gap-1">View Report <ArrowRight size={14} /></Link></div>
+          {ov.traffic.length ? (
+            <ul className="space-y-3 text-sm">
+              {ov.traffic.slice(0, 6).map((t) => {
+                const m = SRC[t.src] ?? { label: t.src, color: "#64748b" };
+                return <li key={t.src} className="flex items-center gap-3"><span className="w-32 shrink-0 text-slate-600 truncate">{m.label}</span><span className="flex-1 h-2 rounded bg-slate-100"><span className="block h-2 rounded" style={{ width: `${t.pct}%`, background: m.color }} /></span><b className="w-10 text-right">{t.pct}%</b></li>;
+              })}
+            </ul>
+          ) : <p className="text-sm text-slate-500">এই সময়ে ভিজিটর ডাটা নেই</p>}
+        </section>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-4">
+        <section className="card p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3"><h2 className="font-semibold text-lg">Best Selling Products</h2><Link href="/admin/reports" className="text-sm text-brand font-semibold inline-flex items-center gap-1">View All <ArrowRight size={14} /></Link></div>
+          {ov.best.length ? (
+            <table className="admin"><thead><tr><th>#</th><th>Product</th><th className="text-right">Sales</th><th className="text-right">Revenue</th></tr></thead><tbody>
+              {ov.best.map((b, i) => (
+                <tr key={b.name}>
+                  <td>{i + 1}</td>
+                  <td><Link href={b.id ? `/admin/products/${b.id}` : "/admin/products"} className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {b.image ? <img src={b.image} alt="" className="w-11 h-11 rounded-lg object-cover bg-slate-100 shrink-0" /> : <span className="w-11 h-11 rounded-lg bg-slate-100 grid place-items-center shrink-0"><Package size={18} className="text-slate-400" /></span>}
+                    <span className="line-clamp-2">{b.name}</span></Link></td>
+                  <td className="text-right">{b.qty}</td>
+                  <td className="text-right font-semibold">{tk(b.revenue)}</td>
+                </tr>
+              ))}
+            </tbody></table>
+          ) : <p className="text-sm text-slate-500">এই সময়ে কোনো বিক্রি নেই</p>}
+        </section>
+        <section className="card p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3"><h2 className="font-semibold text-lg">Recent Orders</h2><Link href="/admin/orders" className="text-sm text-brand font-semibold inline-flex items-center gap-1">View All <ArrowRight size={14} /></Link></div>
+          <table className="admin"><thead><tr><th>Order</th><th>Customer</th><th className="text-right">Total</th><th>Status</th><th>Time</th></tr></thead><tbody>
+            {ov.recent.map((o, i) => (
+              <tr key={o.id}>
+                <td><Link className="text-brand font-semibold" href={`/admin/orders/${o.id}`}>#{o.order_no}</Link></td>
+                <td><span className="flex items-center gap-2"><span className={`w-7 h-7 rounded-full grid place-items-center text-[11px] font-bold shrink-0 ${AVATAR[i % AVATAR.length]}`}>{initials(o.name)}</span><span className="line-clamp-1">{o.name}</span></span></td>
+                <td className="text-right">{tk(o.total)}</td>
+                <td><StatusBadge status={o.status} /></td>
+                <td className="text-xs text-slate-500 whitespace-nowrap">{ago(String(o.created_at))}</td>
+              </tr>
+            ))}
+          </tbody></table>
+        </section>
+      </div>
+
+      <Link href="/admin/insights" className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl bg-gradient-to-r from-blue-600 to-violet-500 text-white p-5 sm:p-6">
+        <span className="w-14 h-14 rounded-xl bg-white text-blue-600 grid place-items-center shrink-0"><BarChart3 size={28} /></span>
+        <span className="flex-1"><span className="block text-xs tracking-[0.25em] opacity-80">GROW SMARTER</span><span className="block text-xl sm:text-2xl font-bold">ইনসাইট দেখে বিক্রি বাড়ান</span></span>
+        <span className="btn bg-white text-blue-700">View Full Analytics <ArrowRight size={16} /></span>
+      </Link>
+
+      <h2 className="font-semibold text-slate-500 pt-2">আরও রিপোর্ট</h2>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Stat label="আজকের অর্ডার" value={today?.n ?? 0} sub={tk(today?.v)} icon={ShoppingBag} />
         <Stat label="এই মাসের সেল" value={tk(mon?.v)} sub={`${mon?.n ?? 0} অর্ডার`} icon={Banknote} />
@@ -75,7 +257,7 @@ export default async function Dashboard() {
         <Panel title="গত ১৪ দিনের সেল" className="lg:col-span-2">
           <div className="flex items-end gap-1.5 h-44">
             {days.map((d) => (
-              <div key={d.d} className="flex-1 flex flex-col items-center gap-1 group" title={`${d.d}: ${tk(d.v)} (${d.n})`}>
+              <div key={d.d} className="flex-1 h-full flex flex-col justify-end items-center gap-1 group" title={`${d.d}: ${tk(d.v)} (${d.n})`}>
                 <div className="w-full bg-teal-600/80 rounded-t group-hover:bg-teal-700" style={{ height: `${(d.v / max) * 100}%`, minHeight: 2 }} />
                 <span className="text-[10px] text-slate-500 rotate-[-45deg] sm:rotate-0 whitespace-nowrap">{d.d.split(" ")[0]}</span>
               </div>
