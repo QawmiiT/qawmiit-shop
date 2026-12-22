@@ -4,7 +4,7 @@
  * The server always recomputes; the client only shows the preview.
  */
 
-export const SMART_TYPES = ["qty", "bxgy", "gift", "first_order", "free_delivery", "pay_online"] as const;
+export const SMART_TYPES = ["qty", "bxgy", "gift", "first_order", "free_delivery", "pay_online", "addon"] as const;
 export type SmartType = (typeof SMART_TYPES)[number];
 
 export type QtyTier = { min: number; type: "percent" | "fixed"; value: number };
@@ -13,6 +13,7 @@ export type SmartConfig = {
   buy?: number; get?: number; getType?: "free" | "percent"; getValue?: number; // bxgy
   minTotal?: number; minItems?: number; giftProductId?: number; giftQty?: number; giftName?: string; // gift, free_delivery
   type?: "percent" | "fixed"; value?: number; max?: number; // first_order, pay_online
+  addonProductId?: number; addonPrice?: number; addonName?: string; addonImage?: string; addonRegular?: number; // addon (checkout order bump)
   badge?: string; // optional text shown on the product page
 };
 export type SmartOffer = { id: number; type: SmartType; title: string; product_ids: number[]; config: SmartConfig };
@@ -43,6 +44,8 @@ export function applyOffers(offers: SmartOffer[], lines: OfferLine[], ctx: Offer
     const scoped = lines.filter((l) => inScope(o, l.productId));
     let amount = 0;
     switch (o.type) {
+      case "addon":
+        continue;
       case "qty":
         for (const l of scoped) {
           const t = qtyTier(o, l.qty);
@@ -106,6 +109,8 @@ export function offerBadge(o: SmartOffer): string {
       return c.minTotal ? `৳${n(c.minTotal)}-এর বেশি অর্ডারে ফ্রি ডেলিভারি` : c.minItems ? `${n(c.minItems)}টা নিলে ফ্রি ডেলিভারি` : "ফ্রি ডেলিভারি";
     case "first_order":
       return `প্রথম অর্ডারে ${c.type === "fixed" ? `৳${n(c.value ?? 0)}` : `${n(c.value ?? 0)}%`} ছাড়${c.max ? `, ৳${n(c.max)} পর্যন্ত` : ""}`;
+    case "addon":
+      return `অর্ডারের সাথে ${c.addonName || "পণ্য"} মাত্র ৳${n(c.addonPrice ?? 0)}`;
     case "pay_online":
       return `অনলাইনে আগে পেমেন্ট করলে ${c.type === "percent" ? `${n(c.value ?? 0)}%` : `৳${n(c.value ?? 0)}`} ছাড়`;
   }

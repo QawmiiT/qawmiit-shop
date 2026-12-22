@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Search, ShoppingCart, ShoppingBag, ShoppingBasket, Phone, Menu, PackageSearch, House, ChevronDown } from "lucide-react";
+import { Search, ShoppingCart, ShoppingBag, ShoppingBasket, Phone, Menu, PackageSearch, House, ChevronDown, LayoutGrid } from "lucide-react";
 import { getCategories, getFooterPages } from "@/lib/catalog";
 import type { PublicSettings } from "@/lib/settings";
 import { sfReader } from "@/lib/storefront";
@@ -28,10 +28,10 @@ export async function Header({ s }: { s: PublicSettings }) {
     </Link>
   );
   const search = (
-    <form action="/search" className={`flex-1 hidden ${layout === "3" ? "" : "sm:flex"} max-w-xl mx-auto`}>
+    <form action="/search" className={`flex-1 hidden ${layout === "3" ? "" : "sm:flex"} ${layout === "4" ? "max-w-2xl" : "max-w-xl"} mx-auto`}>
       <label htmlFor="q" className="sr-only">পণ্য খুঁজুন</label>
-      <input id="q" name="q" className="input rounded-r-none text-slate-900" placeholder="পণ্য খুঁজুন..." />
-      <button className="btn btn-brand rounded-l-none" aria-label="Search"><Search size={18} /></button>
+      <input id="q" name="q" className={`input rounded-r-none text-slate-900 ${layout === "4" ? "py-2.5 border-2 border-r-0 border-brand" : ""}`} placeholder={layout === "4" ? "পণ্য, ক্যাটাগরি বা ব্র্যান্ড খুঁজুন" : "পণ্য খুঁজুন..."} />
+      <button className="btn btn-brand rounded-l-none" aria-label="Search"><Search size={18} />{layout === "4" && <span className="hidden lg:inline">খুঁজুন</span>}</button>
     </form>
   );
   const call = sf.bool("header", "callButton") && number && (
@@ -73,7 +73,15 @@ export async function Header({ s }: { s: PublicSettings }) {
 
   return (
     <header className="border-b border-slate-200 sticky top-0 z-40 print:hidden" style={style}>
-      {sf.bool("header", "topBar") && s.store.notice && (
+      {layout === "4" ? (
+        <div className="bg-brand text-white text-xs sm:text-sm">
+          <div className="mx-auto max-w-7xl px-3 sm:px-4 py-1.5 flex items-center gap-3">
+            <span className="flex-1 truncate">{sf.bool("header", "topBar") ? s.store.notice : ""}</span>
+            <Link href="/track" prefetch={false} className="hidden sm:flex items-center gap-1 whitespace-nowrap"><PackageSearch size={14} /> অর্ডার ট্র্যাক করুন</Link>
+            {number && <a href={`tel:${number}`} className="flex items-center gap-1 whitespace-nowrap"><Phone size={14} /> {number}</a>}
+          </div>
+        </div>
+      ) : sf.bool("header", "topBar") && s.store.notice && (
         <div className="bg-brand text-white text-center text-xs sm:text-sm py-1.5 px-3">{s.store.notice}</div>
       )}
       {layout === "2" ? (
@@ -91,7 +99,15 @@ export async function Header({ s }: { s: PublicSettings }) {
         </div>
       )}
       <nav className="hidden md:block border-t border-slate-100">
-        <div className={`mx-auto max-w-7xl px-4 flex gap-6 h-11 items-center text-sm font-medium ${custom ? "" : "overflow-x-auto scrollbar-none"}`}>
+        <div className={`mx-auto max-w-7xl px-4 flex gap-6 h-11 items-center text-sm font-medium ${custom || layout === "4" ? "" : "overflow-x-auto scrollbar-none"}`}>
+          {layout === "4" && (
+            <div className="relative group h-full flex items-center">
+              <span className="btn btn-brand py-1.5 text-sm cursor-default"><LayoutGrid size={16} /> সব ক্যাটাগরি</span>
+              <div className="absolute left-0 top-full z-50 hidden group-hover:block group-focus-within:block w-64 max-h-[70vh] overflow-y-auto card p-2 shadow-lg text-slate-900 font-normal">
+                {cats.map((c) => <Link key={c.id} href={`/category/${c.slug}`} prefetch={false} className="block px-3 py-1.5 rounded hover:bg-slate-50 hover:text-brand">{c.name}</Link>)}
+              </div>
+            </div>
+          )}
           {sf.bool("header", "homeButton") && <Link href="/" className="hover:text-brand whitespace-nowrap flex items-center gap-1"><House size={15} /> হোম</Link>}
           {custom ? custom.map((m) => m.children.length ? (
             <div key={m.label + m.href} className="relative group h-full flex items-center">

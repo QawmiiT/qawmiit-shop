@@ -4,11 +4,12 @@
  */
 
 type Opt = [value: string, label: string];
-type Field =
+type Field = (
   | { k: string; label: string; t: "bool"; d: boolean; hint?: string }
   | { k: string; label: string; t: "text" | "textarea" | "color" | "image" | "html"; d: string; hint?: string; ph?: string }
   | { k: string; label: string; t: "number"; d: number; hint?: string }
-  | { k: string; label: string; t: "select"; d: string; o: Opt[]; hint?: string };
+  | { k: string; label: string; t: "select"; d: string; o: Opt[]; hint?: string }
+) & { /** kept and saved, but edited on its own builder page instead of this form */ hide?: boolean };
 type Group = { title: string; fields: Field[] };
 export type SfTab = { key: string; label: string; icon: string; groups: Group[] };
 
@@ -17,7 +18,12 @@ const devices = (k: string, label: string, d: [number, number, number]): Field[]
   { k: `${k}Tablet`, label: `${label} (Tablet)`, t: "number", d: d[1] },
   { k: `${k}Mobile`, label: `${label} (Mobile)`, t: "number", d: d[2] },
 ];
-const FONTS: Opt[] = [["siliguri", "Hind Siliguri"], ["poppins", "Poppins"], ["roboto", "Roboto"], ["montserrat", "Montserrat"], ["opensans", "Open Sans"], ["system", "System (সবচেয়ে দ্রুত)"]];
+export const FONTS: Opt[] = [
+  ["system", "System (সবচেয়ে দ্রুত)"], ["siliguri", "Hind Siliguri (বাংলা)"], ["anek", "Anek Bangla (বাংলা)"], ["notosans", "Noto Sans Bengali (বাংলা)"], ["baloo", "Baloo Da 2 (বাংলা)"],
+  ["tiro", "Tiro Bangla (বাংলা, সেরিফ)"], ["notoserif", "Noto Serif Bengali (বাংলা, সেরিফ)"], ["mina", "Mina (বাংলা)"], ["atma", "Atma (বাংলা, মজার)"], ["galada", "Galada (বাংলা, ডিসপ্লে)"],
+  ["poppins", "Poppins"], ["inter", "Inter"], ["roboto", "Roboto"], ["montserrat", "Montserrat"], ["opensans", "Open Sans"], ["lato", "Lato"], ["dmsans", "DM Sans"], ["manrope", "Manrope"],
+  ["playfair", "Playfair Display (সেরিফ)"], ["oswald", "Oswald (কনডেন্সড)"],
+];
 const RATIO: Opt[] = [["1/1", "Square (1:1)"], ["4/3", "Landscape (4:3)"], ["3/2", "Landscape (3:2)"], ["16/9", "Widescreen (16:9)"], ["3/4", "Portrait (3:4)"], ["2/3", "Portrait (2:3)"], ["9/16", "Tall (9:16)"]];
 
 export const SF_TABS: SfTab[] = [
@@ -55,6 +61,7 @@ export const SF_TABS: SfTab[] = [
         fields: [
           { k: "order", label: "সেকশনের ক্রম (কমা দিয়ে)", t: "text", d: "slider,features,categories,flash,hot,special,offers,featured,latest,bestsellers,bycategory,custom,brands,blog", hint: "slider, features, categories, flash, hot (হট ডিল), special (স্পেশাল ডিল), offers, featured, latest, bestsellers, bycategory, custom, brands, blog — যেটা লিখবেন না সেটা দেখাবে না।" },
           { k: "sliderFullHeight", label: "Hero Slider Full Height", t: "bool", d: false },
+          { k: "blocks", label: "Home blocks", t: "textarea", d: "", hide: true },
         ],
       },
       {
@@ -124,7 +131,7 @@ export const SF_TABS: SfTab[] = [
           { k: "pagesMenu", label: "Related Pages Menu", t: "bool", d: true },
           { k: "bg", label: "Header BG Color", t: "color", d: "#ffffff" },
           { k: "text", label: "Header Text Color", t: "color", d: "#0f172a" },
-          { k: "layout", label: "Header Layout", t: "select", d: "1", o: [["1", "Layout 1: লোগো বামে, সার্চ মাঝে"], ["2", "Layout 2: লোগো মাঝে"], ["3", "Layout 3: কমপ্যাক্ট (সার্চ আইকন)"]] },
+          { k: "layout", label: "Header Layout", t: "select", d: "1", o: [["1", "Layout 1: লোগো বামে, সার্চ মাঝে"], ["2", "Layout 2: লোগো মাঝে"], ["3", "Layout 3: কমপ্যাক্ট (সার্চ আইকন)"], ["4", "Layout 4: বড় সার্চ + সব ক্যাটাগরি বাটন + টপ বার"]] },
           { k: "cartIcon", label: "Cart Icon", t: "select", d: "cart", o: [["cart", "Cart"], ["bag", "Bag"], ["basket", "Basket"]] },
           { k: "callButton", label: "Call Button", t: "bool", d: true },
           { k: "callLayout", label: "Call Button Layout", t: "select", d: "text", o: [["text", "নম্বর সহ"], ["icon", "শুধু আইকন"], ["button", "বাটন"]] },
@@ -362,6 +369,28 @@ export const SF_TABS: SfTab[] = [
   {
     key: "tracking", label: "Tracking", icon: "Route",
     groups: [{ title: "Order Tracking", fields: [{ k: "downloadInvoice", label: "Download Invoice", t: "bool", d: true }] }],
+  },
+  {
+    key: "look", label: "Theme Style", icon: "Palette",
+    groups: [
+      {
+        title: "রং ও লেখা",
+        fields: [
+          { k: "preset", label: "Theme", t: "text", d: "", hide: true },
+          { k: "text", label: "লেখার রং", t: "color", d: "#0f172a" },
+          { k: "bg", label: "পেজের ব্যাকগ্রাউন্ড", t: "color", d: "#f8fafc" },
+          { k: "cardBg", label: "কার্ডের ব্যাকগ্রাউন্ড", t: "color", d: "#ffffff" },
+          { k: "headingFont", label: "হেডিং ফন্ট", t: "select", d: "same", o: [["same", "লেখার ফন্টের মতো"], ...FONTS] },
+          { k: "corners", label: "কোনা (কার্ড, বাটন, ছবি)", t: "select", d: "theme", o: [["theme", "Basic › Theme Color এর মতো"], ["square", "Square (চারকোনা)"], ["soft", "Soft (হালকা গোল)"], ["round", "Round (বেশি গোল)"]] },
+          ...devices("size", "লেখার সাইজ px", [16, 16, 16]),
+          ...devices("width", "কনটেন্টের চওড়া px", [1280, 1024, 0]),
+        ],
+      },
+    ],
+  },
+  {
+    key: "popups", label: "Popups", icon: "PartyPopper",
+    groups: [{ title: "Popups", fields: [{ k: "list", label: "Popups", t: "textarea", d: "", hide: true }] }],
   },
   {
     key: "css", label: "CSS", icon: "Code",

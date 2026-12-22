@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Menu, Globe } from "lucide-react";
 import { SiteBrand } from "@/components/admin/site-domain";
 import { Sidebar } from "@/components/admin/sidebar";
+import { NewOrderAlert } from "@/components/admin/new-order-alert";
 
 /** Admin pages read the session on every request; instant (prefetched) navigation is not expected here. */
 export const instant = false;
@@ -31,6 +32,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           </Suspense>
         </main>
       </div>
+      <NewOrderAlert />
     </div>
   );
 }

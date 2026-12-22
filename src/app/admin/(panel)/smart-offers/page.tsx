@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Gift, Layers, PackagePlus, Truck, UserPlus, Wallet, Percent, Zap, TicketPercent, Boxes } from "lucide-react";
+import { Gift, Layers, PackagePlus, Truck, UserPlus, Wallet, Percent, Zap, TicketPercent, Boxes, ShoppingBasket } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { toLocalInput } from "@/lib/format";
@@ -17,6 +17,7 @@ const TYPES: { t: SmartType; icon: typeof Gift; name: string; ex: string; where:
   { t: "free_delivery", icon: Truck, name: "Free delivery", ex: "৳১,০০০-এর বেশি বা ২টা নিলে ফ্রি ডেলিভারি", where: "পুরো অর্ডার" },
   { t: "pay_online", icon: Wallet, name: "Pay online and save", ex: "বিকাশে আগে দিলে ৳৫০ ছাড়", where: "পুরো অর্ডার" },
   { t: "first_order", icon: UserPlus, name: "First order", ex: "প্রথম অর্ডারে ১০% ছাড়, ৳১৫০ পর্যন্ত", where: "নতুন কাস্টমার" },
+  { t: "addon", icon: ShoppingBasket, name: "Checkout add-on", ex: "অর্ডারের আগে: টুপি ৳১৫০-এ যোগ করুন", where: "চেকআউট পেজ" },
 ];
 const OTHER = [
   { href: "/admin/offers", icon: Zap, name: "Sale on products (Flash sale)" },
@@ -31,7 +32,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/smart-off
   await requireAdmin("marketing");
   const sp = await searchParams;
   const [rows, products] = await Promise.all([
-    q<Row>(`SELECT id, type, title, product_ids, config, active, starts_at, ends_at FROM offers WHERE type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online') ORDER BY id DESC`),
+    q<Row>(`SELECT id, type, title, product_ids, config, active, starts_at, ends_at FROM offers WHERE type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online','addon') ORDER BY id DESC`),
     q<{ id: number; name: string }>("SELECT id, name FROM products WHERE active ORDER BY name LIMIT 2000"),
   ]);
   const edit = sp.edit ? rows.find((r) => r.id === Number(sp.edit)) : undefined;
@@ -125,6 +126,11 @@ function OfferForm({ meta, o, products }: { meta: (typeof TYPES)[number]; o?: Ro
           {num("minTotal", "অর্ডার ৳ এর বেশি হলে", c.minTotal, "1000")}
           {num("minItems", "অথবা কয়টা পণ্য নিলে", c.minItems, "2")}
         </>}
+        {t === "addon" && <>
+          <div className="sm:col-span-2"><label className="label">কোন প্রোডাক্ট অফার করবেন *</label><select name="addonProductId" required defaultValue={c.addonProductId ?? ""} className="input"><option value="">বাছাই করুন</option>{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+          {num("addonPrice", "চেকআউটে বিশেষ দাম ৳", c.addonPrice)}
+          <p className="text-xs text-slate-500 self-end">কাস্টমার চেকআউটে টিক দিলে এই দামে অর্ডারে যোগ হবে।</p>
+        </>}
         {(t === "first_order" || t === "pay_online") && <>
           <div><label className="label">ছাড়ের ধরন</label><select name="dtype" defaultValue={c.type ?? (t === "pay_online" ? "fixed" : "percent")} className="input"><option value="percent">%</option><option value="fixed">৳</option></select></div>
           {num("value", "ছাড়", c.value)}
@@ -132,7 +138,7 @@ function OfferForm({ meta, o, products }: { meta: (typeof TYPES)[number]; o?: Ro
           {num("minTotal", "সর্বনিম্ন অর্ডার ৳", c.minTotal)}
         </>}
 
-        {t !== "first_order" && t !== "pay_online" && (
+        {t !== "first_order" && t !== "pay_online" && t !== "addon" && (
           <div className="sm:col-span-4">
             <label className="label">কোন প্রোডাক্টে (কিছু না বাছলে সব প্রোডাক্টে) · Ctrl/Cmd চেপে একাধিক</label>
             <select name="product_ids" multiple defaultValue={o?.product_ids.map(String)} className="input h-36">{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>

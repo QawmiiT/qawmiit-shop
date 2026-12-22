@@ -4,7 +4,7 @@ import {
   MessageSquare, Landmark, BarChart3, Target, UserCog, Settings, PlusCircle, Printer, Factory, ClipboardList, Newspaper, UserCircle,
   Gift, Globe, Music2, Tags, LineChart, Search, Percent, MessagesSquare, Puzzle, PhoneCall, Ban, FolderOpen, PanelsTopLeft,
   ClipboardCheck, Link2, SlidersHorizontal, ShieldCheck, KeyRound, LifeBuoy, Lock, Calculator, ThumbsUp,
-  BookOpen, NotebookPen, Receipt, FileBarChart, Headset, HelpCircle, Images, Table2, FileStack, Activity, Inbox,
+  BookOpen, NotebookPen, Receipt, FileBarChart, Headset, HelpCircle, Images, Table2, FileStack, Activity, Inbox, LayoutPanelTop, House, PartyPopper,
 } from "lucide-react";
 
 export type Icon = typeof LayoutDashboard;
@@ -112,7 +112,10 @@ export const NAV: NavGroup[] = [
     title: "Builder",
     icon: PanelsTopLeft,
     items: [
-      { key: "website", label: "Storefront Builder", href: "/admin/theme", icon: Palette, desc: "লোগো, কালার, নোটিশ বার, হোমপেজ" },
+      { key: "website", label: "Site & Themes", href: "/admin/site", icon: LayoutPanelTop, badge: "NEW", desc: "রেডি থিম, Theme Style, হোম পেজ বিল্ডার, পপআপ, প্রিভিউ" },
+      { key: "website", label: "Home page builder", href: "/admin/site/home", icon: House, badge: "NEW", desc: "হোম পেজের সেকশন যোগ, বাদ, ক্রম বদল" },
+      { key: "website", label: "Popup builder", href: "/admin/site/popups", icon: PartyPopper, badge: "NEW", desc: "একাধিক অফার পপআপ, কখন ও কোন পেজে দেখাবে" },
+      { key: "website", label: "Storefront Settings", href: "/admin/theme", icon: Palette, desc: "লোগো, কালার, নোটিশ বার, হোমপেজ" },
       { key: "website", label: "Banners / Slider", href: "/admin/banners", icon: ImageIcon, desc: "হোমপেজ স্লাইডার ও প্রোমো ব্যানার" },
       { key: "marketing", label: "Landing Page Builder", href: "/admin/landing", icon: LayoutTemplate, desc: "ব্লক বিল্ডার দিয়ে আনলিমিটেড ল্যান্ডিং পেজ" },
       { key: "website", label: "Media Library", href: "/admin/media", icon: Images, badge: "NEW", desc: "আপলোড করা সব ছবি এক জায়গায়, আপলোড, লিংক কপি, ডিলিট" },

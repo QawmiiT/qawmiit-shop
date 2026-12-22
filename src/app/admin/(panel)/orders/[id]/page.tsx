@@ -12,6 +12,7 @@ import { FraudBadge } from "@/components/admin/fraud-badge";
 import { CourierReportBox } from "@/components/admin/courier-report";
 import { cachedCourierReport, courierCheckConfigured } from "@/lib/integrations/courier-report";
 import { Submit } from "@/components/admin/submit";
+import { OrderActions } from "@/components/admin/order-actions";
 import { changeStatus, checkCourier, saveOrderInfo, sendToCourier } from "../../../actions/orders";
 import { addBlock } from "../../../actions/misc";
 
@@ -45,7 +46,9 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
       </PageHead>
       {o.duplicate_of && <p className="card p-3 bg-amber-50 border-amber-200 text-sm">⚠️ এটি সম্ভবত ডুপ্লিকেট অর্ডার। আগের অর্ডার: <Link className="text-brand font-semibold" href={`/admin/orders/${o.duplicate_of}`}>দেখুন</Link></p>}
       <Panel>
-        <p className="text-sm font-semibold mb-2">স্ট্যাটাস পরিবর্তন</p>
+        <p className="text-sm font-semibold mb-2">দ্রুত অ্যাকশন</p>
+        <OrderActions id={o.id} status={o.status} size="lg" />
+        <p className="text-sm font-semibold mb-2 mt-4">স্ট্যাটাস পরিবর্তন</p>
         <div className="flex flex-wrap gap-2">
           {ORDER_STATUSES.filter((st) => st !== o.status).map((st) => (
             <form key={st} action={changeStatus}>

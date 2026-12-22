@@ -22,6 +22,7 @@ export const OrderInput = z.object({
   address: z.string().trim().min(5, "ঠিকানা দিন").max(500),
   district: z.string().trim().max(120).optional(),
   bundleId: z.number().int().optional(),
+  addons: z.array(z.number().int()).max(5).optional(),
   email: z.string().email().optional().or(z.literal("")),
   note: z.string().max(500).optional().default(""),
   trx: z.string().max(60).optional().default(""),
@@ -136,6 +137,19 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
       l.variantName = [l.variantName, b.name].filter(Boolean).join(" · ");
     });
   }
+  // Smart offers (quantity packs, buy X get Y, gifts, first order, free delivery, pay online, checkout add-ons). Not for fixed-price bundles.
+  const smartList = input.bundleId || ctx.source === "pos" ? [] : await loadSmartOffers();
+  for (const oid of [...new Set(input.addons ?? [])]) {
+    const ad = smartList.find((o) => o.id === oid && o.type === "addon");
+    const apid = ad?.config.addonProductId;
+    if (!ad || !apid || lines.some((l) => l.productId === apid && l.price === ad.config.addonPrice)) continue;
+    const ap = await one<{ id: number; name: string; cost_price: number | null; free_shipping: boolean; weight: number | null; delivery_type: string }>(
+      "SELECT id, name, cost_price, free_shipping, weight, delivery_type FROM products WHERE id = $1 AND active AND availability <> 'out_of_stock'", [apid]);
+    if (!ap) continue;
+    const price = Math.max(0, ad.config.addonPrice ?? 0);
+    lines.push({ productId: ap.id, variantId: null, name: ap.name, variantName: "চেকআউট অফার", price, cost: ap.cost_price, qty: 1, total: price, freeShipping: true, tracked: false,
+      kg: ap.delivery_type === "weight" ? Number(ap.weight ?? 0) : 0, adv: 0 });
+  }
   const subtotal = lines.reduce((a, l) => a + l.total, 0);
   if (s.backend.requireDistrict && !input.district && ctx.source !== "pos" && ctx.source !== "manual") throw new OrderError("থানা ও জেলা দিন");
 
@@ -150,8 +164,6 @@ export async function createOrder(input: OrderInputT, ctx: Ctx = {}) {
   }
   if (s.checkout.minOrder && subtotal < s.checkout.minOrder && ctx.source !== "pos") throw new OrderError(`সর্বনিম্ন অর্ডার ${s.checkout.minOrder} টাকা`);
 
-  // Smart offers (quantity packs, buy X get Y, gifts, first order, free delivery, pay online). Not for fixed-price bundles.
-  const smartList = input.bundleId || ctx.source === "pos" ? [] : await loadSmartOffers();
   const isFirst = smartList.some((o) => o.type === "first_order") ? !(await one("SELECT 1 x FROM orders WHERE phone = $1 AND status <> 'cancelled' LIMIT 1", [phone])) : false;
   const smart = applyOffers(smartList, lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.price })), { isFirst, payOnline: input.paymentMethod !== "cod" });
   if (smart.gifts.length) {

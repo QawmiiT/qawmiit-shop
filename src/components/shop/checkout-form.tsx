@@ -58,7 +58,10 @@ export function CheckoutForm({
   const router = useRouter();
   const [landingItems, setLandingItems] = useState<CartItem[]>(fixedItems ?? []);
   const items = bundle ? fixedItems ?? [] : fixedItems ? landingItems : cart.items;
-  const subtotal = bundle ? bundle.price : items.reduce((a, b) => a + b.price * b.qty, 0);
+  const [addons, setAddons] = useState<number[]>([]);
+  const [addonList, setAddonList] = useState<SmartOffer[]>([]);
+  const addonTotal = addonList.filter((a) => addons.includes(a.id)).reduce((t, a) => t + (a.config.addonPrice ?? 0), 0);
+  const subtotal = (bundle ? bundle.price : items.reduce((a, b) => a + b.price * b.qty, 0)) + addonTotal;
 
   const [form, setForm] = useState({ name: "", phone: "", address: "", district: "", note: "", email: "", trx: "" });
   const [zoneId, setZoneId] = useState<number | null>(() => {
@@ -104,7 +107,8 @@ export function CheckoutForm({
     let live = true;
     fetch(`/api/offers${offerPhone ? `?phone=${offerPhone}` : ""}`).then((r) => r.json()).then((d) => {
       if (!live) return;
-      setSmartOffers(d.offers ?? []);
+      setSmartOffers((d.offers ?? []).filter((o: SmartOffer) => o.type !== "addon"));
+      setAddonList((d.offers ?? []).filter((o: SmartOffer) => o.type === "addon" && !items.some((i) => i.productId === o.config.addonProductId)));
       setIsFirst(!!d.isFirst);
     }).catch(() => {});
     return () => { live = false; };
@@ -195,6 +199,7 @@ export function CheckoutForm({
           sessionKey: sessionKey(),
           landingId,
           bundleId: bundle?.id,
+          addons: addons.length ? addons : undefined,
           fbp: document.cookie.match(/_fbp=([^;]+)/)?.[1],
           fbc: document.cookie.match(/_fbc=([^;]+)/)?.[1],
         }),
@@ -331,6 +336,17 @@ export function CheckoutForm({
             </li>
           ))}
         </ul>
+        {addonList.length > 0 && (
+          <div className="space-y-2">
+            {addonList.map((a) => (
+              <label key={a.id} className={`flex items-center gap-3 rounded-lg border-2 border-dashed p-2 cursor-pointer ${addons.includes(a.id) ? "border-brand bg-brand/5" : "border-amber-400 bg-amber-50"}`}>
+                <input type="checkbox" className="w-5 h-5" checked={addons.includes(a.id)} onChange={(e) => setAddons((x) => (e.target.checked ? [...x, a.id] : x.filter((y) => y !== a.id)))} />
+                {a.config.addonImage && <span className="relative w-10 h-10 rounded overflow-hidden shrink-0 bg-slate-100"><Image src={a.config.addonImage} alt="" fill sizes="40px" className="object-cover" /></span>}
+                <span className="text-sm flex-1"><b>{a.title || "অর্ডারের সাথে যোগ করুন"}</b><br />{a.config.addonName} <b className="text-brand">{tk(a.config.addonPrice ?? 0)}</b>{a.config.addonRegular && a.config.addonRegular > (a.config.addonPrice ?? 0) ? <s className="text-xs text-slate-400 ml-1">{tk(a.config.addonRegular)}</s> : null}</span>
+              </label>
+            ))}
+          </div>
+        )}
         {smart.applied.length > 0 && (
           <ul className="rounded-lg bg-emerald-50 border border-emerald-200 p-2 text-xs text-emerald-800 space-y-1">
             {smart.applied.map((a) => <li key={a.id} className="flex justify-between gap-2"><span className="flex items-center gap-1"><Gift size={12} /> {a.title}</span>{a.amount > 0 && <span>-{tk(a.amount)}</span>}</li>)}

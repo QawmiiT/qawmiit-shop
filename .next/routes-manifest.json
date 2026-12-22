@@ -630,6 +630,36 @@
       "namedRegex": "^/admin/shipping(?:/)?$"
     },
     {
+      "page": "/admin/site",
+      "regex": "^/admin/site(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/site(?:/)?$"
+    },
+    {
+      "page": "/admin/site/home",
+      "regex": "^/admin/site/home(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/site/home(?:/)?$"
+    },
+    {
+      "page": "/admin/site/popups",
+      "regex": "^/admin/site/popups(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/site/popups(?:/)?$"
+    },
+    {
+      "page": "/admin/site/preview",
+      "regex": "^/admin/site/preview(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/site/preview(?:/)?$"
+    },
+    {
+      "page": "/admin/site/theme",
+      "regex": "^/admin/site/theme(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/site/theme(?:/)?$"
+    },
+    {
       "page": "/admin/smart-offers",
       "regex": "^/admin/smart\\-offers(?:/)?$",
       "routeKeys": {},
@@ -676,6 +706,12 @@
       "regex": "^/admin/third\\-party(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/third\\-party(?:/)?$"
+    },
+    {
+      "page": "/api/admin/new-orders",
+      "regex": "^/api/admin/new\\-orders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/new\\-orders(?:/)?$"
     },
     {
       "page": "/api/cache/refresh",

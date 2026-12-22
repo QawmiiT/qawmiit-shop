@@ -1,3 +1,0 @@
-module.exports=[39048,a=>{"use strict";var b=a.i(54799),c=a.i(43793);a.s(["k",0,()=>Response.json({error:"Invalid API key or missing scope"},{status:401}),"r",0,async function(a,d){let e=a.headers.get("authorization")?.replace(/^Bearer\s+/i,"")||a.headers.get("x-api-key")||"";if(!e.startsWith("qit_"))return null;let f=await (0,c.one)("SELECT id, scopes FROM api_keys WHERE key_hash = $1 AND active",[(0,b.createHash)("sha256").update(e).digest("hex")]);return f&&f.scopes.split(",").includes(d)?(await (0,c.q)("UPDATE api_keys SET last_used_at = CURRENT_TIMESTAMP(3) WHERE id = $1",[f.id]),f):null}])},89186,a=>{a.v(a=>Promise.resolve().then(()=>a(43793)))}];
-
-//# sourceMappingURL=src_lib_0-po6q63-00rx._.js.map

@@ -11,6 +11,7 @@ import { SelectAll } from "@/components/admin/select-all";
 import { FraudBadge } from "@/components/admin/fraud-badge";
 import { CourierBadge } from "@/components/admin/courier-report";
 import { RowStatus } from "@/components/admin/row-status";
+import { OrderActions } from "@/components/admin/order-actions";
 import { Submit } from "@/components/admin/submit";
 import { bulkAction, checkCourierPhone, syncCourierStatus } from "../../actions/orders";
 import type { FraudReport } from "@/lib/fraud";
@@ -157,7 +158,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
         {rows.length === 0 ? <Empty /> : (
           <div className="overflow-x-auto">
             <table className="admin">
-              <thead><tr><th><SelectAll form="bulk" /></th><th>Order</th><th>Customer</th><th>Courier Report</th><th>Products</th><th>Amount</th><th>Status</th><th>Courier</th></tr></thead>
+              <thead><tr><th><SelectAll form="bulk" /></th><th>Order</th><th>Customer</th><th>Courier Report</th><th>Products</th><th>Amount</th><th>Status / Action</th><th>Courier</th></tr></thead>
               <tbody>
                 {rows.map((o) => (
                   <tr key={o.id} className={o.duplicate_of ? "bg-amber-50" : ""}>
@@ -185,7 +186,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
                     </td>
                     <td className="text-xs max-w-64">{o.items}</td>
                     <td className="whitespace-nowrap font-semibold">{tk(o.total)}<p className="text-xs font-normal text-slate-500">{o.payment_method} · {o.payment_status}</p></td>
-                    <td><RowStatus key={o.status} id={o.id} status={o.status} list={ORDER_STATUSES} label={STATUS_LABEL} disabled={!canEdit} /></td>
+                    <td className="min-w-44 space-y-1.5"><RowStatus key={o.status} id={o.id} status={o.status} list={ORDER_STATUSES} label={STATUS_LABEL} disabled={!canEdit} /><OrderActions id={o.id} status={o.status} disabled={!canEdit} /></td>
                     <td className="text-xs">{o.courier ? <>{o.courier}<br />{o.courier_tracking}</> : "—"}</td>
                   </tr>
                 ))}
