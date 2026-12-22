@@ -98,6 +98,7 @@
   "/admin/export/[kind]/route": "/admin/export/[kind]",
   "/admin/login/page": "/admin/login",
   "/api/admin/new-orders/route": "/api/admin/new-orders",
+  "/api/admin/search/route": "/api/admin/search",
   "/api/cache/refresh/route": "/api/cache/refresh",
   "/api/coupon/route": "/api/coupon",
   "/api/forms/route": "/api/forms",

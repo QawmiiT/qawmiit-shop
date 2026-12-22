@@ -98,6 +98,7 @@
   "/admin/export/[kind]/route": "app/admin/export/[kind]/route.js",
   "/admin/login/page": "app/admin/login/page.js",
   "/api/admin/new-orders/route": "app/api/admin/new-orders/route.js",
+  "/api/admin/search/route": "app/api/admin/search/route.js",
   "/api/cache/refresh/route": "app/api/cache/refresh/route.js",
   "/api/coupon/route": "app/api/coupon/route.js",
   "/api/forms/route": "app/api/forms/route.js",

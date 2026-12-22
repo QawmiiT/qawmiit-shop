@@ -743,6 +743,12 @@
       "namedRegex": "^/api/admin/new\\-orders(?:/)?$"
     },
     {
+      "page": "/api/admin/search",
+      "regex": "^/api/admin/search(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/search(?:/)?$"
+    },
+    {
       "page": "/api/cache/refresh",
       "regex": "^/api/cache/refresh(?:/)?$",
       "routeKeys": {},

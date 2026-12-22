@@ -1,3 +1,0 @@
-module.exports=[22919,a=>{"use strict";var b=a.i(14747);a.s(["f",0,function(){return process.env.UPLOAD_DIR||b.default.join(process.cwd(),"uploads")}])},24868,(a,b,c)=>{b.exports=a.x("fs/promises",()=>require("fs/promises"))},14747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))},7024,a=>{a.v(b=>Promise.all(["server/chunks/src_lib_settings_ts_1mn2j0n3lwh2f._.js"].map(b=>a.l(b))).then(()=>b(59776)))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__1lwdctpbbhvyq._.js.map

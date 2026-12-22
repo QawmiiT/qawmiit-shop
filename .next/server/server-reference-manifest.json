@@ -4320,6 +4320,11 @@
           "async": false,
           "durability": "2714051971b4c0dd12dcc94add20e875"
         },
+        "app/api/admin/search/route": {
+          "moduleId": 7269,
+          "async": false,
+          "durability": "2714051971b4c0dd12dcc94add20e875"
+        },
         "app/api/cache/refresh/route": {
           "moduleId": 14811,
           "async": false,
