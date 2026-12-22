@@ -288,7 +288,7 @@ export async function getSmartOffers() {
 export async function loadSmartOffers() {
   return q<import("./offers").SmartOffer>(
     `SELECT id, type, title, product_ids, config FROM offers
-     WHERE type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online') AND active
+     WHERE type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online','addon') AND active
        AND (starts_at IS NULL OR starts_at <= now()) AND (ends_at IS NULL OR ends_at > now())
      ORDER BY id`,
   );
@@ -301,5 +301,34 @@ export async function getQuestions(productId: number) {
   return q<{ id: number; name: string; question: string; answer: string | null }>(
     "SELECT id, name, question, answer FROM product_questions WHERE product_id = $1 AND status = 'approved' ORDER BY id DESC LIMIT 30",
     [productId],
+  );
+}
+
+/** Products for one home page rail. `category` source returns the category's name and link too. */
+export async function getRail(source: string, slug: string, limit: number) {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products", "categories");
+  const n = Math.min(30, Math.max(1, limit || 10));
+  if (source === "category") {
+    const c = slug ? await one<{ id: number; name: string; slug: string }>("SELECT id, name, slug FROM categories WHERE active AND slug = $1", [slug]) : null;
+    if (!c) return { name: "", href: "/products", products: [] as Product[] };
+    const products = await q<Product>(
+      `SELECT ${CARD_COLS} FROM products p WHERE active AND (category_id = $1 OR category_id IN (SELECT id FROM categories WHERE parent_id = $1) OR JSON_CONTAINS(extra_categories, CAST($1 AS CHAR))) ORDER BY sold DESC, id DESC LIMIT ${n}`,
+      [c.id],
+    );
+    return { name: c.name, href: `/category/${c.slug}`, products };
+  }
+  const where = { featured: "AND featured", hot: "AND hot_deal", special: "AND special_deal", sale: "AND sale_price IS NOT NULL AND sale_price < price" }[source] ?? "";
+  const order = source === "bestsellers" ? "sold DESC" : source === "latest" ? "is_latest DESC, created_at DESC" : "updated_at DESC";
+  return { name: "", href: "/products", products: await q<Product>(`SELECT ${CARD_COLS} FROM products p WHERE active ${where} ORDER BY ${order} LIMIT ${n}`) };
+}
+
+export async function getHomeReviews() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("products");
+  return q<{ id: number; name: string; rating: number; comment: string; product: string }>(
+    "SELECT r.id, r.name, r.rating, r.comment, p.name product FROM reviews r JOIN products p ON p.id = r.product_id WHERE r.approved AND r.rating >= 4 AND r.comment IS NOT NULL ORDER BY r.id DESC LIMIT 6",
   );
 }

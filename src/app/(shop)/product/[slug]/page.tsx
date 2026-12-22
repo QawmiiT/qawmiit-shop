@@ -65,7 +65,7 @@ async function ProductDetails({ params }: PageProps<"/product/[slug]">) {
   const untracked = !p.track_inventory || p.is_digital || p.availability === "in_stock";
   const avail = pre ? "PreOrder" : out ? "OutOfStock" : p.availability === "in_stock" || untracked || p.stock > 0 ? "InStock" : "OutOfStock";
   const vpos = p.video_position || "last";
-  const offers = [...smartOffers.filter((o) => !o.product_ids?.length || o.product_ids.includes(p.id)).map(offerBadge), ...(p.offers ?? [])].filter(Boolean);
+  const offers = [...smartOffers.filter((o) => o.type !== "addon" && (!o.product_ids?.length || o.product_ids.includes(p.id))).map(offerBadge), ...(p.offers ?? [])].filter(Boolean);
   const relatedLimit = sf.num("details", "relatedLimit") || 10;
   const jsonLd = {
     "@context": "https://schema.org",

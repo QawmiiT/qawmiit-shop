@@ -12,14 +12,21 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
 }
 
+html { font-size: var(--fs-m, 16px); }
+@media (min-width: 640px) { html { font-size: var(--fs-t, 16px); } }
+@media (min-width: 1024px) { html { font-size: var(--fs-d, 16px); } }
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--bg, #f8fafc);
+  color: var(--text, #0f172a);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-.card { background: #fff; border-radius: var(--radius); border: 1px solid #e2e8f0; }
+h1, h2, h3 { font-family: var(--font-heading, inherit); }
+/* Theme Style › content width (storefront only; the admin uses its own widths) */
+@media (min-width: 640px) { body > header .max-w-7xl, body > main .max-w-7xl, body > footer .max-w-7xl, body > main > div.max-w-7xl { max-width: var(--wrap-t, 100%); } }
+@media (min-width: 1024px) { body > header .max-w-7xl, body > main .max-w-7xl, body > footer .max-w-7xl, body > main > div.max-w-7xl { max-width: var(--wrap-d, 80rem); } }
+.card { background: var(--card-bg, #fff); border-radius: var(--radius); border: 1px solid #e2e8f0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: calc(var(--radius) - 4px); padding: .625rem 1rem; font-weight: 600; transition: filter .15s, background .15s; }
 .btn:disabled { opacity: .6; cursor: not-allowed; }
 .btn-brand { background: var(--brand); color: #fff; }

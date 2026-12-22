@@ -7,6 +7,8 @@ import { Footer } from "@/components/shop/footer";
 import { CartProvider, CartCount } from "@/components/shop/cart";
 import { Tracking, VisitBeacon } from "@/components/shop/tracking";
 import { OfferPopup } from "@/components/shop/popup";
+import { Popups } from "@/components/shop/popups";
+import { parsePopups } from "@/lib/popups";
 import { BackToTop, CartDrawer, ContactBar } from "@/components/shop/extras";
 import { MessageCircle, House, LayoutGrid, ShoppingCart, PackageSearch, Phone } from "lucide-react";
 
@@ -63,7 +65,8 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
           <a href={`tel:${phone}`} className="flex flex-col items-center py-2 gap-0.5"><Phone size={20} />কল</a>
         </nav>
       )}
-      {s.popup.enabled && <OfferPopup title={s.popup.title} text={s.popup.text} image={s.popup.image} link={s.popup.link} delay={s.popup.delaySeconds} />}
+      {(() => { const list = parsePopups(sf.str("popups", "list")).filter((p) => p.on); return list.length ? <Suspense fallback={null}><Popups list={list} /></Suspense> : null; })()}
+      {s.popup.enabled && !parsePopups(sf.str("popups", "list")).some((p) => p.on) && <OfferPopup title={s.popup.title} text={s.popup.text} image={s.popup.image} link={s.popup.link} delay={s.popup.delaySeconds} />}
       {tracking}
       <Suspense fallback={null}><VisitBeacon /></Suspense>
     </CartProvider>

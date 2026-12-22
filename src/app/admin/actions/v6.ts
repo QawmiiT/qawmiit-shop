@@ -27,6 +27,12 @@ export async function saveSmartOffer(form: FormData) {
     const g = gid ? await one<{ name: string }>("SELECT name FROM products WHERE id = $1", [gid]) : null;
     Object.assign(config, { minTotal: n("minTotal"), giftProductId: gid, giftQty: n("giftQty") ?? 1, giftName: g?.name });
   }
+  if (type === "addon") {
+    const pid = n("addonProductId");
+    const ap = pid ? await one<{ name: string; price: number; sale_price: number | null; images: string[] }>("SELECT name, price, sale_price, images FROM products WHERE id = $1", [pid]) : null;
+    if (!ap) throw new Error("প্রোডাক্ট বাছাই করুন");
+    Object.assign(config, { addonProductId: pid, addonPrice: n("addonPrice") ?? 0, addonName: ap.name, addonImage: ap.images?.[0] ?? "", addonRegular: ap.sale_price ?? ap.price });
+  }
   if (type === "free_delivery") Object.assign(config, { minTotal: n("minTotal"), minItems: n("minItems") });
   if (type === "first_order" || type === "pay_online") Object.assign(config, { type: str(form, "dtype") === "fixed" ? "fixed" : "percent", value: n("value") ?? 0, max: n("max"), minTotal: n("minTotal") });
   const args = [type, str(form, "title") || type, form.getAll("product_ids").map(Number).filter(Boolean), config, dt(form, "starts_at"), dt(form, "ends_at"), bool(form, "active")];
@@ -38,7 +44,7 @@ export async function saveSmartOffer(form: FormData) {
 
 export async function deleteSmartOffer(form: FormData) {
   await requireAdmin("marketing");
-  await q(`DELETE FROM offers WHERE id=$1 AND type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online')`, [int(form, "id")]);
+  await q(`DELETE FROM offers WHERE id=$1 AND type IN ('qty','bxgy','gift','first_order','free_delivery','pay_online','addon')`, [int(form, "id")]);
   done("offers", "products");
 }
 

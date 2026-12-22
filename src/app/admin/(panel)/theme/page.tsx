@@ -13,7 +13,7 @@ import { ImageInput } from "@/components/admin/image-input";
 export const metadata = { title: "Storefront Builder" };
 
 const ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
-  SlidersHorizontal, House, PanelTop, PanelBottom, LayoutGrid, SquareMousePointer, FileText, ShoppingBag, PartyPopper, Receipt, Route, Code,
+  SlidersHorizontal, House, PanelTop, PanelBottom, LayoutGrid, SquareMousePointer, FileText, ShoppingBag, PartyPopper, Receipt, Route, Code, Palette,
 };
 
 export default async function Page({ searchParams }: PageProps<"/admin/theme">) {
@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/theme">) 
     <div>
       <PageHead title="Storefront Builder" icon={Palette} />
       <nav className="card p-2 mb-4 flex flex-wrap gap-1 text-sm" aria-label="Builder tabs">
-        {SF_TABS.map((t) => {
+        {SF_TABS.filter((t) => t.key !== "popups").map((t) => {
           const I = ICONS[t.icon] ?? SlidersHorizontal;
           const on = t.key === tab.key;
           return (
@@ -83,7 +83,7 @@ export default async function Page({ searchParams }: PageProps<"/admin/theme">) 
         {tab.groups.map((g) => (
           <Panel key={g.title} title={g.title}>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {g.fields.map((f) => {
+              {g.fields.filter((f) => !f.hide).map((f) => {
                 const name = `sf.${tab.key}.${f.k}`;
                 const wide = f.t === "html" || f.t === "textarea" || f.hint;
                 const el =

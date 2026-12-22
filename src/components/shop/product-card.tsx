@@ -95,9 +95,17 @@ export function ProductCard({ p, priority = false, o }: { p: Product; priority?:
   );
 }
 
-export async function ProductGrid({ items, priorityCount = 0 }: { items: Product[]; priorityCount?: number }) {
+export async function ProductGrid({ items, priorityCount = 0, slider = false }: { items: Product[]; priorityCount?: number; slider?: boolean }) {
   const sf = sfReader((await getPublicSettings()).sf);
   const o = cardOpts(sf);
+  if (slider)
+    return (
+      <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-1">
+        {items.map((p, i) => (
+          <div key={p.id} className="w-[46%] sm:w-[30%] lg:w-[19%] shrink-0 snap-start"><ProductCard p={p} priority={i < priorityCount} o={o} /></div>
+        ))}
+      </div>
+    );
   return (
     <div className={gridCols(sf)}>
       {items.map((p, i) => (
